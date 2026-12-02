@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
-<meta name="app-version" content="2026.11.25-1"/>
+<meta name="app-version" content="2026.12.02-1"/>
 <!-- Versión 2026.10.05-2: rol Enfermería con acceso exclusivo a Auditoría. Versión 2026.10.05: módulo Auditoría (solo admin), Historial sin tope de 300, búsqueda tolerante a espacios/acentos, carga paginada en Dashboard/PRM/Cierre -->
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>CUIVAN Consultas — Iniciar sesión</title>
@@ -680,6 +680,67 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
 #upd-banner{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#0B1628;color:#fff;padding:11px 14px 11px 18px;border-radius:12px;font-size:13px;z-index:10001;display:flex;align-items:center;gap:12px;box-shadow:0 8px 28px rgba(11,22,40,.35);transition:opacity .25s,transform .25s;max-width:92vw}
 #upd-banner.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
 #upd-banner button{background:#2ABFBF;color:#0B1628;border:0;border-radius:8px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap}
+/* ═══ INVENTARIO ═══ */
+#app-screen-inventario{--vencido:#8E1B1B;--rojo:#D64545;--rojo-s:#fdecec;--ambar:#E0932B;--ambar-s:#fff4e0;--verde:#2E9E6B;--verde-s:#e6f6ee;--gris:#8a96a8;--gris-s:#eef1f6}
+.iv-alertb{display:flex;align-items:center;gap:12px;background:var(--rojo-s);border:1px solid #f3b8b8;color:#8E1B1B;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13px;font-weight:600}
+.iv-alertb button{margin-left:auto;background:#8E1B1B;color:#fff;border:0;border-radius:9px;padding:7px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.iv-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:12px}
+.iv-k{background:#fff;border:2px solid var(--g2);border-radius:14px;padding:12px 12px 10px;cursor:pointer;text-align:left;font-family:inherit;box-shadow:0 1px 3px rgba(11,22,40,.06);position:relative;overflow:hidden;--s:#fff}
+.iv-k::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.iv-k .n{font-weight:800;font-size:28px;line-height:1;color:var(--c)}
+.iv-k .t{font-size:12px;font-weight:700;margin-top:6px;color:var(--navy)}.iv-k .d{font-size:10.5px;color:var(--g6);margin-top:2px}
+.iv-k.on{border-color:var(--c);background:var(--s)}
+.iv-dist{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--g2);margin:0 0 6px;cursor:pointer}
+.iv-dist i{display:block;height:100%;transition:.2s}.iv-dist i:hover{filter:brightness(1.15)}
+.iv-distl{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--g6);margin-bottom:14px}.iv-distl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.iv-vals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.iv-v{background:#fff;border:1px solid var(--g2);border-radius:12px;padding:10px 14px}
+.iv-v .l{font-size:11px;color:var(--g6);font-weight:600}.iv-v .m{font-weight:800;font-size:19px;margin-top:2px}.iv-v.r .m{color:var(--rojo)}
+.iv-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--g2);border-radius:12px;padding:10px;margin-bottom:10px}
+.iv-bar input,.iv-bar select{font:inherit;font-size:13px;border:1px solid var(--g2);border-radius:9px;padding:8px 10px;background:#fff;color:var(--navy)}
+.iv-bar input[type=search]{flex:1;min-width:180px}
+.iv-btn{font:inherit;font-size:12.5px;font-weight:700;border:0;border-radius:9px;padding:8px 12px;cursor:pointer;background:var(--navy);color:#fff}
+.iv-btn.s{background:var(--g1);color:var(--navy);border:1px solid var(--g2)}
+.iv-btn:disabled{opacity:.5;cursor:default}
+.iv-cfg{display:none;background:#fff;border:1px solid var(--g2);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:12.5px}
+.iv-cfg.on{display:block}.iv-cfg label{display:inline-flex;align-items:center;gap:6px;margin:0 16px 6px 0;font-weight:600}
+.iv-cfg input{width:64px;font:inherit;border:1px solid var(--g2);border-radius:8px;padding:5px 7px}
+.iv-cfg p{color:var(--g6);font-size:11.5px;margin-top:4px}
+.iv-tbl{background:#fff;border:1px solid var(--g2);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.iv-tbl .sc{overflow-x:auto}
+.iv-tbl table{width:100%;border-collapse:collapse;font-size:12.5px}
+.iv-tbl th{background:var(--g1);text-align:left;padding:9px 10px;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--g6);white-space:nowrap}
+.iv-tbl td{padding:9px 10px;border-top:1px solid var(--g1);vertical-align:middle}
+.iv-tbl tr.r{cursor:pointer}.iv-tbl tr.r:hover{background:#f8fafd}
+.iv-dot{width:14px;height:14px;border-radius:50%;display:inline-block;background:var(--c);box-shadow:0 0 0 4px var(--s)}
+.iv-p b{display:block;font-size:12.5px;line-height:1.25}.iv-p small{color:var(--g4);font-size:10.5px}
+.iv-chip{display:inline-block;padding:3px 8px;border-radius:99px;font-size:10.5px;font-weight:700;background:var(--s);color:var(--c);white-space:nowrap}
+.iv-lote{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:6px;background:var(--g1);color:var(--g6);font-size:10px;font-weight:700}
+.iv-num{text-align:right;font-variant-numeric:tabular-nums}
+.iv-stk{font-weight:800;font-size:15px}
+.iv-mini{height:6px;border-radius:99px;background:var(--g2);overflow:hidden;margin-top:4px;min-width:80px}.iv-mini i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.iv-qa{opacity:0;display:flex;gap:4px;justify-content:flex-end;transition:.12s}.iv-tbl tr.r:hover .iv-qa{opacity:1}
+.iv-qa button{border:1px solid var(--g2);background:#fff;border-radius:7px;font-size:11px;padding:4px 7px;font-weight:700;cursor:pointer}
+.iv-qa button:hover{background:var(--navy);color:#fff}
+.iv-more{padding:12px;text-align:center;font-size:11.5px;color:var(--g6)}
+.iv-empty{padding:30px;text-align:center;color:var(--g6)}
+.iv-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--g6);margin:10px 2px}.iv-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.iv-dq{background:#fff;border:1px solid var(--g2);border-radius:14px;padding:14px 16px}
+.iv-dq h3{font-size:15px;margin-bottom:8px}
+.iv-dq ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;font-size:12.5px;padding:0}
+.iv-dq li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--g1)}.iv-dq li b{color:var(--ambar)}
+.iv-ov{position:fixed;inset:0;background:rgba(11,22,40,.45);display:none;z-index:450}.iv-ov.on{display:block}
+.iv-dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;padding:18px;overflow:auto;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
+.iv-dr h3{font-size:17px;line-height:1.25;margin:8px 0 4px}
+.iv-dr .gr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.iv-dr .bx{background:var(--g1);border-radius:10px;padding:9px 11px}.iv-dr .bx small{display:block;color:var(--g6);font-size:10.5px;font-weight:600}.iv-dr .bx b{font-size:15px}
+.iv-dr .acc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.iv-dr .x{float:right;background:var(--g1);border:0;border-radius:8px;width:30px;height:30px;font-size:16px;cursor:pointer}
+.iv-dr h4{font-size:12px;color:var(--g6);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.5px}
+.iv-mv{font-size:12px;display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--g1)}
+.iv-mv small{display:block;color:var(--g4);font-size:10.5px}
+.iv-noadm .iv-adm{display:none!important}
+@media(max-width:860px){.iv-kpis{grid-template-columns:repeat(3,1fr)}.iv-vals{grid-template-columns:1fr}.iv-dq ul{grid-template-columns:1fr}.iv-hm{display:none}.iv-qa{opacity:1}}
 </style>
 </head>
 <body>
@@ -717,6 +778,7 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
       <button data-screen2="contratos" id="nav-contratos" style="display:none"><span>📑</span>Contratos</button>
       <button data-screen2="gastos" id="nav-gastos" style="display:none"><span>💸</span>Gastos</button>
       <button data-screen2="efectivo" id="nav-efectivo" style="display:none"><span>💵</span>Efectivo</button>
+      <button data-screen2="inventario" id="nav-inventario" style="display:none"><span>📦</span>Inventario</button>
     </div>
   </div>
 
@@ -1067,6 +1129,38 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
       </div>
     </div>
 
+    <div class="card screen2" id="app-screen-inventario">
+      <div class="sk-hero">
+        <div class="sk-hero-top">
+          <div class="sk-hero-ico">📦</div>
+          <div><h1>Inventario</h1><p>Existencias con semáforo de caducidad y de existencia baja · <b id="iv-hero-n">—</b></p></div>
+        </div>
+      </div>
+      <div id="iv-root">
+        <div id="iv-alerta"></div>
+        <div class="iv-kpis" id="iv-kpis"></div>
+        <div class="iv-dist" id="iv-dist"></div><div class="iv-distl" id="iv-distl"></div>
+        <div class="iv-vals" id="iv-vals"></div>
+        <div class="iv-bar">
+          <input type="search" id="iv-q" placeholder="Buscar producto o código…"/>
+          <select id="iv-dep"></select>
+          <select id="iv-ord"><option value="g">Más graves primero</option><option value="cad">Caducidad más próxima</option><option value="stk">Menor existencia</option><option value="az">A–Z</option><option value="val" class="iv-adm">Mayor valor (costo)</option></select>
+          <button class="iv-btn s" id="iv-bcfg" type="button">⚙️ Umbrales</button>
+          <button class="iv-btn s" id="iv-bexp" type="button">⬇️ Excel</button>
+          <button class="iv-btn iv-adm" id="iv-bnew" type="button">＋ Nuevo producto</button>
+        </div>
+        <div class="iv-cfg" id="iv-cfg">
+          <label>🔴 Crítico si caduca en ≤ <input type="number" id="iv-c1" min="1"/> días</label>
+          <label>🟠 Precaución si caduca en ≤ <input type="number" id="iv-c2" min="2"/> días</label>
+          <label>🟠 Existencia baja si quedan ≤ <input type="number" id="iv-c3" min="1"/> pzas</label>
+          <p id="iv-cfg-nota">Los umbrales aplican a todo el equipo. Un producto con «mínimo propio» usa el suyo en lugar del general de existencia baja.</p>
+        </div>
+        <div class="iv-tbl"><div style="padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer" id="iv-dh"><b style="font-size:14px">🏷️ Resumen por departamento</b><small style="color:var(--g6)">toca un departamento para filtrar</small><span style="margin-left:auto;color:var(--g6)" id="iv-dcar">▾</span></div><div id="iv-dbox" style="display:none" class="sc"><table id="iv-dtab"></table></div></div>
+        <div class="iv-tbl"><div class="sc"><table><thead><tr><th style="width:34px"></th><th>Producto</th><th class="iv-hm">Departamento</th><th class="iv-num">Existencia</th><th>Caducidad</th><th class="iv-num iv-hm iv-adm">Costo</th><th class="iv-num iv-hm">Venta</th><th class="iv-num iv-hm iv-adm">Margen</th><th class="iv-num iv-hm iv-adm">Valor stock</th><th style="width:96px"></th></tr></thead><tbody id="iv-tb"></tbody></table></div><div class="iv-more" id="iv-more"></div></div>
+        <div class="iv-leg"><span><i style="background:var(--vencido)"></i>Vencido</span><span><i style="background:var(--rojo)"></i>Crítico</span><span><i style="background:var(--ambar)"></i>Precaución / existencia baja</span><span><i style="background:var(--verde)"></i>En orden</span><span><i style="background:var(--gris)"></i>Agotado o sin caducidad</span></div>
+        <div class="iv-dq"><h3>🧹 Calidad de datos</h3><ul id="iv-dq"></ul></div>
+      </div>
+    </div>
     <div class="card screen2" id="app-screen-efectivo">
       <div class="sk-hero">
         <div class="sk-hero-top">
@@ -1220,6 +1314,50 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
       <div class="modal-footer2" style="gap:8px">
         <button class="appbtn appbtn-s" id="editg-btn-cancelar" type="button">Cancelar</button>
         <button class="appbtn appbtn-p" id="editg-btn-guardar" type="button">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+  <div class="iv-ov" id="iv-ov"><div class="iv-dr" id="iv-dr"></div></div>
+  <div class="modal-overlay2" id="modal-inv-mov">
+    <div class="modal2" style="max-width:440px">
+      <h3 id="ivm-titulo">Movimiento de inventario</h3>
+      <div class="cj-nota info" id="ivm-prod" style="margin-top:10px"></div>
+      <div class="ent-g2">
+        <div class="sk-fg"><label class="lb" for="ivm-tipo">Tipo</label><select class="app-input" id="ivm-tipo"><option value="entrada">＋ Entrada (llegó producto)</option><option value="salida">－ Salida (se usó / vendió)</option><option value="ajuste">✏️ Ajuste (conteo físico)</option><option value="merma">🗑️ Merma (caducado, dañado, perdido)</option></select></div>
+        <div class="sk-fg"><label class="lb" for="ivm-cant" id="ivm-cant-lb">Cantidad</label><input class="app-input" type="number" id="ivm-cant" min="0" step="1" inputmode="numeric"/></div>
+      </div>
+      <div class="cj-nota muted" id="ivm-previo"></div>
+      <div class="sk-fg"><label class="lb" for="ivm-motivo">Motivo <span id="ivm-motivo-req" style="color:#E5484D"></span></label><textarea class="app-input" id="ivm-motivo" rows="2" placeholder="Ej. compra a proveedor, conteo del 2 de diciembre…"></textarea></div>
+      <div class="cj-nota warn" id="ivm-err" style="display:none"></div>
+      <div class="modal-footer2" style="gap:8px">
+        <button class="appbtn appbtn-s" id="ivm-cancelar" type="button">Cancelar</button>
+        <button class="appbtn appbtn-p" id="ivm-guardar" type="button">Registrar movimiento</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay2" id="modal-inv-prod">
+    <div class="modal2" style="max-width:520px">
+      <h3 id="ivp-titulo">Nuevo producto</h3>
+      <div class="sk-fg" style="margin-top:12px"><label class="lb" for="ivp-desc">Descripción</label><input class="app-input" type="text" id="ivp-desc" maxlength="200"/></div>
+      <div class="ent-g2">
+        <div class="sk-fg"><label class="lb" for="ivp-cod">Código</label><input class="app-input" type="text" id="ivp-cod" maxlength="60"/></div>
+        <div class="sk-fg"><label class="lb" for="ivp-dep">Departamento</label><input class="app-input" type="text" id="ivp-dep" list="ivp-deps" maxlength="60"/><datalist id="ivp-deps"></datalist></div>
+      </div>
+      <div class="ent-g2">
+        <div class="sk-fg"><label class="lb" for="ivp-costo">Costo ($)</label><input class="app-input" type="number" id="ivp-costo" min="0" step="0.01" inputmode="decimal"/></div>
+        <div class="sk-fg"><label class="lb" for="ivp-venta">Precio de venta ($)</label><input class="app-input" type="number" id="ivp-venta" min="0" step="0.01" inputmode="decimal"/></div>
+      </div>
+      <div class="ent-g2">
+        <div class="sk-fg"><label class="lb" for="ivp-exist">Existencia inicial</label><input class="app-input" type="number" id="ivp-exist" min="0" step="1" value="0" inputmode="numeric"/></div>
+        <div class="sk-fg"><label class="lb" for="ivp-cad">Caducidad (opcional)</label><input class="app-input" type="date" id="ivp-cad"/></div>
+      </div>
+      <div class="sk-fg"><label class="lb" for="ivp-min">Mínimo propio (opcional)</label><input class="app-input" type="number" id="ivp-min" min="0" step="1" inputmode="numeric" placeholder="Vacío = usa el general"/></div>
+      <div class="cj-nota muted" id="ivp-nota">Para cambiar la existencia de un producto ya creado, usa un movimiento (entrada, salida, ajuste o merma).</div>
+      <div class="cj-nota warn" id="ivp-err" style="display:none"></div>
+      <div class="modal-footer2" style="gap:8px">
+        <button class="appbtn appbtn-danger-soft" id="ivp-baja" type="button" style="margin-right:auto;display:none">Dar de baja</button>
+        <button class="appbtn appbtn-s" id="ivp-cancelar" type="button">Cancelar</button>
+        <button class="appbtn appbtn-p" id="ivp-guardar" type="button">Guardar</button>
       </div>
     </div>
   </div>
@@ -1871,6 +2009,10 @@ function entrarAlShell(perfil){
   // Corte de caja en el Cierre: admin, Recepción y quien tenga permiso de Gastos (la base de datos lo exige igual)
   window.MI_VE_CORTE = perfil.rol === 'admin' || perfil.rol === 'recepcion' || perfil.permisos?.puede_ver_gastos === true;
   document.getElementById('nav-efectivo').style.display = perfil.rol === 'admin' ? '' : 'none';
+  // Inventario: admin, Recepción (salvo que se le quite) y quien tenga permisos.puede_ver_inventario. La base de datos exige lo mismo.
+  window.MI_INV_ADMIN = perfil.rol === 'admin';
+  window.MI_PUEDE_INVENTARIO = perfil.rol === 'admin' || (perfil.rol === 'recepcion' && perfil.permisos?.puede_ver_inventario !== false) || perfil.permisos?.puede_ver_inventario === true;
+  document.getElementById('nav-inventario').style.display = window.MI_PUEDE_INVENTARIO ? '' : 'none';
   document.getElementById('cierre-btn-flash').style.display = perfil.rol === 'admin' ? '' : 'none';     // Flash report del Cierre: solo admin
   window.MI_PUEDE_ELIMINAR_PAPELERA = perfil.rol === 'admin' && perfil.permisos?.puede_eliminar_papelera !== false;
   window.MI_PUEDE_EXPORTAR = perfil.permisos?.puede_exportar !== false;
@@ -1910,6 +2052,7 @@ function refrescarPantallaActiva(){
   if(activa === 'cierre') cargarCierre();
   if(activa === 'dash') cargarDashboard();
   if(activa === 'prm') cargarPRM();
+  if(activa === 'inventario') cargarInventario();
 }
 function activarRealtime(){
   if(REALTIME_CHANNEL) return; // ya está activo, no duplicar
@@ -1980,7 +2123,323 @@ document.getElementById('app-nav').addEventListener('click',(e)=>{
   if(b.dataset.screen2 === 'contratos') cargarContratos();
   if(b.dataset.screen2 === 'gastos') cargarGastos();
   if(b.dataset.screen2 === 'efectivo') cargarEfectivo();
+  if(b.dataset.screen2 === 'inventario') cargarInventario();
 });
+
+/* ═══════════ INVENTARIO ═══════════ */
+const IV = { P: [], cfg: { c1: 30, c2: 90, c3: 2 }, F: 'todos', vis: 60, dep: '', cnt: {}, E: [], mov: null, prodEd: null, hoy: null, listo: false };
+const IV_HEX  = { vencido:'#8E1B1B', critico:'#E04848', prec:'#E0932B', bajo:'#E0932B', ok:'#2E9E6B', agotado:'#8a96a8' };
+const IV_SOFT = { vencido:'#f9e3e3', critico:'#fdecec', prec:'#fff4e0', bajo:'#fff4e0', ok:'#e6f6ee', agotado:'#eef1f6', sinCad:'#eef1f6' };
+const IV_NAME = { vencido:'Vencido', critico:'Crítico', prec:'Precaución', bajo:'Existencia baja', agotado:'Agotado', ok:'En orden' };
+const IV_RANK = { vencido:5, critico:4, prec:3, bajo:3, agotado:1, ok:0, sinCad:0 };
+const IV_GR = [['vencido','Vencidos','ya caducaron, con existencia'],['critico','Caducan pronto','crítico'],['prec','Precaución','próximos a caducar'],['bajo','Existencia baja','quedan pocas piezas'],['agotado','Agotados','sin existencia'],['ok','En orden','sin alertas']];
+const ivEl = id => document.getElementById(id);
+const ivFm  = n => '$' + Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ivFm0 = n => '$' + Math.round(Number(n || 0)).toLocaleString('es-MX');
+const ivFd  = s => new Date(s + 'T12:00:00').toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+const ivCol = g => `--c:${IV_HEX[g]};--s:${IV_SOFT[g]}`;
+
+function ivEst(p){
+  const dias = p.cad ? Math.round((new Date(p.cad + 'T12:00:00') - IV.hoy) / 864e5) : null;
+  let cadE = 'sinCad';
+  if(p.inv > 0 && dias !== null) cadE = dias < 0 ? 'vencido' : dias <= IV.cfg.c1 ? 'critico' : dias <= IV.cfg.c2 ? 'prec' : 'ok';
+  const minimo = p.min != null ? p.min : IV.cfg.c3;
+  const stkE = p.inv === 0 ? 'agotado' : p.inv <= minimo ? 'bajo' : 'ok';
+  let g = IV_RANK[cadE] >= IV_RANK[stkE] ? cadE : stkE;
+  if(g === 'sinCad') g = stkE;
+  if(p.inv === 0) g = 'agotado';
+  return { dias, cadE, stkE, g, sev: IV_RANK[g] };
+}
+function ivCalc(){
+  IV.hoy = new Date(isoLocal(new Date()) + 'T12:00:00');
+  IV.cnt = {}; IV.P.forEach(p => IV.cnt[p.cod] = (IV.cnt[p.cod] || 0) + 1);
+  IV.E = IV.P.map(p => ({ p, e: ivEst(p) }));
+}
+
+async function cargarInventario(){
+  if(!window.MI_PUEDE_INVENTARIO) return;
+  const root = ivEl('app-screen-inventario');
+  root.classList.toggle('iv-noadm', !window.MI_INV_ADMIN);
+  const [rp, rc] = await Promise.all([
+    sb.rpc('inventario_listar'),
+    sb.from('inventario_config').select('dias_critico,dias_precaucion,stock_bajo').limit(1).maybeSingle()
+  ]);
+  if(rp.error){ console.error('[CUIVAN] inventario_listar:', rp.error); toast('⚠️ No se pudo cargar el inventario'); return; }
+  if(rc.data) IV.cfg = { c1: rc.data.dias_critico, c2: rc.data.dias_precaucion, c3: rc.data.stock_bajo };
+  IV.P = (rp.data || []).map(r => ({
+    id: r.id, cod: r.codigo, desc: r.descripcion, dep: r.departamento || 'Sin departamento',
+    costo: r.costo == null ? null : Number(r.costo), venta: Number(r.precio_venta || 0),
+    inv: Number(r.existencia || 0), cad: r.caducidad, min: r.stock_minimo
+  }));
+  IV.listo = true;
+  const deps = [...new Set(IV.P.map(p => p.dep))].sort();
+  const cur = ivEl('iv-dep').value;
+  ivEl('iv-dep').innerHTML = '<option value="">Todos los departamentos</option>' + deps.map(d => `<option value="${esc2(d)}">${esc2(d)}</option>`).join('');
+  ivEl('iv-dep').value = deps.includes(cur) ? cur : '';
+  IV.dep = ivEl('iv-dep').value;
+  ivEl('ivp-deps').innerHTML = deps.filter(d => d !== 'Sin departamento').map(d => `<option value="${esc2(d)}">`).join('');
+  ['c1','c2','c3'].forEach(k => { const el = ivEl('iv-' + k); if(document.activeElement !== el) el.value = IV.cfg[k]; el.disabled = !window.MI_INV_ADMIN; });
+  ivEl('iv-cfg-nota').textContent = window.MI_INV_ADMIN
+    ? 'Los umbrales aplican a todo el equipo y se guardan al cambiarlos. Un producto con «mínimo propio» usa el suyo en lugar del general de existencia baja.'
+    : 'Estos umbrales los define el administrador. Un producto con «mínimo propio» usa el suyo en lugar del general de existencia baja.';
+  ivRender();
+}
+
+function ivCadHtml(x){
+  const { p, e } = x;
+  if(!p.cad) return p.inv > 0 ? `<span class="iv-chip" style="${ivCol('agotado')}">Sin caducidad</span>` : '<span style="color:var(--g4)">—</span>';
+  const g = e.cadE === 'sinCad' ? 'agotado' : e.cadE;
+  const pc = Math.max(3, Math.min(100, 100 - e.dias / 180 * 100));
+  const t = e.dias < 0 ? `Vencido hace ${-e.dias} d` : e.dias === 0 ? 'Vence hoy' : `en ${e.dias} d`;
+  return `<b style="font-size:12px">${ivFd(p.cad)}</b> <span class="iv-chip" style="${ivCol(g)}">${e.cadE === 'ok' ? 'Vigente · ' + t : t}</span><div class="iv-mini" style="--c:${IV_HEX[g]}"><i style="width:${pc}%"></i></div>`;
+}
+function ivStkHtml(x){
+  const { p, e } = x;
+  const col = p.inv === 0 ? 'var(--gris)' : e.stkE === 'bajo' ? 'var(--ambar)' : 'var(--navy)';
+  const tag = e.stkE === 'bajo' ? `<br><span class="iv-chip" style="${ivCol('bajo')}">Baja</span>` : p.inv === 0 ? `<br><span class="iv-chip" style="${ivCol('agotado')}">Agotado</span>` : '';
+  return `<span class="iv-stk" style="color:${col}">${p.inv}</span>${tag}`;
+}
+function ivGetList(){
+  const q = ivEl('iv-q').value.trim().toLowerCase(), dep = IV.dep, ord = ivEl('iv-ord').value;
+  const L = IV.E.filter(x => (IV.F === 'todos' || x.e.g === IV.F) && (!dep || x.p.dep === dep) && (!q || x.p.desc.toLowerCase().includes(q) || x.p.cod.toLowerCase().includes(q)));
+  const val = x => (x.p.costo || 0) * x.p.inv;
+  const so = {
+    g: (a, b) => b.e.sev - a.e.sev || (a.e.dias ?? 9e9) - (b.e.dias ?? 9e9) || a.p.inv - b.p.inv,
+    cad: (a, b) => (a.e.dias ?? 9e9) - (b.e.dias ?? 9e9),
+    stk: (a, b) => a.p.inv - b.p.inv,
+    az: (a, b) => a.p.desc.localeCompare(b.p.desc),
+    val: (a, b) => val(b) - val(a)
+  };
+  return L.sort(so[ord] || so.g);
+}
+function ivKpis(){
+  const n = {}; IV_GR.forEach(g => n[g[0]] = 0); IV.E.forEach(x => n[x.e.g]++);
+  ivEl('iv-kpis').innerHTML = IV_GR.map(g => `<button type="button" class="iv-k ${IV.F === g[0] ? 'on' : ''}" data-f="${g[0]}" style="${ivCol(g[0])}"><div class="n">${n[g[0]]}</div><div class="t">${g[1]}</div><div class="d">${g[2]}</div></button>`).join('');
+  const alerta = n.vencido + n.critico;
+  ivEl('iv-alerta').innerHTML = alerta ? `<div class="iv-alertb">⚠️ ${n.vencido ? n.vencido + ' producto(s) vencido(s) con existencia' : ''}${n.vencido && n.critico ? ' y ' : ''}${n.critico ? n.critico + ' por caducar en ≤ ' + IV.cfg.c1 + ' días' : ''}<button type="button" data-f="${n.vencido ? 'vencido' : 'critico'}">Ver ahora</button></div>` : '';
+  ivEl('iv-hero-n').textContent = IV.P.length + ' productos · ' + IV.E.filter(x => x.p.inv > 0).length + ' con existencia';
+}
+function ivVals(){
+  const st = IV.E.filter(x => x.p.inv > 0), v = st.reduce((a, x) => a + x.p.venta * x.p.inv, 0);
+  if(!window.MI_INV_ADMIN){ ivEl('iv-vals').innerHTML = `<div class="iv-v"><div class="l">Valor a precio de venta</div><div class="m">${ivFm(v)}</div></div>`; ivEl('iv-vals').style.gridTemplateColumns = '1fr'; return; }
+  ivEl('iv-vals').style.gridTemplateColumns = '';
+  const c = st.reduce((a, x) => a + (x.p.costo || 0) * x.p.inv, 0);
+  const r = IV.E.filter(x => ['vencido','critico'].includes(x.e.g)).reduce((a, x) => a + (x.p.costo || 0) * x.p.inv, 0);
+  ivEl('iv-vals').innerHTML = `<div class="iv-v"><div class="l">Valor del inventario (a costo)</div><div class="m">${ivFm(c)}</div></div><div class="iv-v"><div class="l">Valor a precio de venta · margen potencial</div><div class="m">${ivFm(v)} <small style="font-size:12px;color:var(--verde)">+${ivFm0(v - c)}</small></div></div><div class="iv-v r"><div class="l">En riesgo (vencido o crítico, a costo)</div><div class="m">${ivFm(r)}</div></div>`;
+}
+function ivDist(){
+  const st = IV.E.filter(x => x.p.inv > 0), ks = ['vencido','critico','prec','bajo','ok'], n = {};
+  ks.forEach(k => n[k] = st.filter(x => x.e.g === k).length);
+  const tot = st.length || 1;
+  ivEl('iv-dist').innerHTML = ks.map(k => `<i data-f="${k}" title="${IV_NAME[k]}: ${n[k]}" style="width:${n[k] / tot * 100}%;background:${IV_HEX[k]}"></i>`).join('');
+  ivEl('iv-distl').innerHTML = ks.map(k => `<span><i style="background:${IV_HEX[k]}"></i>${IV_NAME[k]} ${n[k]} (${Math.round(n[k] / tot * 100)}%)</span>`).join('') + `<span style="margin-left:auto">sobre ${st.length} productos con existencia</span>`;
+}
+function ivDeps(){
+  const m = {};
+  IV.E.forEach(x => { const o = m[x.p.dep] || (m[x.p.dep] = { d: x.p.dep, n: 0, st: 0, al: 0, v: 0 }); o.n++; if(x.p.inv > 0){ o.st++; o.v += (x.p.costo || 0) * x.p.inv; if(x.e.g !== 'ok') o.al++; } });
+  ivEl('iv-dtab').innerHTML = '<thead><tr><th>Departamento</th><th class="iv-num">Productos</th><th class="iv-num">Con existencia</th><th class="iv-num">En alerta</th><th>% en alerta</th><th class="iv-num iv-adm">Valor a costo</th></tr></thead><tbody>' +
+    Object.values(m).sort((a, b) => b.al - a.al).map(o => { const pc = o.st ? o.al / o.st : 0;
+      return `<tr class="r" data-d="${esc2(o.d)}" style="${IV.dep === o.d ? 'background:#eef6ff' : ''}"><td><b>${esc2(o.d)}</b></td><td class="iv-num">${o.n}</td><td class="iv-num">${o.st}</td><td class="iv-num"><b style="color:${o.al ? 'var(--rojo)' : 'var(--verde)'}">${o.al}</b></td><td style="min-width:140px"><div class="iv-mini" style="--c:${pc > .6 ? IV_HEX.critico : pc > .3 ? IV_HEX.prec : IV_HEX.ok}"><i style="width:${pc * 100}%"></i></div></td><td class="iv-num iv-adm">${ivFm0(o.v)}</td></tr>`; }).join('') + '</tbody>';
+}
+function ivDq(){
+  const P = IV.P, adm = window.MI_INV_ADMIN;
+  const sinDep = P.filter(p => p.dep === 'Sin departamento').length;
+  const lotes = Object.values(IV.cnt).filter(v => v > 1).length;
+  const scad = P.filter(p => !p.cad && p.inv > 0).length;
+  const f = [['Productos sin departamento', sinDep], ['Códigos repetidos (lotes)', lotes], ['Con existencia marcados «sin caducidad»', scad]];
+  if(adm) f.splice(1, 0, ['Productos sin costo', P.filter(p => !p.costo).length + ' · ' + P.filter(p => !p.costo && p.inv > 0).length + ' con existencia']);
+  ivEl('iv-dq').innerHTML = f.map(a => `<li><span>${a[0]}</span><b>${a[1]}</b></li>`).join('');
+}
+function ivRender(){
+  if(!IV.listo) return;
+  ivCalc(); ivKpis(); ivVals(); ivDist(); ivDeps(); ivDq();
+  const L = ivGetList(), adm = window.MI_INV_ADMIN;
+  ivEl('iv-tb').innerHTML = L.slice(0, IV.vis).map(x => {
+    const { p, e } = x, mg = p.costo > 0 ? Math.round((p.venta - p.costo) / p.venta * 100) : null;
+    const lote = IV.cnt[p.cod] > 1 ? `<span class="iv-lote">${IV.cnt[p.cod]} lotes</span>` : '';
+    return `<tr class="r" data-id="${p.id}"><td><span class="iv-dot" style="${ivCol(e.g)}"></span></td><td class="iv-p"><b>${esc2(p.desc)}${lote}</b><small>${esc2(p.cod)}</small></td><td class="iv-hm">${esc2(p.dep)}</td><td class="iv-num">${ivStkHtml(x)}</td><td style="min-width:200px">${ivCadHtml(x)}</td>` +
+      (adm ? `<td class="iv-num iv-hm">${p.costo ? ivFm(p.costo) : '<span style="color:var(--ambar)">sin costo</span>'}</td>` : '') +
+      `<td class="iv-num iv-hm">${ivFm(p.venta)}</td>` +
+      (adm ? `<td class="iv-num iv-hm">${mg === null ? '—' : '<b style="color:' + (mg < 20 ? 'var(--ambar)' : 'var(--verde)') + '">' + mg + '%</b>'}</td><td class="iv-num iv-hm">${p.costo && p.inv ? ivFm0(p.costo * p.inv) : '—'}</td>` : '') +
+      `<td><div class="iv-qa"><button type="button" data-a="entrada" title="Entrada">＋</button><button type="button" data-a="salida" title="Salida">－</button><button type="button" data-a="ajuste" title="Ajustar existencia">✏️</button></div></td></tr>`;
+  }).join('') || `<tr><td colspan="10" class="iv-empty">Sin productos con ese filtro.</td></tr>`;
+  ivEl('iv-more').innerHTML = L.length > IV.vis ? `<button class="iv-btn s" id="iv-vm" type="button">Ver más (${L.length - IV.vis})</button>` : `${L.length} producto(s)`;
+  const v = ivEl('iv-vm'); if(v) v.onclick = () => { IV.vis += 60; ivRender(); };
+}
+function ivSetF(f){ IV.F = IV.F === f ? 'todos' : f; IV.vis = 60; ivRender(); }
+
+/* ── Ficha del producto ── */
+async function ivAbrirFicha(id){
+  const x = IV.E.find(y => y.p.id === id); if(!x) return;
+  const { p, e } = x, adm = window.MI_INV_ADMIN, lots = IV.P.filter(l => l.cod === p.cod);
+  const mg = p.costo > 0 ? Math.round((p.venta - p.costo) / p.venta * 100) + '%' : '—';
+  ivEl('iv-dr').innerHTML = `<button class="x" id="iv-dx" type="button">✕</button><span class="iv-chip" style="${ivCol(e.g)}">${IV_NAME[e.g]}</span><h3>${esc2(p.desc)}</h3><small style="color:var(--g4)">${esc2(p.cod)} · ${esc2(p.dep)}</small>
+    <div class="gr"><div class="bx"><small>Existencia</small><b>${p.inv} pzas${p.min != null ? ' <span style="font-size:10.5px;color:var(--g6);font-weight:600">(mín. ' + p.min + ')</span>' : ''}</b></div><div class="bx"><small>Caducidad</small><b>${p.cad ? ivFd(p.cad) : 'Sin caducidad'}</b></div>
+    ${adm ? `<div class="bx"><small>Costo</small><b>${p.costo ? ivFm(p.costo) : '—'}</b></div><div class="bx"><small>Venta · margen</small><b>${ivFm(p.venta)} · ${mg}</b></div>` : `<div class="bx"><small>Precio de venta</small><b>${ivFm(p.venta)}</b></div>`}</div>
+    ${lots.length > 1 ? `<h4>Lotes de este código</h4>${lots.map(l => `<div class="iv-mv"><span>${l.cad ? ivFd(l.cad) : 'Sin caducidad'}</span><b>${l.inv} pzas</b></div>`).join('')}` : ''}
+    <div class="acc"><button class="iv-btn" data-a="entrada" type="button">＋ Entrada</button><button class="iv-btn" data-a="salida" type="button">－ Salida</button><button class="iv-btn s" data-a="ajuste" type="button">✏️ Ajustar existencia</button><button class="iv-btn s" data-a="merma" type="button">🗑️ Dar de baja (merma)</button>${adm ? '<button class="iv-btn s" data-a="editar" type="button" style="grid-column:1/-1">🛠️ Editar producto</button>' : ''}</div>
+    <h4>Últimos movimientos</h4><div id="iv-hist"><div class="iv-mv"><span style="color:var(--g6)">Cargando…</span></div></div>`;
+  ivEl('iv-ov').classList.add('on');
+  ivEl('iv-dx').onclick = ivCerrarFicha;
+  ivEl('iv-dr').querySelectorAll('[data-a]').forEach(b => b.onclick = () => b.dataset.a === 'editar' ? ivAbrirProd(p.id) : ivAbrirMov(p.id, b.dataset.a));
+  const { data, error } = await sb.rpc('inventario_historial', { p_id: id, p_limite: 25 });
+  const box = ivEl('iv-hist'); if(!box) return;
+  if(error){ box.innerHTML = '<div class="iv-mv"><span style="color:var(--rojo)">No se pudo cargar el historial</span></div>'; return; }
+  const tn = { entrada: 'Entrada', salida: 'Salida', ajuste: 'Ajuste', merma: 'Merma', inicial: 'Existencia inicial' };
+  box.innerHTML = (data || []).map(m => {
+    const d = new Date(m.created_at), f = d.toLocaleDateString('es-MX', { day: '2-digit', month: 'short' }) + ' ' + d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+    return `<div class="iv-mv"><span><b>${tn[m.tipo] || esc2(m.tipo)}</b>${m.motivo ? ' · ' + esc2(m.motivo) : ''}<small>${esc2(m.quien || '')} · ${f} · ${m.existencia_antes} → ${m.existencia_despues}</small></span><b style="color:${m.cantidad < 0 ? 'var(--rojo)' : 'var(--verde)'}">${m.cantidad > 0 ? '+' : ''}${m.cantidad}</b></div>`;
+  }).join('') || '<div class="iv-mv"><span style="color:var(--g6)">Sin movimientos</span></div>';
+}
+function ivCerrarFicha(){ ivEl('iv-ov').classList.remove('on'); }
+
+/* ── Movimiento (entrada / salida / ajuste / merma) ── */
+function ivAbrirMov(id, tipo){
+  if(!window.MI_PUEDE_INVENTARIO) return;
+  const p = IV.P.find(y => y.id === id); if(!p) return;
+  IV.mov = p;
+  ivEl('ivm-prod').innerHTML = `<b>${esc2(p.desc)}</b><br>${esc2(p.cod)} · existencia actual: <b>${p.inv}</b>${p.cad ? ' · caduca ' + ivFd(p.cad) : ''}`;
+  ivEl('ivm-tipo').value = tipo || 'entrada'; ivEl('ivm-cant').value = ''; ivEl('ivm-motivo').value = '';
+  ivEl('ivm-err').style.display = 'none';
+  ivMovActualizar();
+  ivEl('modal-inv-mov').classList.add('show');
+  setTimeout(() => ivEl('ivm-cant').focus(), 50);
+}
+function ivMovActualizar(){
+  const p = IV.mov; if(!p) return;
+  const t = ivEl('ivm-tipo').value, c = ivEl('ivm-cant').value === '' ? null : parseInt(ivEl('ivm-cant').value, 10);
+  ivEl('ivm-cant-lb').textContent = t === 'ajuste' ? 'Existencia real contada' : 'Cantidad';
+  ivEl('ivm-motivo-req').textContent = (t === 'ajuste' || t === 'merma') ? '(obligatorio)' : '(opcional)';
+  let nueva = null;
+  if(c !== null && !isNaN(c)) nueva = t === 'entrada' ? p.inv + c : t === 'ajuste' ? c : p.inv - c;
+  const el = ivEl('ivm-previo');
+  if(nueva === null){ el.textContent = ''; return; }
+  const delta = nueva - p.inv;
+  el.innerHTML = nueva < 0 ? `<b style="color:#C0392B">No alcanza: solo hay ${p.inv} pieza(s).</b>` : `Quedará en <b>${nueva}</b> pieza(s) (${delta > 0 ? '+' : ''}${delta}).`;
+}
+async function ivGuardarMov(){
+  const p = IV.mov; if(!p) return;
+  const t = ivEl('ivm-tipo').value, c = parseInt(ivEl('ivm-cant').value, 10), motivo = ivEl('ivm-motivo').value.trim(), err = ivEl('ivm-err');
+  const fallo = m => { err.textContent = '⚠️ ' + m; err.style.display = 'block'; };
+  if(isNaN(c) || c < 0 || (t !== 'ajuste' && c === 0)) return fallo(t === 'ajuste' ? 'Escribe la existencia real contada.' : 'La cantidad debe ser mayor a cero.');
+  if((t === 'ajuste' || t === 'merma') && !motivo) return fallo('Escribe el motivo del ' + t + '.');
+  if(t !== 'entrada' && t !== 'ajuste' && c > p.inv) return fallo('No alcanza: solo hay ' + p.inv + ' pieza(s).');
+  const btn = ivEl('ivm-guardar'); btn.disabled = true;
+  const { data, error } = await sb.rpc('inventario_mover', { p_id: p.id, p_tipo: t, p_cantidad: c, p_motivo: motivo || null });
+  btn.disabled = false;
+  if(error){ console.error('[CUIVAN] inventario_mover:', error); return fallo(error.message || 'No se pudo registrar el movimiento.'); }
+  p.inv = data.existencia;
+  ivEl('modal-inv-mov').classList.remove('show');
+  toast('✅ Movimiento registrado · existencia: ' + data.existencia);
+  ivRender();
+  if(ivEl('iv-ov').classList.contains('on')) ivAbrirFicha(p.id);
+}
+
+/* ── Alta / edición de producto (solo admin) ── */
+function ivAbrirProd(id){
+  if(!window.MI_INV_ADMIN) return;
+  const p = id ? IV.P.find(y => y.id === id) : null;
+  IV.prodEd = p;
+  ivEl('ivp-titulo').textContent = p ? 'Editar producto' : 'Nuevo producto';
+  ivEl('ivp-desc').value = p ? p.desc : ''; ivEl('ivp-cod').value = p ? p.cod : '';
+  ivEl('ivp-dep').value = p && p.dep !== 'Sin departamento' ? p.dep : '';
+  ivEl('ivp-costo').value = p && p.costo != null ? p.costo : ''; ivEl('ivp-venta').value = p ? p.venta : '';
+  ivEl('ivp-exist').value = p ? p.inv : 0; ivEl('ivp-exist').disabled = !!p;
+  ivEl('ivp-cad').value = p && p.cad ? p.cad : ''; ivEl('ivp-min').value = p && p.min != null ? p.min : '';
+  ivEl('ivp-baja').style.display = p ? '' : 'none';
+  ivEl('ivp-nota').style.display = p ? '' : 'none';
+  ivEl('ivp-err').style.display = 'none';
+  ivEl('modal-inv-prod').classList.add('show');
+}
+async function ivGuardarProd(){
+  const err = ivEl('ivp-err'), fallo = m => { err.textContent = '⚠️ ' + m; err.style.display = 'block'; };
+  const desc = ivEl('ivp-desc').value.trim(), cod = ivEl('ivp-cod').value.trim();
+  const costo = parseFloat(ivEl('ivp-costo').value || '0'), venta = parseFloat(ivEl('ivp-venta').value || '0');
+  const exist = parseInt(ivEl('ivp-exist').value || '0', 10), minTxt = ivEl('ivp-min').value.trim();
+  if(!desc) return fallo('Escribe la descripción.'); if(!cod) return fallo('Escribe el código.');
+  if(isNaN(costo) || costo < 0 || isNaN(venta) || venta < 0) return fallo('Costo y precio deben ser números válidos.');
+  if(isNaN(exist) || exist < 0) return fallo('La existencia inicial no es válida.');
+  const fila = { codigo: cod, descripcion: desc, departamento: ivEl('ivp-dep').value.trim() || null, costo, precio_venta: venta, caducidad: ivEl('ivp-cad').value || null, stock_minimo: minTxt === '' ? null : Math.max(0, parseInt(minTxt, 10) || 0) };
+  const btn = ivEl('ivp-guardar'); btn.disabled = true;
+  let error;
+  if(IV.prodEd){ ({ error } = await sb.from('inventario_productos').update(fila).eq('id', IV.prodEd.id)); }
+  else {
+    const r = await sb.from('inventario_productos').insert({ ...fila, existencia: 0 }).select('id').single(); error = r.error;
+    if(!error && exist > 0){ const m = await sb.rpc('inventario_mover', { p_id: r.data.id, p_tipo: 'entrada', p_cantidad: exist, p_motivo: 'Existencia inicial' }); error = m.error; }
+  }
+  btn.disabled = false;
+  if(error){ console.error('[CUIVAN] inventario producto:', error); return fallo(error.message || 'No se pudo guardar.'); }
+  ivEl('modal-inv-prod').classList.remove('show');
+  toast(IV.prodEd ? '✅ Producto actualizado' : '✅ Producto creado');
+  const idAbierto = ivEl('iv-ov').classList.contains('on') && IV.prodEd ? IV.prodEd.id : null;
+  await cargarInventario();
+  if(idAbierto) ivAbrirFicha(idAbierto);
+}
+async function ivBajaProd(){
+  const p = IV.prodEd; if(!p) return;
+  const ok = await confirmarAsync({ titulo: '¿Dar de baja el producto?', mensaje: `<b>${esc2(p.desc)}</b> dejará de aparecer en el inventario. Su historial de movimientos se conserva.`, textoConfirmar: 'Dar de baja', icono: '🗑️', danger: true });
+  if(!ok) return;
+  const { error } = await sb.from('inventario_productos').update({ activo: false }).eq('id', p.id);
+  if(error){ toast('⚠️ No se pudo dar de baja'); return; }
+  ivEl('modal-inv-prod').classList.remove('show'); ivCerrarFicha();
+  toast('✅ Producto dado de baja'); cargarInventario();
+}
+
+/* ── Umbrales (solo admin) ── */
+let ivCfgTimer = null;
+function ivCfgCambio(){
+  const c1 = Math.max(1, parseInt(ivEl('iv-c1').value, 10) || 1), c2 = Math.max(c1 + 1, parseInt(ivEl('iv-c2').value, 10) || c1 + 1), c3 = Math.max(0, parseInt(ivEl('iv-c3').value, 10) || 0);
+  IV.cfg = { c1, c2, c3 }; ivRender();
+  if(!window.MI_INV_ADMIN) return;
+  clearTimeout(ivCfgTimer);
+  ivCfgTimer = setTimeout(async () => {
+    const { error } = await sb.from('inventario_config').update({ dias_critico: c1, dias_precaucion: c2, stock_bajo: c3 }).eq('id', true);
+    if(error){ console.error('[CUIVAN] inventario_config:', error); toast('⚠️ No se pudieron guardar los umbrales'); } else toast('✅ Umbrales guardados');
+  }, 700);
+}
+
+/* ── Excel ── */
+async function ivExportar(){
+  if(window.MI_PUEDE_EXPORTAR === false && !window.MI_INV_ADMIN){ toast('No tienes permiso para descargar'); return; }
+  try{ await cargarXLSX(); }catch(e){ toast('⚠️ No se pudo cargar el generador de Excel'); return; }
+  const adm = window.MI_INV_ADMIN, L = ivGetList();
+  const head = ['Estado', 'Código', 'Producto', 'Departamento', 'Existencia', 'Caducidad', 'Días para caducar', ...(adm ? ['Costo', 'Precio venta', 'Margen %', 'Valor a costo'] : ['Precio venta'])];
+  const body = L.map(x => { const { p, e } = x;
+    const base = [IV_NAME[e.g], p.cod, p.desc, p.dep, p.inv, p.cad || '', e.dias === null ? '' : e.dias];
+    return adm ? [...base, p.costo || 0, p.venta, p.costo > 0 ? Math.round((p.venta - p.costo) / p.venta * 1000) / 10 : '', Math.round((p.costo || 0) * p.inv * 100) / 100] : [...base, p.venta]; });
+  const ws = XLSX.utils.aoa_to_sheet([head, ...body]);
+  ws['!cols'] = [{ wch: 15 }, { wch: 16 }, { wch: 52 }, { wch: 20 }, { wch: 11 }, { wch: 12 }, { wch: 12 }, ...(adm ? [{ wch: 11 }, { wch: 12 }, { wch: 10 }, { wch: 13 }] : [{ wch: 12 }])];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Inventario');
+  XLSX.writeFile(wb, `CUIVAN_Inventario_${isoLocal(new Date())}.xlsx`);
+}
+
+/* ── Eventos ── */
+(function ivInit(){
+  ivEl('iv-kpis').addEventListener('click', e => { const b = e.target.closest('.iv-k'); if(b) ivSetF(b.dataset.f); });
+  ivEl('iv-alerta').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if(b){ IV.F = b.dataset.f; IV.vis = 60; ivRender(); } });
+  ivEl('iv-dist').addEventListener('click', e => { const b = e.target.closest('i'); if(b) ivSetF(b.dataset.f); });
+  ivEl('iv-q').addEventListener('input', () => { IV.vis = 60; ivRender(); });
+  ivEl('iv-ord').addEventListener('input', () => { IV.vis = 60; ivRender(); });
+  ivEl('iv-dep').addEventListener('input', () => { IV.dep = ivEl('iv-dep').value; IV.vis = 60; ivRender(); });
+  ivEl('iv-dh').addEventListener('click', () => { const b = ivEl('iv-dbox'), ab = b.style.display === 'none'; b.style.display = ab ? 'block' : 'none'; ivEl('iv-dcar').textContent = ab ? '▴' : '▾'; });
+  ivEl('iv-dtab').addEventListener('click', e => { const r = e.target.closest('tr[data-d]'); if(!r) return; IV.dep = IV.dep === r.dataset.d ? '' : r.dataset.d; ivEl('iv-dep').value = IV.dep; IV.vis = 60; ivRender(); });
+  ivEl('iv-tb').addEventListener('click', e => {
+    const a = e.target.closest('[data-a]'), r = e.target.closest('tr.r'); if(!r) return;
+    if(a){ e.stopPropagation(); ivAbrirMov(r.dataset.id, a.dataset.a); return; }
+    ivAbrirFicha(r.dataset.id);
+  });
+  ivEl('iv-ov').addEventListener('click', e => { if(e.target.id === 'iv-ov') ivCerrarFicha(); });
+  ivEl('iv-bcfg').addEventListener('click', () => ivEl('iv-cfg').classList.toggle('on'));
+  ivEl('iv-bexp').addEventListener('click', ivExportar);
+  ivEl('iv-bnew').addEventListener('click', () => ivAbrirProd(null));
+  ['iv-c1','iv-c2','iv-c3'].forEach(id => ivEl(id).addEventListener('change', ivCfgCambio));
+  ivEl('ivm-tipo').addEventListener('input', ivMovActualizar); ivEl('ivm-cant').addEventListener('input', ivMovActualizar);
+  ivEl('ivm-cancelar').addEventListener('click', () => ivEl('modal-inv-mov').classList.remove('show'));
+  ivEl('ivm-guardar').addEventListener('click', ivGuardarMov);
+  ivEl('ivp-cancelar').addEventListener('click', () => ivEl('modal-inv-prod').classList.remove('show'));
+  ivEl('ivp-guardar').addEventListener('click', ivGuardarProd);
+  ivEl('ivp-baja').addEventListener('click', ivBajaProd);
+})();
 
 document.getElementById('btn-logout').addEventListener('click', async ()=>{
   if(REALTIME_CHANNEL){ sb.removeChannel(REALTIME_CHANNEL); REALTIME_CHANNEL = null; }
@@ -2916,6 +3375,7 @@ async function cargarPersonal(){
     </div>
     <div class="p-permiso-row" data-permiso-id="${p.id}" style="padding:4px 0 10px;margin-top:-4px;border-bottom:1px solid var(--g1);display:flex;gap:16px;flex-wrap:wrap">
       <label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-exportar" ${p.permisos?.puede_exportar !== false ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">⬇️ Puede exportar/descargar el Historial</span></label>
+      ${p.rol !== 'admin' && p.rol !== 'enfermeria' ? `<label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-inventario" ${(p.rol === 'recepcion' ? p.permisos?.puede_ver_inventario !== false : p.permisos?.puede_ver_inventario === true) ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">📦 Puede ver y mover Inventario</span></label>` : ''}
       ${p.rol !== 'admin' ? `<label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-gastos" ${p.permisos?.puede_ver_gastos === true ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">💸 Puede ver y registrar Gastos</span></label>` : ''}
       ${p.rol === 'admin' ? `<label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-papelera" ${p.permisos?.puede_eliminar_papelera !== false ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">🗑️ Puede vaciar/eliminar registros de la Papelera</span></label>` : ''}
       ${p.rol === 'doctor' ? `<label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-directo" ${p.permisos?.efectivo_directo === true ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">💵 Cobra su efectivo directamente (no entra a la caja)</span></label>` : ''}
@@ -2950,6 +3410,12 @@ async function cargarPersonal(){
     if(error){ console.error('[CUIVAN] Error actualizando permiso:', error); toast('⚠️ No se pudo guardar el permiso'); checkboxEl.checked = !checkboxEl.checked; return; }
     toast('✅ Permiso actualizado');
   }
+  contAcceso.querySelectorAll('.p-permiso-inventario').forEach(cb=>{
+    cb.addEventListener('change', (e)=>{
+      const id = e.target.closest('.p-permiso-row').dataset.permisoId;
+      actualizarPermiso(id, 'puede_ver_inventario', e.target.checked, e.target);
+    });
+  });
   contAcceso.querySelectorAll('.p-permiso-gastos').forEach(cb=>{
     cb.addEventListener('change', (e)=>{
       const id = e.target.closest('.p-permiso-row').dataset.permisoId;
@@ -5779,6 +6245,6 @@ document.getElementById('btn-aviso-legal-cerrar').addEventListener('click', ()=>
   document.getElementById('modal-aviso-legal').classList.remove('show');
 });
 </script>
-<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.11.25-1</div>
+<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.02-1</div>
 </body>
 </html>
