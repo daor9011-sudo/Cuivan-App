@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
-<meta name="app-version" content="2026.12.02-3"/>
+<meta name="app-version" content="2026.12.02-4"/>
 <!-- Versión 2026.10.05-2: rol Enfermería con acceso exclusivo a Auditoría. Versión 2026.10.05: módulo Auditoría (solo admin), Historial sin tope de 300, búsqueda tolerante a espacios/acentos, carga paginada en Dashboard/PRM/Cierre -->
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>CUIVAN Consultas — Iniciar sesión</title>
@@ -2222,27 +2222,32 @@ function entrarAlShell(perfil){
   window.MI_INV_ADMIN = perfil.rol === 'admin';
   window.MI_PUEDE_INVENTARIO = perfil.rol === 'admin' || (perfil.rol === 'recepcion' && perfil.permisos?.puede_ver_inventario !== false) || perfil.permisos?.puede_ver_inventario === true;
   document.getElementById('nav-inventario').style.display = window.MI_PUEDE_INVENTARIO ? '' : 'none';
-  // Rentabilidad de farmacia: admin y quien tenga permisos.puede_ver_rentabilidad (la base de datos exige lo mismo)
-  window.MI_PUEDE_RENT = perfil.rol === 'admin' || perfil.permisos?.puede_ver_rentabilidad === true;
+  // Rentabilidad de farmacia: SOLO admin (la base de datos exige lo mismo)
+  window.MI_PUEDE_RENT = perfil.rol === 'admin';
   document.getElementById('nav-rent').style.display = window.MI_PUEDE_RENT ? '' : 'none';
   document.getElementById('cierre-btn-flash').style.display = perfil.rol === 'admin' ? '' : 'none';     // Flash report del Cierre: solo admin
   window.MI_PUEDE_ELIMINAR_PAPELERA = perfil.rol === 'admin' && perfil.permisos?.puede_eliminar_papelera !== false;
   window.MI_PUEDE_EXPORTAR = perfil.permisos?.puede_exportar !== false;
   document.getElementById('btn-export-historial').style.display = window.MI_PUEDE_EXPORTAR ? '' : 'none';
 
-  // Enfermería: acceso EXCLUSIVO a Auditoría. Se ocultan las demás pestañas y no se
-  // consultan datos clínicos ni financieros (además, el RLS de la base se los niega).
+  // Enfermería: Auditoría; si además tiene permisos.solo_farmacia: Registro y Cierre limitados a Producto Farmacia,
+  // y Inventario si tiene ese permiso. No se consultan datos clínicos ni financieros (el RLS de la base se los niega).
+  window.MI_SOLO_FARMACIA = perfil.rol === 'enfermeria' && perfil.permisos?.solo_farmacia === true;
   if(perfil.rol === 'enfermeria'){
+    const ok = new Set(['auditoria']);
+    if(window.MI_SOLO_FARMACIA){ ok.add('registro'); ok.add('cierre'); }
+    if(window.MI_PUEDE_INVENTARIO) ok.add('inventario');
+    const inicial = window.MI_SOLO_FARMACIA ? 'registro' : 'auditoria';
     document.querySelectorAll('#app-nav button').forEach(b => {
-      const esAud = b.dataset.screen2 === 'auditoria';
-      b.style.display = esAud ? '' : 'none';
-      b.classList.toggle('navact', esAud);
+      const mostrar = ok.has(b.dataset.screen2);
+      b.style.display = mostrar ? '' : 'none';
+      b.classList.toggle('navact', b.dataset.screen2 === inicial);
     });
     document.querySelectorAll('.screen2').forEach(x => x.classList.remove('act'));
-    document.getElementById('app-screen-auditoria').classList.add('act');
+    document.getElementById('app-screen-' + inicial).classList.add('act');
     document.getElementById('btn-papelera-toggle').style.display = 'none';
     document.getElementById('btn-export-historial').style.display = 'none';
-    cargarAuditoria();
+    if(window.MI_SOLO_FARMACIA){ fmModo(); } else { cargarAuditoria(); }
     return;
   }
 
@@ -3283,6 +3288,7 @@ document.getElementById('r-paciente').addEventListener('input', (e)=>{
 });
 
 async function guardarRegistro(){
+  if(window.MI_SOLO_FARMACIA) return guardarRegistroFarm();
   const btn = document.getElementById('btn-guardar-registro');
   const paciente = limpiarNombre(document.getElementById('r-paciente').value);
   const telefono = document.getElementById('r-telefono').value.trim();
@@ -3383,6 +3389,59 @@ document.getElementById('r-novino').addEventListener('change', (e)=>{
     document.getElementById(id).classList.toggle('fields-dim-novino', dim);
   });
 });
+
+
+// ── Modo «solo farmacia» (Moisés): Registro y Cierre limitados a Producto Farmacia ──
+// Todo pasa por funciones de la base (farmacia_registrar / farmacia_cierre); no lee ni escribe consultas directamente.
+function fmModo(){
+  const $ = id => document.getElementById(id);
+  const m = $('r-motivo'); m.value = 'Producto Farmacia'; m.dispatchEvent(new Event('change', { bubbles: true }));
+  $('r-fecha').value = isoLocal(new Date());
+  // se ocultan los campos que no aplican a venta de farmacia
+  [m, $('r-doctor'), $('r-tipopaciente'), $('r-novino-box'), $('r-tipoconsulta-wrap'), $('r-monto-wrap')].forEach(el => { const w = el && (el.closest('.fi2') || el); if(w) w.style.display = 'none'; });
+  $('r-novino-box').style.display = 'none';
+  $('r-farm-wrap').style.display = '';
+  rfCargarCat();
+  document.querySelector('#app-screen-registro .tab-title').textContent = '💊 Registrar venta de farmacia';
+  const cf = $('cierre-doctor-filtro'); if(cf) cf.style.display = 'none';
+  const bf = $('cierre-btn-flash'); if(bf) bf.style.display = 'none';
+  refrescarResumen();
+}
+async function guardarRegistroFarm(){
+  const btn = document.getElementById('btn-guardar-registro');
+  const v = id => document.getElementById(id).value;
+  const paciente = limpiarNombre(v('r-paciente')), telefono = v('r-telefono').trim();
+  if(!paciente){ toast('⚠️ Falta el nombre del paciente'); return; }
+  if(!telefono){ toast('⚠️ Falta el teléfono (identificador del paciente)'); return; }
+  if(!RF.items.length){ toast('⚠️ Elige al menos un producto de farmacia'); return; }
+  const dos = document.getElementById('r-pago2-wrap').style.display === 'grid' && v('r-monto2');
+  btn.disabled = true; btn.textContent = 'Guardando...';
+  try {
+    const { data, error } = await sb.rpc('farmacia_registrar', {
+      p_fecha: v('r-fecha'), p_paciente: paciente, p_telefono: telefono,
+      p_items: RF.items.map(it => ({ codigo: it.cod, cantidad: it.cant, precio: it.precio })),
+      p_monto: parseFloat(v('r-monto')) || 0, p_medio_pago: v('r-mediopago'),
+      p_monto_2: dos ? parseFloat(v('r-monto2')) : null, p_medio_pago_2: dos ? v('r-mediopago2') : null,
+      p_factura: document.getElementById('r-factura').checked, p_num_factura: v('r-numfactura').trim() || null,
+      p_notas: v('r-notas').trim() || null
+    });
+    if(error) throw error;
+    const f = (data && data.faltantes) || [];
+    if(f.length) toast('⚠️ Sin existencia suficiente de ' + f.map(x => x.descripcion + ' (faltaron ' + x.faltante + ')').join(', ') + '. Revisa el inventario.');
+    else toast('✅ Venta de farmacia guardada');
+    limpiarRegistro(); fmModo();
+  } catch(err){
+    console.error('[CUIVAN] farmacia_registrar:', err);
+    toast('⚠️ No se pudo guardar: ' + (err.message || 'error desconocido'));
+  }
+  btn.disabled = false; btn.textContent = 'Guardar registro';
+}
+async function cierreFarmacia(desde, hasta){
+  const { data, error } = await sb.rpc('farmacia_cierre', { p_desde: desde, p_hasta: hasta });
+  if(error) return { data: null, error };
+  return { data: (data || []).map(r => ({ monto: r.monto, medio_pago: r.medio_pago, monto_2: r.monto_2, medio_pago_2: r.medio_pago_2, efectivo_directo: r.efectivo_directo,
+    tipo_consulta: r.tipo_consulta, motivo: r.motivo, pacientes: { nombre: r.paciente_nombre }, personal: { id: r.doctor_id, nombre: r.doctor_nombre } })), error: null };
+}
 
 let _miPersonalIdCache = null;
 async function miPersonalId(){
@@ -4039,7 +4098,6 @@ async function cargarPersonal(){
     </div>
     <div class="p-permiso-row" data-permiso-id="${p.id}" style="padding:4px 0 10px;margin-top:-4px;border-bottom:1px solid var(--g1);display:flex;gap:16px;flex-wrap:wrap">
       <label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-exportar" ${p.permisos?.puede_exportar !== false ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">⬇️ Puede exportar/descargar el Historial</span></label>
-      ${p.rol !== 'admin' && p.rol !== 'enfermeria' ? `<label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-rent" ${p.permisos?.puede_ver_rentabilidad === true ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">💊 Puede ver Rentabilidad de farmacia</span></label>` : ''}
       ${p.rol !== 'admin' && p.rol !== 'enfermeria' ? `<label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-inventario" ${(p.rol === 'recepcion' ? p.permisos?.puede_ver_inventario !== false : p.permisos?.puede_ver_inventario === true) ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">📦 Puede ver y mover Inventario</span></label>` : ''}
       ${p.rol !== 'admin' ? `<label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-gastos" ${p.permisos?.puede_ver_gastos === true ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">💸 Puede ver y registrar Gastos</span></label>` : ''}
       ${p.rol === 'admin' ? `<label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-papelera" ${p.permisos?.puede_eliminar_papelera !== false ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">🗑️ Puede vaciar/eliminar registros de la Papelera</span></label>` : ''}
@@ -4075,12 +4133,6 @@ async function cargarPersonal(){
     if(error){ console.error('[CUIVAN] Error actualizando permiso:', error); toast('⚠️ No se pudo guardar el permiso'); checkboxEl.checked = !checkboxEl.checked; return; }
     toast('✅ Permiso actualizado');
   }
-  contAcceso.querySelectorAll('.p-permiso-rent').forEach(cb=>{
-    cb.addEventListener('change', (e)=>{
-      const id = e.target.closest('.p-permiso-row').dataset.permisoId;
-      actualizarPermiso(id, 'puede_ver_rentabilidad', e.target.checked, e.target);
-    });
-  });
   contAcceso.querySelectorAll('.p-permiso-inventario').forEach(cb=>{
     cb.addEventListener('change', (e)=>{
       const id = e.target.closest('.p-permiso-row').dataset.permisoId;
@@ -5338,7 +5390,7 @@ async function cargarCierre(){
     return q;
   };
   const [resCierre, resCorte] = await Promise.all([
-    traerTodo(construirCierre),
+    (window.MI_SOLO_FARMACIA ? cierreFarmacia(desde, hasta) : traerTodo(construirCierre)),
     window.MI_VE_CORTE ? sb.rpc('cierre_gastos_info', { p_desde: desde, p_hasta: hasta }) : Promise.resolve({ data: null, error: null })
   ]);
   const { data, error } = resCierre;
@@ -6916,6 +6968,6 @@ document.getElementById('btn-aviso-legal-cerrar').addEventListener('click', ()=>
   document.getElementById('modal-aviso-legal').classList.remove('show');
 });
 </script>
-<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.02-3</div>
+<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.02-4</div>
 </body>
 </html>
