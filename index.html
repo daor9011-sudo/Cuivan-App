@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
-<meta name="app-version" content="2026.12.02-2"/>
+<meta name="app-version" content="2026.12.02-3"/>
 <!-- Versión 2026.10.05-2: rol Enfermería con acceso exclusivo a Auditoría. Versión 2026.10.05: módulo Auditoría (solo admin), Historial sin tope de 300, búsqueda tolerante a espacios/acentos, carga paginada en Dashboard/PRM/Cierre -->
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>CUIVAN Consultas — Iniciar sesión</title>
@@ -760,18 +760,39 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
 .iv-lt{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--g1);font-size:12px}
 .iv-lt input{font:inherit;font-size:12px;border:1px solid var(--g2);border-radius:7px;padding:5px 6px;width:100%}
 .iv-lt .q{grid-column:1/3;color:var(--g6)}.iv-lt .q b{color:var(--navy)}
-#r-farm-wrap{grid-column:1/-1;background:#F3FBF5;border:1px solid #A8D8B4;border-radius:10px;padding:12px 14px}
-#r-farm-wrap .rf-h{font-size:12px;font-weight:800;color:#2E7D4F;margin-bottom:8px}
-#r-farm-res{display:flex;flex-direction:column;gap:4px;margin-top:6px}
-.rf-op{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:#fff;border:1px solid var(--g2);border-radius:8px;padding:7px 10px;cursor:pointer;font:inherit;font-size:12.5px}
-.rf-op:hover{border-color:var(--teal);background:#f4fcfc}.rf-op small{display:block;font-size:10.5px;color:var(--g4)}
-.rf-nada{font-size:12px;color:var(--g6);padding:6px 2px}
-.rf-it{display:grid;grid-template-columns:1fr 62px 84px 90px 28px;gap:6px;align-items:center;background:#fff;border:1px solid var(--g2);border-radius:8px;padding:6px 8px;margin-top:6px;font-size:12.5px}
-.rf-it .n small{display:block;font-size:10.5px;color:var(--g4)}
-.rf-it input{font:inherit;font-size:12.5px;border:1px solid var(--g2);border-radius:7px;padding:5px 6px;width:100%;text-align:right}
-.rf-s{text-align:right}.rf-x{border:0;background:var(--g1);border-radius:7px;cursor:pointer;height:26px}
+#r-farm-wrap{grid-column:1/-1}
+#r-farm-wrap .a-box{border:1.5px solid var(--g2);border-radius:12px;padding:14px 16px;background:var(--g1)}
+#r-farm-wrap .a-filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.a-filtro-btn{border:1.5px solid var(--g2);background:#fff;padding:6px 13px;border-radius:20px;font-size:11.5px;cursor:pointer;font-weight:700;color:var(--g6);font-family:inherit}
+.a-filtro-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.a-search{margin-bottom:10px;width:100%;background:#fff;border:1px solid var(--g2);border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;color:var(--navy);outline:none;box-sizing:border-box}
+.a-search:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,191,191,.14)}
+.a-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;max-height:220px;overflow-y:auto;padding-right:4px;margin-bottom:14px}
+.a-chip{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:9px;border:1.5px solid var(--g2);background:#fff;cursor:pointer;user-select:none;transition:.15s}
+.a-chip:hover{border-color:rgba(42,191,191,.5)}.a-chip.on{background:var(--teal-soft);border-color:rgba(42,191,191,.5)}
+.a-chip input{margin-top:2px;flex-shrink:0;accent-color:var(--teal);width:15px;height:15px;pointer-events:none}
+.a-chip .nom{font-size:12px;font-weight:700;color:var(--navy);line-height:1.3;text-transform:none}
+.a-chip .ref{font-size:10px;color:var(--g4);margin-top:1px;font-weight:400;text-transform:none}
+.a-chip .stk{display:inline-block;margin-left:6px;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#EAF7EE;color:#2E7D4F;white-space:nowrap}
+.a-chip .stk.no{background:#FDEDEA;color:#B8481F}
+.a-empty{padding:14px;font-size:12px;color:var(--g6);text-align:center;grid-column:1/-1}
+.a-seleccion{border-top:1px dashed var(--g2);padding-top:12px}
+.a-seleccion-titulo{font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--g6);margin-bottom:10px}
+.a-vacio{font-size:12px;color:var(--g6);padding:6px 0}
+.a-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--g2);flex-wrap:wrap}
+.a-row:last-of-type{border-bottom:none}
+.a-row .nom{flex:1 1 150px;min-width:0;font-size:12.5px;font-weight:700;color:var(--navy)}
+.a-row .ref{font-size:10px;color:var(--g4);font-weight:400;margin-left:6px}
+.a-row .monto-wrap{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid rgba(42,191,191,.5);border-radius:7px;padding:0 8px;width:120px;flex-shrink:0}
+.a-row .monto-wrap span{font-size:12px;color:var(--g6);font-weight:700}
+.a-row .monto-wrap input{border:none;padding:7px 0;font-size:13px;width:100%;outline:none;text-align:right;font-family:inherit;color:var(--navy)}
+.a-row .quitar{background:none;border:none;color:#D64545;cursor:pointer;font-size:15px;padding:2px 4px;line-height:1;flex-shrink:0}
+.a-qty{display:flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--g2);border-radius:7px;flex-shrink:0}
+.a-qty button{border:0;background:none;width:28px;height:30px;font-size:16px;font-weight:700;cursor:pointer;color:var(--navy)}
+.a-qty b{min-width:24px;text-align:center;font-size:13px}
+.sub-farm{min-width:76px;text-align:right;font-weight:800;font-size:13px;color:var(--navy)}
 #r-farm-tot{font-weight:800;font-size:13px;text-align:right;margin-top:8px;color:#2E7D4F}
-@media(max-width:600px){.rf-it{grid-template-columns:1fr 56px 74px 28px}.rf-s{display:none}}
+@media (max-width:560px){.a-row .nom{flex-basis:100%}}
 /* ══════════ Menú lateral: riel de íconos (escritorio) y barra inferior (celular) — como Skin ══════════ */
 .s3-navrow{display:none!important}
 #app-view.act{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto 1fr auto}
@@ -910,10 +931,14 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
           <input class="app-input" type="text" id="r-tipoconsulta-libre" placeholder="Descripción" style="display:none"/>
         </div>
         <div class="fi2" id="r-farm-wrap" style="display:none">
-          <div class="rf-h">💊 Productos del inventario <span style="font-weight:600;color:var(--g6)">· descuentan existencia (lote que caduca primero) y cuentan en Rentabilidad</span></div>
-          <input class="app-input" type="search" id="r-farm-q" placeholder="🔎 Busca un producto por nombre o código…" autocomplete="off"/>
-          <div id="r-farm-res"></div><div id="r-farm-items"></div><div id="r-farm-tot"></div>
-          <div style="font-size:11px;color:var(--g6);margin-top:6px">Si no eliges productos aquí, se guarda solo el texto de arriba (sin mover inventario).</div>
+          <label class="lbl2">Productos de farmacia <span style="color:#e53e3e;font-weight:700;text-transform:none;letter-spacing:0">· descuentan del inventario y cuentan en Rentabilidad</span></label>
+          <div class="a-box">
+            <div class="a-filtros" id="r-farm-filtros"><button type="button" class="a-filtro-btn active" data-f="todos">Todos</button><button type="button" class="a-filtro-btn" data-f="stock">✅ Con existencia</button></div>
+            <input class="a-search" type="text" id="r-farm-q" placeholder="🔎 Buscar producto de farmacia por nombre o código..." autocomplete="off"/>
+            <div class="a-grid" id="r-farm-grid"></div>
+            <div class="a-seleccion"><div class="a-seleccion-titulo">Seleccionados y su valor cobrado</div><div id="r-farm-items"></div><div id="r-farm-tot"></div></div>
+          </div>
+          <div style="font-size:11px;color:var(--g6);margin-top:6px">Si no eliges productos aquí, se guarda solo el texto de «Nombre del producto» (sin mover inventario).</div>
         </div>
         <div class="fi2"><label class="lbl2">Tipo de Paciente</label>
           <select class="app-input" id="r-tipopaciente">
@@ -2788,9 +2813,11 @@ async function ivCargaAplicar(){
 })();
 
 /* ═══════════ REGISTRO · venta de productos de farmacia (descuenta del inventario) ═══════════ */
-const RF = { cat: null, cargando: false, items: [] };
+const RF = { cat: null, cargando: false, items: [], filtro: 'todos' };
 const rfEl = id => document.getElementById(id);
 const rfMoney = n => '$' + Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const rfMoney0 = n => '$' + Math.round(Number(n || 0)).toLocaleString('es-MX');
+const rfNorm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 function rfVisible(){
   const on = rfEl('r-motivo').value === 'Producto Farmacia' && !rfEl('r-novino').checked;
   rfEl('r-farm-wrap').style.display = on ? '' : 'none';
@@ -2800,27 +2827,29 @@ async function rfCargarCat(){
   if(RF.cat || RF.cargando) return; RF.cargando = true;
   const { data, error } = await sb.rpc('farmacia_catalogo');
   RF.cargando = false;
-  if(error){ console.error('[CUIVAN] farmacia_catalogo:', error); rfEl('r-farm-res').innerHTML = '<div class="rf-nada">No se pudo cargar el catálogo de farmacia.</div>'; return; }
+  if(error){ console.error('[CUIVAN] farmacia_catalogo:', error); rfEl('r-farm-grid').innerHTML = '<div class="a-empty">No se pudo cargar el catálogo de farmacia.</div>'; return; }
   RF.cat = (data || []).map(x => ({ cod: x.codigo, desc: x.descripcion, dep: x.departamento, precio: Number(x.precio_venta || 0), ex: Number(x.existencia || 0) }));
-  rfBuscar();
+  rfGrid();
 }
-function rfBuscar(){
-  const q = rfEl('r-farm-q').value.trim().toLowerCase(), box = rfEl('r-farm-res');
-  if(q.length < 2){ box.innerHTML = ''; return; }
-  if(!RF.cat){ box.innerHTML = '<div class="rf-nada">Cargando catálogo…</div>'; return; }
-  const L = RF.cat.filter(p => p.desc.toLowerCase().includes(q) || p.cod.toLowerCase().includes(q)).sort((a, b) => (b.ex > 0) - (a.ex > 0) || a.desc.localeCompare(b.desc)).slice(0, 8);
-  box.innerHTML = L.map(p => `<button type="button" class="rf-op" data-c="${esc2(p.cod)}"><span><b>${esc2(p.desc)}</b><small>${esc2(p.cod)}</small></span><span style="text-align:right"><b>${rfMoney(p.precio)}</b><small style="color:${p.ex > 0 ? '#2E9E6B' : '#D64545'}">${p.ex > 0 ? p.ex + ' pzas' : 'Sin existencia'}</small></span></button>`).join('') || '<div class="rf-nada">Sin resultados.</div>';
+function rfGrid(){
+  const box = rfEl('r-farm-grid');
+  if(!RF.cat){ box.innerHTML = '<div class="a-empty">Cargando catálogo…</div>'; return; }
+  const q = rfNorm(rfEl('r-farm-q').value.trim());
+  const L = RF.cat.filter(p => (RF.filtro !== 'stock' || p.ex > 0) && (!q || rfNorm(p.desc).includes(q) || rfNorm(p.cod).includes(q)));
+  if(!L.length){ box.innerHTML = '<div class="a-empty">Sin resultados</div>'; return; }
+  const sel = new Set(RF.items.map(i => i.cod));
+  box.innerHTML = L.slice(0, 120).map(p => `<label class="a-chip ${sel.has(p.cod) ? 'on' : ''}" data-c="${esc2(p.cod)}"><input type="checkbox" ${sel.has(p.cod) ? 'checked' : ''}/><div><div class="nom">${esc2(p.desc)}</div><div class="ref">ref. ${rfMoney0(p.precio)}<span class="stk ${p.ex > 0 ? '' : 'no'}" title="Existencia en inventario">${p.ex > 0 ? p.ex + ' en stock' : 'sin stock'}</span></div></div></label>`).join('') + (L.length > 120 ? `<div class="a-empty">Mostrando 120 de ${L.length}. Escribe para filtrar.</div>` : '');
 }
-function rfAgregar(cod){
-  const p = RF.cat.find(x => x.cod === cod); if(!p) return;
-  const it = RF.items.find(x => x.cod === cod);
-  if(it) it.cant++; else RF.items.push({ cod, desc: p.desc, cant: 1, precio: p.precio, ex: p.ex });
-  rfEl('r-farm-q').value = ''; rfEl('r-farm-res').innerHTML = '';
-  rfRender(true);
+function rfToggle(cod){
+  const i = RF.items.findIndex(x => x.cod === cod);
+  if(i >= 0) RF.items.splice(i, 1);
+  else { const p = RF.cat.find(x => x.cod === cod); if(!p) return; RF.items.push({ cod, desc: p.desc, cant: 1, precio: p.precio, sug: p.precio, ex: p.ex }); }
+  rfGrid(); rfRender(true);
+  if(!RF.items.length){ rfEl('r-monto').value = 0; rfEl('r-tipoconsulta-libre').value = ''; rfEl('r-monto').dispatchEvent(new Event('input', { bubbles: true })); }
 }
 function rfRender(sync){
   const box = rfEl('r-farm-items');
-  box.innerHTML = RF.items.map((it, i) => `<div class="rf-it" data-i="${i}"><div class="n"><b>${esc2(it.desc)}</b>${it.cant > it.ex ? `<small style="color:#C0392B">Solo hay ${it.ex} pza(s): se registrará igual y quedará faltante</small>` : `<small>${it.ex} en existencia</small>`}</div><input type="number" class="rf-c" min="1" step="1" value="${it.cant}" title="Piezas"><input type="number" class="rf-p" min="0" step="0.01" value="${it.precio}" title="Precio unitario"><b class="rf-s">${rfMoney(it.cant * it.precio)}</b><button type="button" class="rf-x" title="Quitar">✕</button></div>`).join('');
+  box.innerHTML = RF.items.length ? RF.items.map((it, i) => `<div class="a-row farm" data-i="${i}"><div class="nom">${esc2(it.desc)}<span class="ref">ref. ${rfMoney0(it.sug)}</span>${it.cant > it.ex ? `<div style="font-size:10.5px;color:#C0392B;font-weight:600">Solo hay ${it.ex} pza(s): se registra igual y queda faltante</div>` : ''}</div><div class="a-qty"><button type="button" class="qty-menos">−</button><b>${it.cant}</b><button type="button" class="qty-mas">+</button></div><div class="monto-wrap" title="Precio por pieza"><span>$</span><input type="number" min="0" step="0.01" class="precio-unit" value="${it.precio}"/></div><div class="sub-farm">${rfMoney0(it.cant * it.precio)}</div><button class="quitar" type="button">✕</button></div>`).join('') : '<div class="a-vacio">Todavía no has seleccionado ningún producto.</div>';
   const tot = RF.items.reduce((a, it) => a + it.cant * it.precio, 0);
   rfEl('r-farm-tot').textContent = RF.items.length ? 'Total productos: ' + rfMoney(tot) : '';
   if(sync && RF.items.length) rfSync(tot);
@@ -2830,7 +2859,7 @@ function rfSync(tot){
   rfEl('r-tipoconsulta-libre').value = RF.items.map(it => it.cant + '× ' + it.desc).join('; ').slice(0, 300);
   ['r-monto', 'r-tipoconsulta-libre'].forEach(id => rfEl(id).dispatchEvent(new Event('input', { bubbles: true })));
 }
-function rfLimpiar(){ RF.items = []; if(rfEl('r-farm-q')) rfEl('r-farm-q').value = ''; rfEl('r-farm-res').innerHTML = ''; rfRender(false); RF.cat = null; rfVisible(); }
+function rfLimpiar(){ RF.items = []; if(rfEl('r-farm-q')) rfEl('r-farm-q').value = ''; rfRender(false); RF.cat = null; RF.filtro = 'todos'; document.querySelectorAll('#r-farm-filtros .a-filtro-btn').forEach(b => b.classList.toggle('active', b.dataset.f === 'todos')); rfGrid(); rfVisible(); }
 async function rfVender(consultaId){
   if(!RF.items.length) return null;
   const { data, error } = await sb.rpc('farmacia_vender', { p_consulta: consultaId, p_items: RF.items.map(it => ({ codigo: it.cod, cantidad: it.cant, precio: it.precio })) });
@@ -2841,16 +2870,17 @@ async function rfVender(consultaId){
 }
 (function rfInit(){
   rfEl('r-motivo').addEventListener('change', rfVisible); rfEl('r-novino').addEventListener('change', rfVisible);
-  rfEl('r-farm-q').addEventListener('input', rfBuscar);
-  rfEl('r-farm-res').addEventListener('click', e => { const b = e.target.closest('.rf-op'); if(b) rfAgregar(b.dataset.c); });
+  rfEl('r-farm-q').addEventListener('input', rfGrid);
+  rfEl('r-farm-filtros').addEventListener('click', e => { const b = e.target.closest('.a-filtro-btn'); if(!b) return; RF.filtro = b.dataset.f; document.querySelectorAll('#r-farm-filtros .a-filtro-btn').forEach(x => x.classList.toggle('active', x === b)); rfGrid(); });
+  rfEl('r-farm-grid').addEventListener('click', e => { const c = e.target.closest('.a-chip'); if(!c) return; e.preventDefault(); rfToggle(c.dataset.c); });
   const box = rfEl('r-farm-items');
-  box.addEventListener('input', e => { const row = e.target.closest('.rf-it'); if(!row) return; const it = RF.items[+row.dataset.i];
-    if(e.target.classList.contains('rf-c')) it.cant = Math.max(1, parseInt(e.target.value, 10) || 1);
-    if(e.target.classList.contains('rf-p')) it.precio = Math.max(0, parseFloat(e.target.value) || 0);
-    row.querySelector('.rf-s').textContent = rfMoney(it.cant * it.precio);
-    const tot = RF.items.reduce((a, x) => a + x.cant * x.precio, 0); rfEl('r-farm-tot').textContent = 'Total productos: ' + rfMoney(tot); rfSync(tot); });
-  box.addEventListener('change', e => { if(e.target.classList.contains('rf-c')) rfRender(true); });
-  box.addEventListener('click', e => { const x = e.target.closest('.rf-x'); if(!x) return; RF.items.splice(+x.closest('.rf-it').dataset.i, 1); rfRender(true); if(!RF.items.length){ rfEl('r-monto').value = 0; rfEl('r-tipoconsulta-libre').value = ''; rfEl('r-monto').dispatchEvent(new Event('input', { bubbles: true })); } });
+  const act = () => { const tot = RF.items.reduce((a, x) => a + x.cant * x.precio, 0); rfEl('r-farm-tot').textContent = 'Total productos: ' + rfMoney(tot); rfSync(tot); };
+  box.addEventListener('click', e => { const row = e.target.closest('.a-row'); if(!row) return; const it = RF.items[+row.dataset.i];
+    if(e.target.closest('.quitar')){ rfToggle(it.cod); return; }
+    if(e.target.closest('.qty-mas')) it.cant++; else if(e.target.closest('.qty-menos')) it.cant = Math.max(1, it.cant - 1); else return;
+    rfRender(false); act(); });
+  box.addEventListener('input', e => { if(!e.target.classList.contains('precio-unit')) return; const row = e.target.closest('.a-row'), it = RF.items[+row.dataset.i];
+    it.precio = Math.max(0, parseFloat(e.target.value) || 0); row.querySelector('.sub-farm').textContent = rfMoney0(it.cant * it.precio); act(); });
 })();
 
 // ── Menú lateral: riel de íconos (escritorio) y barra inferior con “Más” (celular) ──
@@ -6886,6 +6916,6 @@ document.getElementById('btn-aviso-legal-cerrar').addEventListener('click', ()=>
   document.getElementById('modal-aviso-legal').classList.remove('show');
 });
 </script>
-<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.02-2</div>
+<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.02-3</div>
 </body>
 </html>
