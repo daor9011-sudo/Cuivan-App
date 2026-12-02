@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
-<meta name="app-version" content="2026.12.02-1"/>
+<meta name="app-version" content="2026.12.02-2"/>
 <!-- Versión 2026.10.05-2: rol Enfermería con acceso exclusivo a Auditoría. Versión 2026.10.05: módulo Auditoría (solo admin), Historial sin tope de 300, búsqueda tolerante a espacios/acentos, carga paginada en Dashboard/PRM/Cierre -->
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>CUIVAN Consultas — Iniciar sesión</title>
@@ -741,6 +741,96 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
 .iv-mv small{display:block;color:var(--g4);font-size:10.5px}
 .iv-noadm .iv-adm{display:none!important}
 @media(max-width:860px){.iv-kpis{grid-template-columns:repeat(3,1fr)}.iv-vals{grid-template-columns:1fr}.iv-dq ul{grid-template-columns:1fr}.iv-hm{display:none}.iv-qa{opacity:1}}
+.iv-tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;flex-wrap:wrap}
+.iv-tabs button{border:1px solid var(--g2);background:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:700;color:var(--g6);cursor:pointer;white-space:nowrap}
+.iv-tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.iv-split{display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:start}
+@media(max-width:900px){.iv-split{grid-template-columns:1fr}}
+.iv-form{background:#fff;border:1px solid var(--g2);border-radius:14px;padding:14px 16px}
+.iv-form h4{font-size:14px;margin-bottom:10px}
+.iv-form .fg{margin-bottom:9px}.iv-form label{display:block;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--g6);margin-bottom:3px}
+.iv-form input{width:100%;font:inherit;font-size:13px;border:1.5px solid var(--g2);border-radius:8px;padding:8px 10px}
+.iv-form .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.iv-hint{font-size:11.5px;color:var(--g6);margin-top:8px;line-height:1.5}
+.iv-fil2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.iv-fil2 .pill{border:1px solid var(--g2);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;color:var(--g6);cursor:pointer}
+.iv-fil2 .pill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.iv-fil2 input,.iv-fil2 select{font:inherit;font-size:13px;border:1px solid var(--g2);border-radius:9px;padding:7px 10px}
+.iv-cin{width:80px;font:inherit;font-size:13px;border:1.5px solid var(--g2);border-radius:8px;padding:6px 8px;text-align:right}
+.iv-lt{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--g1);font-size:12px}
+.iv-lt input{font:inherit;font-size:12px;border:1px solid var(--g2);border-radius:7px;padding:5px 6px;width:100%}
+.iv-lt .q{grid-column:1/3;color:var(--g6)}.iv-lt .q b{color:var(--navy)}
+#r-farm-wrap{grid-column:1/-1;background:#F3FBF5;border:1px solid #A8D8B4;border-radius:10px;padding:12px 14px}
+#r-farm-wrap .rf-h{font-size:12px;font-weight:800;color:#2E7D4F;margin-bottom:8px}
+#r-farm-res{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.rf-op{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:#fff;border:1px solid var(--g2);border-radius:8px;padding:7px 10px;cursor:pointer;font:inherit;font-size:12.5px}
+.rf-op:hover{border-color:var(--teal);background:#f4fcfc}.rf-op small{display:block;font-size:10.5px;color:var(--g4)}
+.rf-nada{font-size:12px;color:var(--g6);padding:6px 2px}
+.rf-it{display:grid;grid-template-columns:1fr 62px 84px 90px 28px;gap:6px;align-items:center;background:#fff;border:1px solid var(--g2);border-radius:8px;padding:6px 8px;margin-top:6px;font-size:12.5px}
+.rf-it .n small{display:block;font-size:10.5px;color:var(--g4)}
+.rf-it input{font:inherit;font-size:12.5px;border:1px solid var(--g2);border-radius:7px;padding:5px 6px;width:100%;text-align:right}
+.rf-s{text-align:right}.rf-x{border:0;background:var(--g1);border-radius:7px;cursor:pointer;height:26px}
+#r-farm-tot{font-weight:800;font-size:13px;text-align:right;margin-top:8px;color:#2E7D4F}
+@media(max-width:600px){.rf-it{grid-template-columns:1fr 56px 74px 28px}.rf-s{display:none}}
+/* ══════════ Menú lateral: riel de íconos (escritorio) y barra inferior (celular) — como Skin ══════════ */
+.s3-navrow{display:none!important}
+#app-view.act{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto 1fr auto}
+#app-view>.s3-strip,#app-view>.app-footer{grid-column:1/-1}
+#app-view>.s3-strip{grid-row:1}#app-view>.app-footer{grid-row:3}
+#app-view>.rail{grid-column:1;grid-row:2}
+#app-view>.appmain{grid-column:2;grid-row:2;min-width:0}
+.rail{background:linear-gradient(180deg,#0B1628,#10213D);border-right:1px solid rgba(255,255,255,.06)}
+.rail-in{position:sticky;top:0;max-height:100vh;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:10px 0 18px;scrollbar-width:none}
+.rail-in::-webkit-scrollbar{display:none}
+.rb2{width:62px;border:0;background:none;color:rgba(255,255,255,.72);padding:8px 2px 6px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:3px;font:700 10px/1.1 var(--font-b);margin:1px 0;text-align:center;cursor:pointer;transition:background .15s,color .15s}
+.rb2 .ic{font-size:19px;line-height:1.1}
+.rb2:hover{background:rgba(255,255,255,.08);color:#fff}
+.rb2.on{background:rgba(42,191,191,.2);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(42,191,191,.7)}
+.rb2.locked{opacity:.35;cursor:not-allowed}
+.rb2:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.rsep{width:36px;height:1px;background:rgba(255,255,255,.14);margin:7px 0;flex:none}
+.railbar,#rail-scr,#rail-sheet{display:none}
+@media (max-width:640px){
+  #app-view.act{display:flex;flex-direction:column}
+  .rail{display:none}
+  .railbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--g2);box-shadow:0 -8px 20px -12px rgba(11,22,40,.3);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  .railbar .rb2{flex:1;width:auto;color:var(--g6);font-size:10.5px}
+  .railbar .rb2:hover{background:var(--g1);color:var(--navy)}
+  .railbar .rb2.on{background:#E3F7F7;color:#07686a;box-shadow:none}
+  #rail-scr:not([hidden]){display:block;position:fixed;inset:0;background:rgba(11,22,40,.45);z-index:70}
+  #rail-sheet:not([hidden]){display:block;position:fixed;left:0;right:0;bottom:0;z-index:71;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -14px 40px rgba(11,22,40,.3);padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px))}
+  #rail-sheet h4{margin:0 0 8px;font:800 14px var(--font-d)}
+  #rail-sheet .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  #rail-sheet .rb2{width:auto;background:var(--g1);color:var(--navy);padding:10px 2px;font-size:10.5px}
+  #rail-sheet .rb2.on{background:#E3F7F7;color:#07686a;box-shadow:none}
+  main.appmain{padding-bottom:92px}
+  .app-footer{padding-bottom:78px}
+}
+/* ═══ Rentabilidad de farmacia ═══ */
+#app-screen-rent{--rojo:#D64545;--ambar:#E0932B;--verde:#2E9E6B}
+.rt-per{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.rt-per>span{font-size:11px;font-weight:700;color:var(--g6);text-transform:uppercase;letter-spacing:.5px}
+.rt-per>div,.rt-seg{display:inline-flex;background:var(--g1);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.rt-per button,.rt-seg button{border:0;background:none;padding:6px 12px;border-radius:8px;font:inherit;font-size:12px;font-weight:700;color:var(--g6);cursor:pointer}
+.rt-per button.on,.rt-seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(11,22,40,.15)}
+.rt-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:12px}
+.rt-k{background:#fff;border:1px solid var(--g2);border-radius:14px;padding:12px 14px}
+.rt-k .l{font-size:11px;color:var(--g6);font-weight:700}.rt-k .v{font-weight:800;font-size:20px;margin-top:3px}.rt-k .d{font-size:11px;margin-top:3px;font-weight:700}
+.rt-k.main{border-color:var(--teal);background:#f2fbfb}
+.up{color:var(--verde)}.dn{color:var(--rojo)}.fl2{color:var(--g6)}
+.rt-ins{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.rt-ins div{background:#fffbe6;border:1px solid #f0e2a0;color:#6b5600;border-radius:10px;padding:8px 12px;font-size:12.5px}.rt-ins div.ok{background:#e6f6ee;border-color:#b6e0c9;color:#1d6b47}
+.rt-pn{margin-bottom:12px}
+.rt-ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;flex-wrap:wrap}.rt-ph b{font-size:14px;display:block}.rt-ph small{color:var(--g6);font-size:11.5px}
+.rt-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){.rt-cols{grid-template-columns:1fr}.rt-kpis{grid-template-columns:repeat(2,1fr)}}
+.rt-bar{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:8px;align-items:center;font-size:12px;margin:7px 0}
+.rt-bar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt-bar .b{height:12px;border-radius:99px;background:var(--g1);position:relative;overflow:hidden}
+.rt-bar .b i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.rt-podio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.rt-pod{background:#fff;border:1px solid var(--g2);border-radius:14px;padding:14px;text-align:center}.rt-pod .m{font-size:26px}.rt-pod b{display:block;font-size:13px;margin:4px 0}.rt-pod .n{font-weight:800;font-size:18px}
+.rt-abc{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;font-size:11px;font-weight:800;color:#fff}
+.rt-abc.A{background:var(--verde)}.rt-abc.B{background:var(--ambar)}.rt-abc.C{background:var(--gris,#8a96a8)}
+.iv-tabs em{font-style:normal;background:#fdecec;color:#D64545;border-radius:99px;padding:1px 7px;font-size:11px;margin-left:4px}.iv-tabs em:empty{display:none}
+#rt-chart svg{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
@@ -779,8 +869,13 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
       <button data-screen2="gastos" id="nav-gastos" style="display:none"><span>💸</span>Gastos</button>
       <button data-screen2="efectivo" id="nav-efectivo" style="display:none"><span>💵</span>Efectivo</button>
       <button data-screen2="inventario" id="nav-inventario" style="display:none"><span>📦</span>Inventario</button>
+      <button data-screen2="rent" id="nav-rent" style="display:none"><span>💊</span>Rentabilidad</button>
     </div>
   </div>
+
+  <nav class="rail" id="rail" aria-label="Menú principal"></nav>
+  <div class="railbar" id="railbar" aria-label="Menú principal"></div>
+  <div id="rail-scr" hidden></div><div id="rail-sheet" hidden></div>
 
   <main class="appmain">
     <div id="ct-banner"></div>
@@ -813,6 +908,12 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
         <div class="fi2" id="r-tipoconsulta-wrap"><label class="lbl2" id="r-tipoconsulta-label">Tipo de Consulta</label>
           <select class="app-input" id="r-tipoconsulta-select"><option value="">Selecciona un motivo primero</option></select>
           <input class="app-input" type="text" id="r-tipoconsulta-libre" placeholder="Descripción" style="display:none"/>
+        </div>
+        <div class="fi2" id="r-farm-wrap" style="display:none">
+          <div class="rf-h">💊 Productos del inventario <span style="font-weight:600;color:var(--g6)">· descuentan existencia (lote que caduca primero) y cuentan en Rentabilidad</span></div>
+          <input class="app-input" type="search" id="r-farm-q" placeholder="🔎 Busca un producto por nombre o código…" autocomplete="off"/>
+          <div id="r-farm-res"></div><div id="r-farm-items"></div><div id="r-farm-tot"></div>
+          <div style="font-size:11px;color:var(--g6);margin-top:6px">Si no eliges productos aquí, se guarda solo el texto de arriba (sin mover inventario).</div>
         </div>
         <div class="fi2"><label class="lbl2">Tipo de Paciente</label>
           <select class="app-input" id="r-tipopaciente">
@@ -1137,6 +1238,8 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
         </div>
       </div>
       <div id="iv-root">
+        <div class="iv-tabs" id="iv-tabs"><button type="button" data-t="exist" class="on">📦 Existencias</button><button type="button" data-t="ent">🚚 Entradas</button><button type="button" data-t="conteo">🧮 Conteo físico</button><button type="button" data-t="movs">🔄 Movimientos</button></div>
+        <div id="iv-p-exist">
         <div id="iv-alerta"></div>
         <div class="iv-kpis" id="iv-kpis"></div>
         <div class="iv-dist" id="iv-dist"></div><div class="iv-distl" id="iv-distl"></div>
@@ -1147,7 +1250,7 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
           <select id="iv-ord"><option value="g">Más graves primero</option><option value="cad">Caducidad más próxima</option><option value="stk">Menor existencia</option><option value="az">A–Z</option><option value="val" class="iv-adm">Mayor valor (costo)</option></select>
           <button class="iv-btn s" id="iv-bcfg" type="button">⚙️ Umbrales</button>
           <button class="iv-btn s" id="iv-bexp" type="button">⬇️ Excel</button>
-          <button class="iv-btn iv-adm" id="iv-bnew" type="button">＋ Nuevo producto</button>
+          <button class="iv-btn s iv-adm" id="iv-bcarga" type="button">⬆ Cargar Excel</button><input type="file" id="iv-fcarga" accept=".xlsx,.xls" hidden/><button class="iv-btn iv-adm" id="iv-bnew" type="button">＋ Nuevo producto</button>
         </div>
         <div class="iv-cfg" id="iv-cfg">
           <label>🔴 Crítico si caduca en ≤ <input type="number" id="iv-c1" min="1"/> días</label>
@@ -1159,7 +1262,79 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
         <div class="iv-tbl"><div class="sc"><table><thead><tr><th style="width:34px"></th><th>Producto</th><th class="iv-hm">Departamento</th><th class="iv-num">Existencia</th><th>Caducidad</th><th class="iv-num iv-hm iv-adm">Costo</th><th class="iv-num iv-hm">Venta</th><th class="iv-num iv-hm iv-adm">Margen</th><th class="iv-num iv-hm iv-adm">Valor stock</th><th style="width:96px"></th></tr></thead><tbody id="iv-tb"></tbody></table></div><div class="iv-more" id="iv-more"></div></div>
         <div class="iv-leg"><span><i style="background:var(--vencido)"></i>Vencido</span><span><i style="background:var(--rojo)"></i>Crítico</span><span><i style="background:var(--ambar)"></i>Precaución / existencia baja</span><span><i style="background:var(--verde)"></i>En orden</span><span><i style="background:var(--gris)"></i>Agotado o sin caducidad</span></div>
         <div class="iv-dq"><h3>🧹 Calidad de datos</h3><ul id="iv-dq"></ul></div>
+        </div>
+        <div id="iv-p-ent" style="display:none"><div class="iv-split">
+          <div class="iv-form"><h4>🚚 Registrar entrada de mercancía</h4>
+            <div class="fg"><label>Producto</label><input type="text" id="iv-e-prod" list="iv-dl-prod" placeholder="Escribe el nombre o código…" autocomplete="off"/><datalist id="iv-dl-prod"></datalist></div>
+            <div class="r2"><div class="fg"><label>Piezas</label><input type="number" id="iv-e-q" min="1" step="1" placeholder="0"/></div><div class="fg iv-adm"><label>Costo unitario $</label><input type="number" id="iv-e-c" min="0" step="0.01" placeholder="Opcional"/></div></div>
+            <div class="r2"><div class="fg"><label>Caducidad</label><input type="date" id="iv-e-cad"/></div><div class="fg"><label>Lote</label><input type="text" id="iv-e-lote" placeholder="Opcional"/></div></div>
+            <div class="r2"><div class="fg"><label>Proveedor</label><input type="text" id="iv-e-prov" placeholder="Opcional"/></div><div class="fg"><label>N° factura</label><input type="text" id="iv-e-fact" placeholder="Opcional"/></div></div>
+            <div class="fg"><label>Fecha de entrada</label><input type="date" id="iv-e-fecha"/></div>
+            <div class="cj-nota warn" id="ive-err" style="display:none"></div>
+            <button type="button" class="iv-btn" id="iv-e-guardar" style="width:100%;padding:10px">✓ Guardar entrada</button>
+            <p class="iv-hint">Suma las piezas al lote con esa caducidad (si no existe, crea el lote). <span class="iv-adm">Si pones costo, pasa a ser el costo del producto.</span> Para un producto que aún no existe, créalo primero con «Nuevo producto».</p>
+          </div>
+          <div><div class="iv-tbl"><div style="padding:12px 14px"><b style="font-size:14px">Últimas entradas</b></div><div class="sc"><table><thead><tr><th>Fecha</th><th>Producto</th><th class="iv-num">Piezas</th><th>Caducidad</th><th>Proveedor · factura</th><th>Registró</th></tr></thead><tbody id="iv-tb-ent"></tbody></table></div></div></div>
+        </div></div>
+        <div id="iv-p-conteo" style="display:none">
+          <div class="cj-nota info">🧮 <b>Conteo físico.</b> Captura lo que hay en el mostrador. Solo se ajustan los renglones que cambies (se marcan en amarillo); cada ajuste queda en Movimientos con tu nombre.</div>
+          <div class="iv-fil2" id="iv-c-fil"><button type="button" class="pill on" data-c="con">Con existencia</button><button type="button" class="pill" data-c="todos">Todos</button><select id="iv-c-dep"></select><input type="search" id="iv-c-q" placeholder="🔎 Buscar producto…" style="flex:1;min-width:160px"/></div>
+          <div class="iv-tbl"><div class="sc"><table><thead><tr><th>Producto</th><th class="iv-num">En sistema</th><th class="iv-num">Físico</th><th class="iv-num">Diferencia</th></tr></thead><tbody id="iv-tb-c"></tbody></table></div></div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:12px;flex-wrap:wrap"><span class="iv-hint" id="iv-c-res"></span><button type="button" class="iv-btn" id="iv-c-aplicar" disabled>✓ Aplicar ajustes</button></div>
+        </div>
+        <div id="iv-p-movs" style="display:none">
+          <div class="iv-fil2" id="iv-m-fil"><button type="button" class="pill on" data-m="">Todos</button><button type="button" class="pill" data-m="venta">🛒 Ventas</button><button type="button" class="pill" data-m="entrada">🚚 Entradas</button><button type="button" class="pill" data-m="ajuste">✏️ Ajustes</button><button type="button" class="pill" data-m="merma">🗑️ Mermas</button><button type="button" class="pill" data-m="salida">－ Salidas</button><button type="button" class="pill" data-m="devolucion">↩️ Devoluciones</button></div>
+          <div class="iv-tbl"><div class="sc"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Producto</th><th class="iv-num">Piezas</th><th>Detalle</th><th>Quién</th></tr></thead><tbody id="iv-tb-m"></tbody></table></div></div>
+          <p class="iv-hint">🛒 Las ventas de farmacia que se registran en <b>Registro</b> descuentan solas, del lote que caduca primero. Si se elimina el registro, las piezas regresan. Últimos 120 días.</p>
+        </div>
       </div>
+    </div>
+    <div class="card screen2" id="app-screen-rent">
+      <div class="sk-hero">
+        <div class="sk-hero-top">
+          <div class="sk-hero-ico">💊</div>
+          <div style="flex:1;min-width:220px"><h1>Rentabilidad de farmacia</h1><p>Cuánto entra, cuánto cuesta lo que se vendió, qué se mueve, qué se queda parado y qué se va a agotar.</p></div>
+          <div style="display:flex;align-items:center;gap:8px"><span id="rt-stamp" style="font-size:11px;opacity:.8"></span><button type="button" class="iv-btn" id="rt-refresh" style="background:rgba(255,255,255,.15)">↻ Actualizar</button></div>
+        </div>
+      </div>
+      <div class="iv-tabs" id="rt-tabs"><button type="button" data-t="tend" class="on">📈 Tendencias</button><button type="button" data-t="rank">🏆 Ranking de productos</button><button type="button" data-t="sm">🧊 Sin movimiento <em id="rt-cn-sm"></em></button><button type="button" data-t="ag">⚠️ Por agotarse <em id="rt-cn-ag"></em></button><button type="button" data-t="doc">👨‍⚕️ Por doctor</button></div>
+      <p class="iv-hint" style="margin:-4px 0 10px">El costo es el costo del producto al momento de cada venta. Las ventas se registran en <b>Registro → Producto Farmacia</b>.</p>
+      <div class="rt-per" id="rt-perbar"><span>Periodo</span><div id="rt-per"><button data-p="mes" class="on" type="button">Este mes</button><button data-p="mespas" type="button">Mes pasado</button><button data-p="30" type="button">30 días</button><button data-p="90" type="button">90 días</button><button data-p="anio" type="button">Este año</button><button data-p="todo" type="button">Todo</button></div></div>
+
+      <section id="rt-p-tend">
+        <div class="iv-bar"><span style="font-size:12px;font-weight:700;color:var(--g6)">🔎 Filtrar</span><select id="rt-dep"></select><input type="search" id="rt-q" placeholder="Producto…"/><button class="iv-btn s" id="rt-fclr" type="button" style="display:none">Limpiar</button></div>
+        <div class="rt-kpis" id="rt-kpis"></div>
+        <div class="rt-ins" id="rt-ins"></div>
+        <div class="iv-tbl rt-pn"><div class="rt-ph"><div><b>Tendencia de ventas</b><small id="rt-sub-t"></small></div><div class="rt-seg" id="rt-gran"><button data-g="mes" class="on" type="button">Por mes</button><button data-g="sem" type="button">Por semana</button><button data-g="dia" type="button">Por día</button></div></div><div id="rt-chart" style="padding:0 12px 12px"></div></div>
+        <div class="iv-tbl rt-pn"><div class="rt-ph"><div><b>Resumen por mes</b><small>Del ingreso al margen, mes contra mes.</small></div></div><div class="sc"><table><thead><tr><th>Mes</th><th class="iv-num">Ingresos</th><th class="iv-num">Costo producto</th><th class="iv-num">Margen bruto</th><th class="iv-num">Margen %</th><th class="iv-num">Sin costo</th></tr></thead><tbody id="rt-tb-mes"></tbody></table></div></div>
+        <div class="rt-cols">
+          <div class="iv-tbl rt-pn"><div class="rt-ph"><div><b id="rt-t-rk">Ranking</b><small id="rt-sub-rk"></small></div><div class="rt-seg" id="rt-rkv"><button data-v="p" class="on" type="button">Productos</button><button data-v="d" type="button">Departamentos</button></div></div><div id="rt-rk" style="padding:0 14px 14px"></div></div>
+          <div class="iv-tbl rt-pn"><div class="rt-ph"><div><b>Mix de ventas</b><small>Participación en ingresos por departamento</small></div></div><div id="rt-mix" style="padding:0 14px 14px"></div></div>
+        </div>
+        <div class="iv-tbl rt-pn" id="rt-sinc" style="display:none"><div class="rt-ph"><div><b>Vendidos sin costo capturado</b><small id="rt-sub-sc"></small></div></div><div class="sc"><table><thead><tr><th>Producto</th><th class="iv-num">Piezas</th><th class="iv-num">Ingresos</th><th>Última venta</th></tr></thead><tbody id="rt-tb-sc"></tbody></table></div></div>
+      </section>
+
+      <section id="rt-p-rank" style="display:none">
+        <div class="rt-per"><span>Ordenar por</span><div id="rt-ord"><button data-o="ing" class="on" type="button">Ingresos</button><button data-o="pzs" type="button">Piezas</button><button data-o="mg" type="button">Margen $</button><button data-o="mp" type="button">Margen %</button></div></div>
+        <div class="rt-podio" id="rt-podio"></div>
+        <div class="iv-tbl rt-pn"><div class="rt-ph"><div><b>Todos los productos</b><small>Clase ABC por peso en los ingresos, costo y margen de cada producto.</small></div></div><div class="sc"><table><thead><tr><th>#</th><th>Producto</th><th class="iv-num">Piezas</th><th class="iv-num">Ingresos</th><th class="iv-num">% del total</th><th class="iv-num">Costo/pza</th><th class="iv-num">Margen $</th><th class="iv-num">Margen %</th><th>Clase</th></tr></thead><tbody id="rt-tb-rank"></tbody></table></div><div class="iv-more" id="rt-more-rank"></div></div>
+        <p class="iv-hint"><b>Clase A</b> = los productos que juntos suman el 80% de los ingresos; <b>B</b> = hasta el 95%; <b>C</b> = el resto. Los productos sin costo no cuentan margen y quedan al final cuando se ordena por margen.</p>
+      </section>
+
+      <section id="rt-p-sm" style="display:none">
+        <div class="rt-per"><span>Sin ventas en</span><div id="rt-dias"><button data-d="30" class="on" type="button">30 días</button><button data-d="45" type="button">45 días</button><button data-d="90" type="button">90 días</button></div><small style="color:var(--g6)">Productos con existencia que no se han vendido en ese lapso. No depende del periodo de arriba.</small></div>
+        <div class="rt-kpis" id="rt-sm-k" style="grid-template-columns:repeat(3,1fr)"></div>
+        <div class="iv-tbl rt-pn"><div class="rt-ph"><div><b>Productos detenidos</b><small>Ordenados por el capital que tienen parado, de mayor a menor.</small></div></div><div class="sc"><table><thead><tr><th>Producto</th><th class="iv-num">Existencia</th><th>Última venta</th><th class="iv-num">Días sin venta</th><th class="iv-num">Costo/pza</th><th class="iv-num">Capital a costo</th><th class="iv-num">A precio venta</th></tr></thead><tbody id="rt-tb-sm"></tbody></table></div><div class="iv-more" id="rt-more-sm"></div></div>
+      </section>
+
+      <section id="rt-p-ag" style="display:none">
+        <div class="rt-kpis" id="rt-ag-k" style="grid-template-columns:repeat(3,1fr)"></div>
+        <div class="iv-tbl rt-pn"><div class="rt-ph"><div><b>Por agotarse</b><small>Productos con ventas recientes cuya existencia alcanza para pocos días, o que ya están en su mínimo. Ritmo = ventas de los últimos 60 días.</small></div></div><div class="sc"><table><thead><tr><th>Producto</th><th class="iv-num">Existencia</th><th class="iv-num">Mínimo</th><th class="iv-num">Ritmo por semana</th><th class="iv-num">Días de cobertura</th><th>Estado</th></tr></thead><tbody id="rt-tb-ag"></tbody></table></div></div>
+      </section>
+
+      <section id="rt-p-doc" style="display:none">
+        <div class="iv-tbl rt-pn"><div class="rt-ph"><div><b>Ventas de farmacia por doctor</b><small>La venta se acredita a quien atendió en el Registro.</small></div></div><div class="sc"><table><thead><tr><th>Doctor</th><th class="iv-num">Tickets</th><th class="iv-num">Piezas</th><th class="iv-num">Ingresos</th><th class="iv-num">% del total</th><th class="iv-num">Margen $</th><th class="iv-num">Margen %</th></tr></thead><tbody id="rt-tb-doc"></tbody></table></div></div>
+      </section>
     </div>
     <div class="card screen2" id="app-screen-efectivo">
       <div class="sk-hero">
@@ -1333,6 +1508,15 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
         <button class="appbtn appbtn-s" id="ivm-cancelar" type="button">Cancelar</button>
         <button class="appbtn appbtn-p" id="ivm-guardar" type="button">Registrar movimiento</button>
       </div>
+    </div>
+  </div>
+  <div class="modal-overlay2" id="modal-inv-carga">
+    <div class="modal2" style="max-width:460px">
+      <h3>⬆ Actualizar inventario desde Excel</h3>
+      <div class="cj-nota info" id="ivc-res" style="margin-top:10px;line-height:1.7"></div>
+      <div class="cj-nota muted">Se comparan por <b>código + caducidad</b>. Los productos existentes se ajustan a la existencia del archivo (queda en Movimientos) y se actualizan precio y costo; los que no existan se crean.</div>
+      <div class="cj-nota warn" id="ivc-err" style="display:none"></div>
+      <div class="modal-footer2" style="gap:8px"><button class="appbtn appbtn-s" id="ivc-cancelar" type="button">Cancelar</button><button class="appbtn appbtn-p" id="ivc-aplicar" type="button">Aplicar cambios</button></div>
     </div>
   </div>
   <div class="modal-overlay2" id="modal-inv-prod">
@@ -2013,6 +2197,9 @@ function entrarAlShell(perfil){
   window.MI_INV_ADMIN = perfil.rol === 'admin';
   window.MI_PUEDE_INVENTARIO = perfil.rol === 'admin' || (perfil.rol === 'recepcion' && perfil.permisos?.puede_ver_inventario !== false) || perfil.permisos?.puede_ver_inventario === true;
   document.getElementById('nav-inventario').style.display = window.MI_PUEDE_INVENTARIO ? '' : 'none';
+  // Rentabilidad de farmacia: admin y quien tenga permisos.puede_ver_rentabilidad (la base de datos exige lo mismo)
+  window.MI_PUEDE_RENT = perfil.rol === 'admin' || perfil.permisos?.puede_ver_rentabilidad === true;
+  document.getElementById('nav-rent').style.display = window.MI_PUEDE_RENT ? '' : 'none';
   document.getElementById('cierre-btn-flash').style.display = perfil.rol === 'admin' ? '' : 'none';     // Flash report del Cierre: solo admin
   window.MI_PUEDE_ELIMINAR_PAPELERA = perfil.rol === 'admin' && perfil.permisos?.puede_eliminar_papelera !== false;
   window.MI_PUEDE_EXPORTAR = perfil.permisos?.puede_exportar !== false;
@@ -2053,6 +2240,7 @@ function refrescarPantallaActiva(){
   if(activa === 'dash') cargarDashboard();
   if(activa === 'prm') cargarPRM();
   if(activa === 'inventario') cargarInventario();
+  if(activa === 'rent') cargarRentabilidad();
 }
 function activarRealtime(){
   if(REALTIME_CHANNEL) return; // ya está activo, no duplicar
@@ -2124,6 +2312,7 @@ document.getElementById('app-nav').addEventListener('click',(e)=>{
   if(b.dataset.screen2 === 'gastos') cargarGastos();
   if(b.dataset.screen2 === 'efectivo') cargarEfectivo();
   if(b.dataset.screen2 === 'inventario') cargarInventario();
+  if(b.dataset.screen2 === 'rent') cargarRentabilidad();
 });
 
 /* ═══════════ INVENTARIO ═══════════ */
@@ -2169,7 +2358,7 @@ async function cargarInventario(){
   IV.P = (rp.data || []).map(r => ({
     id: r.id, cod: r.codigo, desc: r.descripcion, dep: r.departamento || 'Sin departamento',
     costo: r.costo == null ? null : Number(r.costo), venta: Number(r.precio_venta || 0),
-    inv: Number(r.existencia || 0), cad: r.caducidad, min: r.stock_minimo
+    inv: Number(r.existencia || 0), cad: r.caducidad, min: r.stock_minimo, lote: r.lote
   }));
   IV.listo = true;
   const deps = [...new Set(IV.P.map(p => p.dep))].sort();
@@ -2276,12 +2465,15 @@ async function ivAbrirFicha(id){
   ivEl('iv-dr').innerHTML = `<button class="x" id="iv-dx" type="button">✕</button><span class="iv-chip" style="${ivCol(e.g)}">${IV_NAME[e.g]}</span><h3>${esc2(p.desc)}</h3><small style="color:var(--g4)">${esc2(p.cod)} · ${esc2(p.dep)}</small>
     <div class="gr"><div class="bx"><small>Existencia</small><b>${p.inv} pzas${p.min != null ? ' <span style="font-size:10.5px;color:var(--g6);font-weight:600">(mín. ' + p.min + ')</span>' : ''}</b></div><div class="bx"><small>Caducidad</small><b>${p.cad ? ivFd(p.cad) : 'Sin caducidad'}</b></div>
     ${adm ? `<div class="bx"><small>Costo</small><b>${p.costo ? ivFm(p.costo) : '—'}</b></div><div class="bx"><small>Venta · margen</small><b>${ivFm(p.venta)} · ${mg}</b></div>` : `<div class="bx"><small>Precio de venta</small><b>${ivFm(p.venta)}</b></div>`}</div>
-    ${lots.length > 1 ? `<h4>Lotes de este código</h4>${lots.map(l => `<div class="iv-mv"><span>${l.cad ? ivFd(l.cad) : 'Sin caducidad'}</span><b>${l.inv} pzas</b></div>`).join('')}` : ''}
+    <h4>${lots.length > 1 ? 'Lotes de este código' : 'Lote y caducidad'}</h4>${lots.map(l => `<div class="iv-lt" data-lid="${l.id}"><input type="date" class="lc" value="${l.cad || ''}" title="Caducidad"><input type="text" class="ll" value="${esc2(l.lote || '')}" placeholder="Lote"><button class="iv-btn s" data-g="${l.id}" type="button">💾</button><div class="q"><b>${l.inv}</b> pzas${l.id === p.id ? ' · este renglón' : ''} ${l.id !== p.id ? '<a href="#" data-ab="' + l.id + '" style="margin-left:8px">abrir</a>' : ''}</div></div>`).join('')}
+    <div class="iv-lt" style="grid-template-columns:auto 1fr"><span style="font-weight:600">Mínimo propio</span><input type="number" id="iv-d-min" min="0" step="1" value="${p.min != null ? p.min : ''}" placeholder="Vacío = usa el general (${IV.cfg.c3})"></div>
     <div class="acc"><button class="iv-btn" data-a="entrada" type="button">＋ Entrada</button><button class="iv-btn" data-a="salida" type="button">－ Salida</button><button class="iv-btn s" data-a="ajuste" type="button">✏️ Ajustar existencia</button><button class="iv-btn s" data-a="merma" type="button">🗑️ Dar de baja (merma)</button>${adm ? '<button class="iv-btn s" data-a="editar" type="button" style="grid-column:1/-1">🛠️ Editar producto</button>' : ''}</div>
     <h4>Últimos movimientos</h4><div id="iv-hist"><div class="iv-mv"><span style="color:var(--g6)">Cargando…</span></div></div>`;
   ivEl('iv-ov').classList.add('on');
   ivEl('iv-dx').onclick = ivCerrarFicha;
   ivEl('iv-dr').querySelectorAll('[data-a]').forEach(b => b.onclick = () => b.dataset.a === 'editar' ? ivAbrirProd(p.id) : ivAbrirMov(p.id, b.dataset.a));
+  ivEl('iv-dr').querySelectorAll('[data-g]').forEach(b => b.onclick = () => ivGuardarLote(b.dataset.g, b));
+  ivEl('iv-dr').querySelectorAll('[data-ab]').forEach(a => a.onclick = ev => { ev.preventDefault(); ivAbrirFicha(a.dataset.ab); });
   const { data, error } = await sb.rpc('inventario_historial', { p_id: id, p_limite: 25 });
   const box = ivEl('iv-hist'); if(!box) return;
   if(error){ box.innerHTML = '<div class="iv-mv"><span style="color:var(--rojo)">No se pudo cargar el historial</span></div>'; return; }
@@ -2439,6 +2631,446 @@ async function ivExportar(){
   ivEl('ivp-cancelar').addEventListener('click', () => ivEl('modal-inv-prod').classList.remove('show'));
   ivEl('ivp-guardar').addEventListener('click', ivGuardarProd);
   ivEl('ivp-baja').addEventListener('click', ivBajaProd);
+})();
+
+/* ═══════════ INVENTARIO · pestañas (entradas, conteo, movimientos, carga de Excel) ═══════════ */
+IV.tab = 'exist'; IV.conteo = {}; IV.movF = '';
+function ivTab(t){
+  IV.tab = t;
+  document.querySelectorAll('#iv-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  ['exist','ent','conteo','movs'].forEach(k => { const el = ivEl('iv-p-' + k); if(el) el.style.display = k === t ? '' : 'none'; });
+  if(t === 'ent') ivEntradasPrep();
+  if(t === 'conteo') ivConteoRender();
+  if(t === 'movs') ivMovsCargar();
+}
+const ivTipoTxt = { entrada:'🚚 Entrada', salida:'－ Salida', ajuste:'✏️ Ajuste', merma:'🗑️ Merma', venta:'🛒 Venta', devolucion:'↩️ Devolución' };
+const ivFechaHora = s => { const d = new Date(s); return d.toLocaleDateString('es-MX', { day: '2-digit', month: 'short' }) + ' ' + d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }); };
+
+/* ── Entradas ── */
+function ivEntradasPrep(){
+  const cods = new Map(); IV.P.forEach(p => { if(!cods.has(p.cod)) cods.set(p.cod, p.desc); });
+  ivEl('iv-dl-prod').innerHTML = [...cods].map(([c, d]) => `<option value="${esc2(d)} · ${esc2(c)}"></option>`).join('');
+  if(!ivEl('iv-e-fecha').value) ivEl('iv-e-fecha').value = isoLocal(new Date());
+  ivEntradasLista();
+}
+function ivCodigoDeTexto(t){
+  t = (t || '').trim(); if(!t) return null;
+  const i = t.lastIndexOf(' · '); const c = i >= 0 ? t.slice(i + 3).trim() : t;
+  return IV.P.some(p => p.cod === c) ? c : null;
+}
+async function ivEntradasLista(){
+  const { data, error } = await sb.rpc('inventario_movs', { p_dias: 120, p_tipo: 'entrada' });
+  const tb = ivEl('iv-tb-ent'); if(error){ tb.innerHTML = '<tr><td colspan="6" class="iv-empty">No se pudieron cargar las entradas.</td></tr>'; return; }
+  tb.innerHTML = (data || []).slice(0, 40).map(m => `<tr><td>${m.fecha ? ivFd(m.fecha) : ivFechaHora(m.created_at)}</td><td class="iv-p"><b>${esc2(m.descripcion)}</b><small>${esc2(m.codigo)}</small></td><td class="iv-num"><b>+${m.cantidad}</b></td><td>${m.caducidad ? ivFd(m.caducidad) : '—'}${m.lote ? '<br><small style="color:var(--g4)">Lote ' + esc2(m.lote) + '</small>' : ''}</td><td>${esc2(m.proveedor || '—')}${m.num_factura ? '<br><small style="color:var(--g4)">Fact. ' + esc2(m.num_factura) + '</small>' : ''}</td><td>${esc2(m.quien)}</td></tr>`).join('') || '<tr><td colspan="6" class="iv-empty">Todavía no hay entradas registradas.</td></tr>';
+}
+async function ivGuardarEntrada(){
+  const err = ivEl('ive-err'), fallo = m => { err.textContent = '⚠️ ' + m; err.style.display = 'block'; };
+  err.style.display = 'none';
+  const cod = ivCodigoDeTexto(ivEl('iv-e-prod').value), q = parseInt(ivEl('iv-e-q').value, 10);
+  if(!cod) return fallo('Elige un producto de la lista (escribe y selecciona).');
+  if(isNaN(q) || q <= 0) return fallo('Escribe cuántas piezas llegaron.');
+  const costo = window.MI_INV_ADMIN ? parseFloat(ivEl('iv-e-c').value || '0') : null;
+  if(window.MI_INV_ADMIN && (isNaN(costo) || costo < 0)) return fallo('El costo no es válido.');
+  const btn = ivEl('iv-e-guardar'); btn.disabled = true;
+  const { data, error } = await sb.rpc('inventario_entrada', { p_codigo: cod, p_cantidad: q, p_costo: costo > 0 ? costo : null, p_caducidad: ivEl('iv-e-cad').value || null, p_lote: ivEl('iv-e-lote').value || null, p_proveedor: ivEl('iv-e-prov').value || null, p_factura: ivEl('iv-e-fact').value || null, p_fecha: ivEl('iv-e-fecha').value || null });
+  btn.disabled = false;
+  if(error){ console.error('[CUIVAN] inventario_entrada:', error); return fallo(error.message || 'No se pudo guardar la entrada.'); }
+  ['iv-e-prod','iv-e-q','iv-e-c','iv-e-cad','iv-e-lote','iv-e-prov','iv-e-fact'].forEach(id => ivEl(id).value = '');
+  toast('✅ Entrada registrada');
+  await cargarInventario(); ivEntradasPrep();
+}
+
+/* ── Conteo físico ── */
+function ivConteoRender(){
+  const solo = document.querySelector('#iv-c-fil .pill.on')?.dataset.c !== 'todos', q = ivEl('iv-c-q').value.trim().toLowerCase(), dep = ivEl('iv-c-dep').value;
+  const cur = ivEl('iv-c-dep').value;
+  ivEl('iv-c-dep').innerHTML = '<option value="">Todos los departamentos</option>' + [...new Set(IV.P.map(p => p.dep))].sort().map(d => `<option value="${esc2(d)}">${esc2(d)}</option>`).join('');
+  ivEl('iv-c-dep').value = cur;
+  const L = IV.P.filter(p => (!solo || p.inv > 0) && (!dep || p.dep === dep) && (!q || p.desc.toLowerCase().includes(q) || p.cod.toLowerCase().includes(q))).sort((a, b) => a.desc.localeCompare(b.desc)).slice(0, 150);
+  ivEl('iv-tb-c').innerHTML = L.map(p => { const v = IV.conteo[p.id], d = v === undefined ? null : v - p.inv;
+    return `<tr data-id="${p.id}" style="${d ? 'background:#fffbe6' : ''}"><td class="iv-p"><b>${esc2(p.desc)}</b><small>${esc2(p.cod)}${p.cad ? ' · caduca ' + ivFd(p.cad) : ''}${p.lote ? ' · lote ' + esc2(p.lote) : ''}</small></td><td class="iv-num"><b>${p.inv}</b></td><td class="iv-num"><input type="number" min="0" step="1" class="iv-cin" data-id="${p.id}" value="${v === undefined ? '' : v}" placeholder="${p.inv}"></td><td class="iv-num" id="iv-cd-${p.id}">${d === null ? '' : d === 0 ? '—' : '<b style="color:' + (d < 0 ? 'var(--rojo)' : 'var(--verde)') + '">' + (d > 0 ? '+' : '') + d + '</b>'}</td></tr>`; }).join('') || '<tr><td colspan="4" class="iv-empty">Sin productos con ese filtro.</td></tr>';
+  ivConteoResumen();
+}
+function ivConteoCambios(){ return Object.entries(IV.conteo).filter(([id, v]) => { const p = IV.P.find(x => x.id === id); return p && v !== p.inv; }); }
+function ivConteoResumen(){ const n = ivConteoCambios().length; ivEl('iv-c-res').textContent = n ? n + ' producto(s) con diferencia' : 'Sin cambios todavía'; ivEl('iv-c-aplicar').disabled = !n; }
+async function ivConteoAplicar(){
+  const cam = ivConteoCambios(); if(!cam.length) return;
+  const ok = await confirmarAsync({ titulo: '¿Aplicar el conteo físico?', mensaje: `Se ajustará la existencia de <b>${cam.length}</b> producto(s). Cada ajuste queda en Movimientos con tu nombre.`, textoConfirmar: 'Aplicar ajustes', icono: '🧮' });
+  if(!ok) return;
+  const btn = ivEl('iv-c-aplicar'); btn.disabled = true;
+  const { error } = await sb.rpc('inventario_conteo', { p_items: cam.map(([id, v]) => ({ id, fisico: v })) });
+  if(error){ console.error('[CUIVAN] inventario_conteo:', error); toast('⚠️ ' + (error.message || 'No se pudo aplicar el conteo')); btn.disabled = false; return; }
+  IV.conteo = {}; toast('✅ Conteo aplicado');
+  await cargarInventario(); ivConteoRender();
+}
+
+/* ── Movimientos ── */
+async function ivMovsCargar(){
+  const tb = ivEl('iv-tb-m'); tb.innerHTML = '<tr><td colspan="6" class="iv-empty">Cargando…</td></tr>';
+  const { data, error } = await sb.rpc('inventario_movs', { p_dias: 120, p_tipo: IV.movF || null });
+  if(error){ tb.innerHTML = '<tr><td colspan="6" class="iv-empty">No se pudieron cargar los movimientos.</td></tr>'; return; }
+  tb.innerHTML = (data || []).map(m => `<tr><td>${ivFechaHora(m.created_at)}</td><td>${ivTipoTxt[m.tipo] || esc2(m.tipo)}</td><td class="iv-p"><b>${esc2(m.descripcion)}</b><small>${esc2(m.codigo)}${m.caducidad ? ' · caduca ' + ivFd(m.caducidad) : ''}</small></td><td class="iv-num"><b style="color:${m.cantidad < 0 ? 'var(--rojo)' : 'var(--verde)'}">${m.cantidad > 0 ? '+' : ''}${m.cantidad}</b><br><small style="color:var(--g4)">${m.existencia_antes} → ${m.existencia_despues}</small></td><td>${esc2([m.motivo, m.proveedor, m.num_factura ? 'Fact. ' + m.num_factura : ''].filter(Boolean).join(' · ') || '—')}</td><td>${esc2(m.quien)}</td></tr>`).join('') || '<tr><td colspan="6" class="iv-empty">Sin movimientos en este filtro.</td></tr>';
+}
+
+/* ── Editar lote y mínimo (desde la ficha) ── */
+async function ivGuardarLote(id, btn){
+  const row = btn.closest('[data-lid]'), p = IV.P.find(x => x.id === id);
+  const cad = row.querySelector('.lc').value || null, lote = row.querySelector('.ll').value.trim() || null;
+  const minTxt = ivEl('iv-d-min').value.trim(), minimo = minTxt === '' ? null : Math.max(0, parseInt(minTxt, 10) || 0);
+  btn.disabled = true;
+  const { error } = await sb.rpc('inventario_editar_lote', { p_id: id, p_caducidad: cad, p_lote: lote, p_minimo: minimo });
+  btn.disabled = false;
+  if(error){ console.error('[CUIVAN] inventario_editar_lote:', error); toast('⚠️ ' + (error.message || 'No se pudo guardar')); return; }
+  toast('✅ Guardado'); await cargarInventario(); ivAbrirFicha(p ? p.id : id);
+}
+
+/* ── Cargar Excel (solo admin) ── */
+IV.carga = null;
+const ivNorm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
+const ivTitulo = s => String(s || '').toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+async function ivCargaArchivo(file){
+  if(!file) return;
+  try{ await cargarXLSX(); }catch(e){ toast('⚠️ No se pudo cargar el lector de Excel'); return; }
+  let rows;
+  try{
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
+    rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: null });
+  }catch(e){ toast('⚠️ No se pudo leer el archivo'); return; }
+  const hi = rows.findIndex(r => (r || []).some(c => ivNorm(c) === 'codigo'));
+  if(hi < 0){ toast('⚠️ No encontré la columna «Codigo». Usa el mismo formato del Excel de inventario.'); return; }
+  const H = rows[hi].map(ivNorm), col = n => H.findIndex(h => h === n);
+  const ix = { cod: col('codigo'), desc: col('descripcion'), costo: H.findIndex(h => h.includes('costo')), venta: H.findIndex(h => h.includes('venta')), inv: H.findIndex(h => h === 'inventario' || h === 'existencia'), dep: col('departamento'), cad: H.findIndex(h => h.startsWith('caduc')) };
+  if(ix.cod < 0 || ix.inv < 0){ toast('⚠️ Faltan las columnas «Codigo» e «Inventario».'); return; }
+  const deps = new Map(); IV.P.forEach(p => deps.set(ivNorm(p.dep), p.dep));
+  const num = v => { const n = parseFloat(v); return isNaN(n) ? null : n; };
+  const iso = v => { if(!v) return null; if(v instanceof Date) return isNaN(v) ? null : `${v.getFullYear()}-${String(v.getMonth() + 1).padStart(2, '0')}-${String(v.getDate()).padStart(2, '0')}`; const m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[0] : null; };
+  const filas = rows.slice(hi + 1).filter(r => r && r[ix.cod] != null && String(r[ix.cod]).trim() !== '').map(r => {
+    const d = ix.dep >= 0 && r[ix.dep] ? (deps.get(ivNorm(r[ix.dep])) || ivTitulo(r[ix.dep])) : null;
+    return { codigo: String(r[ix.cod]).trim(), descripcion: ix.desc >= 0 ? String(r[ix.desc] || '').trim() : '', costo: ix.costo >= 0 ? num(r[ix.costo]) : null, precio_venta: ix.venta >= 0 ? num(r[ix.venta]) : null, existencia: Math.max(0, Math.round(num(r[ix.inv]) || 0)), departamento: d, caducidad: ix.cad >= 0 ? iso(r[ix.cad]) : null };
+  });
+  if(!filas.length){ toast('⚠️ El archivo no trae productos'); return; }
+  const { data, error } = await sb.rpc('inventario_cargar', { p_filas: filas, p_archivo: file.name, p_aplicar: false });
+  if(error){ console.error('[CUIVAN] inventario_cargar:', error); toast('⚠️ ' + (error.message || 'No se pudo revisar el archivo')); return; }
+  IV.carga = { filas, archivo: file.name, r: data };
+  ivEl('ivc-res').innerHTML = `<b>${esc2(file.name)}</b> · ${filas.length} renglones<br><br>
+    ✏️ <b>${data.ajustados}</b> producto(s) cambiarán de existencia<br>🆕 <b>${data.nuevos}</b> producto(s)/lote(s) nuevos<br>✔️ <b>${data.sin_cambio}</b> sin cambio de existencia<br>
+    <span style="color:var(--g6)">${data.no_en_archivo} producto(s) del sistema no vienen en el archivo y no se tocan.</span>
+    ${(data.muestra || []).length ? '<br><br><b>Ejemplos de ajuste:</b><br>' + data.muestra.map(m => `${esc2(m.descripcion)}: ${m.antes} → <b>${m.despues}</b>`).join('<br>') : ''}`;
+  ivEl('ivc-err').style.display = 'none';
+  ivEl('modal-inv-carga').classList.add('show');
+}
+async function ivCargaAplicar(){
+  const c = IV.carga; if(!c) return;
+  const btn = ivEl('ivc-aplicar'); btn.disabled = true;
+  const { data, error } = await sb.rpc('inventario_cargar', { p_filas: c.filas, p_archivo: c.archivo, p_aplicar: true });
+  btn.disabled = false;
+  if(error){ console.error('[CUIVAN] inventario_cargar:', error); const e = ivEl('ivc-err'); e.textContent = '⚠️ ' + (error.message || 'No se pudo aplicar'); e.style.display = 'block'; return; }
+  ivEl('modal-inv-carga').classList.remove('show'); IV.carga = null;
+  toast(`✅ Inventario actualizado: ${data.ajustados} ajustados, ${data.nuevos} nuevos`);
+  await cargarInventario();
+}
+(function ivInit2(){
+  ivEl('iv-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if(b) ivTab(b.dataset.t); });
+  ivEl('iv-e-guardar').addEventListener('click', ivGuardarEntrada);
+  ivEl('iv-c-fil').addEventListener('click', e => { const b = e.target.closest('.pill'); if(!b) return; document.querySelectorAll('#iv-c-fil .pill').forEach(x => x.classList.toggle('on', x === b)); ivConteoRender(); });
+  ivEl('iv-c-dep').addEventListener('input', ivConteoRender); ivEl('iv-c-q').addEventListener('input', ivConteoRender);
+  ivEl('iv-tb-c').addEventListener('input', e => { const i = e.target.closest('.iv-cin'); if(!i) return; const p = IV.P.find(x => x.id === i.dataset.id);
+    if(i.value === '') delete IV.conteo[p.id]; else IV.conteo[p.id] = Math.max(0, parseInt(i.value, 10) || 0);
+    const d = IV.conteo[p.id] === undefined ? null : IV.conteo[p.id] - p.inv, c = ivEl('iv-cd-' + p.id);
+    c.innerHTML = d === null ? '' : d === 0 ? '—' : '<b style="color:' + (d < 0 ? 'var(--rojo)' : 'var(--verde)') + '">' + (d > 0 ? '+' : '') + d + '</b>';
+    i.closest('tr').style.background = d ? '#fffbe6' : ''; ivConteoResumen(); });
+  ivEl('iv-c-aplicar').addEventListener('click', ivConteoAplicar);
+  ivEl('iv-m-fil').addEventListener('click', e => { const b = e.target.closest('.pill'); if(!b) return; IV.movF = b.dataset.m; document.querySelectorAll('#iv-m-fil .pill').forEach(x => x.classList.toggle('on', x === b)); ivMovsCargar(); });
+  ivEl('iv-bcarga').addEventListener('click', () => ivEl('iv-fcarga').click());
+  ivEl('iv-fcarga').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; ivCargaArchivo(f); });
+  ivEl('ivc-cancelar').addEventListener('click', () => { ivEl('modal-inv-carga').classList.remove('show'); IV.carga = null; });
+  ivEl('ivc-aplicar').addEventListener('click', ivCargaAplicar);
+})();
+
+/* ═══════════ REGISTRO · venta de productos de farmacia (descuenta del inventario) ═══════════ */
+const RF = { cat: null, cargando: false, items: [] };
+const rfEl = id => document.getElementById(id);
+const rfMoney = n => '$' + Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function rfVisible(){
+  const on = rfEl('r-motivo').value === 'Producto Farmacia' && !rfEl('r-novino').checked;
+  rfEl('r-farm-wrap').style.display = on ? '' : 'none';
+  if(on) rfCargarCat();
+}
+async function rfCargarCat(){
+  if(RF.cat || RF.cargando) return; RF.cargando = true;
+  const { data, error } = await sb.rpc('farmacia_catalogo');
+  RF.cargando = false;
+  if(error){ console.error('[CUIVAN] farmacia_catalogo:', error); rfEl('r-farm-res').innerHTML = '<div class="rf-nada">No se pudo cargar el catálogo de farmacia.</div>'; return; }
+  RF.cat = (data || []).map(x => ({ cod: x.codigo, desc: x.descripcion, dep: x.departamento, precio: Number(x.precio_venta || 0), ex: Number(x.existencia || 0) }));
+  rfBuscar();
+}
+function rfBuscar(){
+  const q = rfEl('r-farm-q').value.trim().toLowerCase(), box = rfEl('r-farm-res');
+  if(q.length < 2){ box.innerHTML = ''; return; }
+  if(!RF.cat){ box.innerHTML = '<div class="rf-nada">Cargando catálogo…</div>'; return; }
+  const L = RF.cat.filter(p => p.desc.toLowerCase().includes(q) || p.cod.toLowerCase().includes(q)).sort((a, b) => (b.ex > 0) - (a.ex > 0) || a.desc.localeCompare(b.desc)).slice(0, 8);
+  box.innerHTML = L.map(p => `<button type="button" class="rf-op" data-c="${esc2(p.cod)}"><span><b>${esc2(p.desc)}</b><small>${esc2(p.cod)}</small></span><span style="text-align:right"><b>${rfMoney(p.precio)}</b><small style="color:${p.ex > 0 ? '#2E9E6B' : '#D64545'}">${p.ex > 0 ? p.ex + ' pzas' : 'Sin existencia'}</small></span></button>`).join('') || '<div class="rf-nada">Sin resultados.</div>';
+}
+function rfAgregar(cod){
+  const p = RF.cat.find(x => x.cod === cod); if(!p) return;
+  const it = RF.items.find(x => x.cod === cod);
+  if(it) it.cant++; else RF.items.push({ cod, desc: p.desc, cant: 1, precio: p.precio, ex: p.ex });
+  rfEl('r-farm-q').value = ''; rfEl('r-farm-res').innerHTML = '';
+  rfRender(true);
+}
+function rfRender(sync){
+  const box = rfEl('r-farm-items');
+  box.innerHTML = RF.items.map((it, i) => `<div class="rf-it" data-i="${i}"><div class="n"><b>${esc2(it.desc)}</b>${it.cant > it.ex ? `<small style="color:#C0392B">Solo hay ${it.ex} pza(s): se registrará igual y quedará faltante</small>` : `<small>${it.ex} en existencia</small>`}</div><input type="number" class="rf-c" min="1" step="1" value="${it.cant}" title="Piezas"><input type="number" class="rf-p" min="0" step="0.01" value="${it.precio}" title="Precio unitario"><b class="rf-s">${rfMoney(it.cant * it.precio)}</b><button type="button" class="rf-x" title="Quitar">✕</button></div>`).join('');
+  const tot = RF.items.reduce((a, it) => a + it.cant * it.precio, 0);
+  rfEl('r-farm-tot').textContent = RF.items.length ? 'Total productos: ' + rfMoney(tot) : '';
+  if(sync && RF.items.length) rfSync(tot);
+}
+function rfSync(tot){
+  rfEl('r-monto').value = Math.round(tot * 100) / 100;
+  rfEl('r-tipoconsulta-libre').value = RF.items.map(it => it.cant + '× ' + it.desc).join('; ').slice(0, 300);
+  ['r-monto', 'r-tipoconsulta-libre'].forEach(id => rfEl(id).dispatchEvent(new Event('input', { bubbles: true })));
+}
+function rfLimpiar(){ RF.items = []; if(rfEl('r-farm-q')) rfEl('r-farm-q').value = ''; rfEl('r-farm-res').innerHTML = ''; rfRender(false); RF.cat = null; rfVisible(); }
+async function rfVender(consultaId){
+  if(!RF.items.length) return null;
+  const { data, error } = await sb.rpc('farmacia_vender', { p_consulta: consultaId, p_items: RF.items.map(it => ({ codigo: it.cod, cantidad: it.cant, precio: it.precio })) });
+  if(error){ console.error('[CUIVAN] farmacia_vender:', error); toast('⚠️ El registro se guardó, pero no se pudo descontar del inventario: ' + (error.message || 'error')); return null; }
+  const f = (data && data.faltantes) || [];
+  if(f.length) toast('⚠️ Sin existencia suficiente de ' + f.map(x => x.descripcion + ' (faltaron ' + x.faltante + ')').join(', ') + '. Revisa el inventario.');
+  return data;
+}
+(function rfInit(){
+  rfEl('r-motivo').addEventListener('change', rfVisible); rfEl('r-novino').addEventListener('change', rfVisible);
+  rfEl('r-farm-q').addEventListener('input', rfBuscar);
+  rfEl('r-farm-res').addEventListener('click', e => { const b = e.target.closest('.rf-op'); if(b) rfAgregar(b.dataset.c); });
+  const box = rfEl('r-farm-items');
+  box.addEventListener('input', e => { const row = e.target.closest('.rf-it'); if(!row) return; const it = RF.items[+row.dataset.i];
+    if(e.target.classList.contains('rf-c')) it.cant = Math.max(1, parseInt(e.target.value, 10) || 1);
+    if(e.target.classList.contains('rf-p')) it.precio = Math.max(0, parseFloat(e.target.value) || 0);
+    row.querySelector('.rf-s').textContent = rfMoney(it.cant * it.precio);
+    const tot = RF.items.reduce((a, x) => a + x.cant * x.precio, 0); rfEl('r-farm-tot').textContent = 'Total productos: ' + rfMoney(tot); rfSync(tot); });
+  box.addEventListener('change', e => { if(e.target.classList.contains('rf-c')) rfRender(true); });
+  box.addEventListener('click', e => { const x = e.target.closest('.rf-x'); if(!x) return; RF.items.splice(+x.closest('.rf-it').dataset.i, 1); rfRender(true); if(!RF.items.length){ rfEl('r-monto').value = 0; rfEl('r-tipoconsulta-libre').value = ''; rfEl('r-monto').dispatchEvent(new Event('input', { bubbles: true })); } });
+})();
+
+// ── Menú lateral: riel de íconos (escritorio) y barra inferior con “Más” (celular) ──
+// Refleja los botones de #app-nav (que siguen mandando: permisos, bloqueos y clics) y se redibuja solo cuando cambian.
+(function(){
+  const ORDEN = ['registro','historial','cierre','|','dash','prm','|','gastos','efectivo','contratos','|','inventario','rent','|','auditoria'];
+  const CORTO = { prm:'PRM', contratos:'Contratos', rent:'Rentab.', auditoria:'Auditoría', inventario:'Inventario' };
+  const FAV = ['registro','cierre','dash','inventario','historial'];
+  const rail = document.getElementById('rail'), bar = document.getElementById('railbar'), scr = document.getElementById('rail-scr'), sheet = document.getElementById('rail-sheet');
+  const origen = id => document.querySelector('#app-nav button[data-screen2="' + id + '"]');
+  const info = id => {
+    const b = origen(id); if(!b || getComputedStyle(b).display === 'none') return null;
+    const sp = b.querySelector('span'), ico = sp ? sp.textContent.trim() : '•', full = b.textContent.replace(ico, '').trim();
+    return { id, ico, full, corto: CORTO[id] || full, on: b.classList.contains('navact'), locked: b.classList.contains('locked') };
+  };
+  const btn = i => `<button type="button" class="rb2${i.on ? ' on' : ''}${i.locked ? ' locked' : ''}" data-r="${i.id}" title="${esc2(i.full)}" ${i.on ? 'aria-current="page"' : ''}><span class="ic">${i.ico}</span><span>${esc2(i.corto)}</span></button>`;
+  const cerrar = () => { scr.hidden = true; sheet.hidden = true; };
+  function render(){
+    const grupos = []; let cur = [];
+    ORDEN.forEach(x => { if(x === '|'){ if(cur.length) grupos.push(cur); cur = []; } else { const i = info(x); if(i) cur.push(i); } });
+    if(cur.length) grupos.push(cur);
+    rail.innerHTML = '<div class="rail-in">' + grupos.map(g => g.map(btn).join('')).join('<div class="rsep"></div>') + '</div>';
+    const vis = grupos.flat();
+    let fav = vis, rest = [];
+    if(vis.length > 5){ fav = FAV.map(id => vis.find(v => v.id === id)).filter(Boolean).slice(0, 4); rest = vis.filter(v => !fav.includes(v)); }
+    bar.innerHTML = fav.map(btn).join('') + (rest.length ? `<button type="button" class="rb2${rest.some(r => r.on) ? ' on' : ''}" data-r="__mas"><span class="ic">⋯</span><span>Más</span></button>` : '');
+    sheet.innerHTML = rest.length ? '<h4>Más módulos</h4><div class="sg">' + rest.map(btn).join('') + '</div>' : '';
+    if(!rest.length) cerrar();
+  }
+  let tm = 0; const sync = () => { clearTimeout(tm); tm = setTimeout(render, 0); };
+  new MutationObserver(sync).observe(document.getElementById('app-nav'), { attributes: true, subtree: true, attributeFilter: ['style', 'class'] });
+  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-r]');
+    if(b){
+      if(b.dataset.r === '__mas'){ const abrir = sheet.hidden; scr.hidden = !abrir; sheet.hidden = !abrir; return; }
+      const o = origen(b.dataset.r); cerrar(); if(o) o.click(); return;
+    }
+    if(e.target === scr) cerrar();
+  });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') cerrar(); });
+  window.addEventListener('resize', cerrar);
+  render();
+})();
+
+/* ═══════════ RENTABILIDAD DE FARMACIA ═══════════ */
+const RT = { d: null, per: 'mes', tab: 'tend', gran: 'mes', dep: '', q: '', ord: 'ing', rkv: 'p', dias: 30, visR: 30, visS: 30 };
+const rtEl = id => document.getElementById(id);
+const rtM = n => '$' + Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const rtM0 = n => '$' + Math.round(Number(n || 0)).toLocaleString('es-MX');
+const rtN = n => Number(n || 0).toLocaleString('es-MX');
+const rtP = n => (n == null || isNaN(n)) ? '—' : (Math.round(n * 10) / 10) + '%';
+const rtAdd = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return isoLocal(d); };
+const rtDiff = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
+const rtMesTxt = k => { const [y, m] = k.split('-'); return ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+m - 1] + ' ' + y; };
+
+async function cargarRentabilidad(){
+  if(!window.MI_PUEDE_RENT) return;
+  const { data, error } = await sb.rpc('rent_datos', { p_desde: null });
+  if(error){ console.error('[CUIVAN] rent_datos:', error); toast('⚠️ No se pudo cargar la rentabilidad'); return; }
+  RT.d = { ventas: (data.ventas || []).map(v => ({ ...v, cantidad: Number(v.cantidad), monto: Number(v.monto), costo: v.costo == null ? null : Number(v.costo) })), productos: data.productos || [], ultimas: data.ultimas || {} };
+  RT.hoy = isoLocal(new Date());
+  const deps = [...new Set(RT.d.productos.map(p => p.departamento || 'Sin departamento'))].sort(), cur = rtEl('rt-dep').value;
+  rtEl('rt-dep').innerHTML = '<option value="">Todos los departamentos</option>' + deps.map(d => `<option value="${esc2(d)}">${esc2(d)}</option>`).join(''); rtEl('rt-dep').value = deps.includes(cur) ? cur : ''; RT.dep = rtEl('rt-dep').value;
+  rtEl('rt-stamp').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+  rtRender();
+}
+function rtRango(per){
+  const hoy = RT.hoy, y = hoy.slice(0, 4), m = hoy.slice(0, 7);
+  let d0, d1 = hoy;
+  if(per === 'mes') d0 = m + '-01';
+  else if(per === 'mespas'){ const f = new Date(hoy.slice(0, 7) + '-01T12:00:00'); f.setMonth(f.getMonth() - 1); d0 = isoLocal(f); const l = new Date(f); l.setMonth(l.getMonth() + 1); l.setDate(0); d1 = isoLocal(l); }
+  else if(per === '30') d0 = rtAdd(hoy, -29);
+  else if(per === '90') d0 = rtAdd(hoy, -89);
+  else if(per === 'anio') d0 = y + '-01-01';
+  else d0 = null;
+  let p0 = null, p1 = null;
+  if(d0){ const len = rtDiff(d0, d1) + 1; p1 = rtAdd(d0, -1); p0 = rtAdd(d0, -len); }
+  return { d0, d1, p0, p1 };
+}
+const rtEn = (arr, a, b) => arr.filter(v => (!a || v.fecha >= a) && (!b || v.fecha <= b));
+function rtAgg(arr){
+  const o = { ing: 0, costo: 0, ingC: 0, pzs: 0, ingS: 0, tk: new Set() };
+  arr.forEach(v => { o.ing += v.monto; o.pzs += v.cantidad; if(v.consulta_id) o.tk.add(v.consulta_id);
+    if(v.costo != null && v.costo > 0){ o.costo += v.costo * v.cantidad; o.ingC += v.monto; } else o.ingS += v.monto; });
+  o.mg = o.ingC - o.costo; o.mp = o.ingC > 0 ? o.mg / o.ingC * 100 : null; o.tickets = o.tk.size; return o;
+}
+function rtFiltrar(arr){ const q = RT.q.trim().toLowerCase(); return arr.filter(v => (!RT.dep || (v.departamento || 'Sin departamento') === RT.dep) && (!q || v.descripcion.toLowerCase().includes(q) || v.codigo.toLowerCase().includes(q))); }
+const rtDelta = (a, b, inv) => { if(b == null || b === 0 || a == null) return '<span class="d fl2">sin comparación</span>'; const p = (a - b) / Math.abs(b) * 100, good = inv ? p < 0 : p > 0; return `<span class="d ${Math.abs(p) < .5 ? 'fl2' : good ? 'up' : 'dn'}">${p > 0 ? '▲' : p < 0 ? '▼' : '•'} ${Math.abs(Math.round(p))}% vs. periodo anterior</span>`; };
+
+function rtRender(){
+  if(!RT.d) return;
+  const r = rtRango(RT.per), todas = RT.d.ventas;
+  document.querySelectorAll('#rt-per button').forEach(b => b.classList.toggle('on', b.dataset.p === RT.per));
+  document.querySelectorAll('#rt-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === RT.tab));
+  ['tend', 'rank', 'sm', 'ag', 'doc'].forEach(k => rtEl('rt-p-' + k).style.display = k === RT.tab ? '' : 'none');
+  rtEl('rt-perbar').style.display = (RT.tab === 'sm' || RT.tab === 'ag') ? 'none' : '';
+  rtEl('rt-fclr').style.display = (RT.dep || RT.q) ? '' : 'none';
+  const base = RT.tab === 'tend' ? rtFiltrar(todas) : todas;
+  const act = rtEn(base, r.d0, r.d1), prev = r.p0 ? rtEn(base, r.p0, r.p1) : null;
+  rtContadores();
+  if(RT.tab === 'tend') rtTend(act, prev, r, base);
+  if(RT.tab === 'rank') rtRank(act);
+  if(RT.tab === 'sm') rtSm();
+  if(RT.tab === 'ag') rtAg();
+  if(RT.tab === 'doc') rtDoc(act);
+}
+function rtAggPorProd(arr){
+  const m = new Map();
+  arr.forEach(v => { const o = m.get(v.codigo) || { cod: v.codigo, desc: v.descripcion, dep: v.departamento || 'Sin departamento', pzs: 0, ing: 0, costo: 0, ingC: 0, pzsC: 0, ult: '' };
+    o.pzs += v.cantidad; o.ing += v.monto; if(v.fecha > o.ult) o.ult = v.fecha; if(v.costo != null && v.costo > 0){ o.costo += v.costo * v.cantidad; o.ingC += v.monto; o.pzsC += v.cantidad; } m.set(v.codigo, o); });
+  return [...m.values()].map(o => ({ ...o, mg: o.ingC - o.costo, mp: o.ingC > 0 ? (o.ingC - o.costo) / o.ingC * 100 : null, cpz: o.pzsC > 0 ? o.costo / o.pzsC : null }));
+}
+function rtTend(act, prev, r, base){
+  const a = rtAgg(act), p = prev ? rtAgg(prev) : null;
+  const K = (l, v, d, main) => `<div class="rt-k${main ? ' main' : ''}"><div class="l">${l}</div><div class="v">${v}</div>${d}</div>`;
+  rtEl('rt-kpis').innerHTML = K('Ingresos', rtM0(a.ing), rtDelta(a.ing, p && p.ing), true) + K('Costo del producto', rtM0(a.costo), rtDelta(a.costo, p && p.costo, true)) + K('Margen bruto', rtM0(a.mg), rtDelta(a.mg, p && p.mg), true) + K('Margen %', rtP(a.mp), p && p.mp != null && a.mp != null ? `<span class="d ${a.mp >= p.mp ? 'up' : 'dn'}">${a.mp >= p.mp ? '▲' : '▼'} ${Math.abs(Math.round((a.mp - p.mp) * 10) / 10)} pts</span>` : '<span class="d fl2">sin comparación</span>') + K('Piezas', rtN(a.pzs), rtDelta(a.pzs, p && p.pzs)) + K('Tickets', rtN(a.tickets), rtDelta(a.tickets, p && p.tickets));
+  const ins = [], pp = rtAggPorProd(act).sort((x, y) => y.ing - x.ing);
+  if(!act.length) ins.push('<div>No hay ventas de farmacia en este periodo con estos filtros. Registra ventas en <b>Registro → Producto Farmacia</b> eligiendo productos del inventario.</div>');
+  else {
+    if(pp[0]) ins.push(`<div class="ok">🏆 <b>${esc2(pp[0].desc)}</b> es el que más ingresa: ${rtM0(pp[0].ing)} (${Math.round(pp[0].ing / a.ing * 100)}% del total).</div>`);
+    if(a.ingS > 0) ins.push(`<div>🏷️ ${rtM0(a.ingS)} de ingresos (${Math.round(a.ingS / a.ing * 100)}%) son de productos sin costo capturado: no cuentan en el margen. Captura el costo en Inventario.</div>`);
+    if(p && p.mp != null && a.mp != null && a.mp < p.mp - 2) ins.push(`<div>📉 El margen bajó ${Math.round((p.mp - a.mp) * 10) / 10} puntos contra el periodo anterior.</div>`);
+    const bajos = pp.filter(x => x.mp != null && x.mp < 20 && x.ing > a.ing * .03); if(bajos.length) ins.push(`<div>⚠️ Margen menor a 20% en: ${bajos.slice(0, 3).map(x => esc2(x.desc)).join(', ')}.</div>`);
+  }
+  rtEl('rt-ins').innerHTML = ins.join('');
+  rtEl('rt-sub-t').textContent = r.d0 ? `${fmtFechaISO(r.d0)} – ${fmtFechaISO(r.d1)}` : 'Todo el historial';
+  rtChart(act);
+  // por mes (toda la historia filtrada, no solo el periodo)
+  const meses = {}; base.forEach(v => { const k = v.fecha.slice(0, 7); (meses[k] = meses[k] || []).push(v); });
+  rtEl('rt-tb-mes').innerHTML = Object.keys(meses).sort().reverse().slice(0, 18).map(k => { const g = rtAgg(meses[k]); return `<tr><td><b>${rtMesTxt(k)}</b>${k === RT.hoy.slice(0, 7) ? ' <small style="color:var(--g4)">(en curso)</small>' : ''}</td><td class="iv-num">${rtM0(g.ing)}</td><td class="iv-num">${rtM0(g.costo)}</td><td class="iv-num"><b>${rtM0(g.mg)}</b></td><td class="iv-num">${rtP(g.mp)}</td><td class="iv-num">${g.ingS > 0 ? '<span style="color:var(--ambar)">' + rtM0(g.ingS) + '</span>' : '—'}</td></tr>`; }).join('') || '<tr><td colspan="6" class="iv-empty">Sin ventas todavía.</td></tr>';
+  // ranking + mix
+  const porDep = new Map(); act.forEach(v => { const d = v.departamento || 'Sin departamento'; porDep.set(d, (porDep.get(d) || 0) + v.monto); });
+  const lista = RT.rkv === 'p' ? pp.slice(0, 10).map(x => ({ t: x.desc, v: x.ing })) : [...porDep].map(([t, v]) => ({ t, v })).sort((x, y) => y.v - x.v).slice(0, 10);
+  const mx = Math.max(1, ...lista.map(x => x.v));
+  rtEl('rt-t-rk').textContent = RT.rkv === 'p' ? 'Top 10 productos' : 'Departamentos'; rtEl('rt-sub-rk').textContent = 'Por ingresos del periodo';
+  document.querySelectorAll('#rt-rkv button').forEach(b => b.classList.toggle('on', b.dataset.v === RT.rkv));
+  rtEl('rt-rk').innerHTML = lista.map(x => `<div class="rt-bar"><span class="t" title="${esc2(x.t)}">${esc2(x.t)}</span><span class="b"><i style="width:${x.v / mx * 100}%;background:var(--teal)"></i></span><b>${rtM0(x.v)}</b></div>`).join('') || '<div class="iv-empty">Sin datos</div>';
+  const cols = ['#2ABFBF', '#1B3A6B', '#E0932B', '#7D3C98', '#2E9E6B', '#D64545', '#8a96a8'], md = [...porDep].sort((x, y) => y[1] - x[1]), tot = md.reduce((s, x) => s + x[1], 0) || 1;
+  rtEl('rt-mix').innerHTML = md.length ? `<div style="display:flex;height:18px;border-radius:99px;overflow:hidden;margin-bottom:10px">${md.map(([d, v], i) => `<i title="${esc2(d)} ${Math.round(v / tot * 100)}%" style="width:${v / tot * 100}%;background:${cols[i % 7]}"></i>`).join('')}</div>` + md.map(([d, v], i) => `<div class="rt-bar" style="grid-template-columns:14px 1fr auto"><i style="width:10px;height:10px;border-radius:50%;background:${cols[i % 7]}"></i><span class="t">${esc2(d)}</span><b>${rtM0(v)} · ${Math.round(v / tot * 100)}%</b></div>`).join('') : '<div class="iv-empty">Sin datos</div>';
+  // sin costo
+  const sc = pp.filter(x => x.ingC < x.ing).map(x => ({ ...x, pzsS: x.pzs - x.pzsC, ingS: x.ing - x.ingC })).sort((x, y) => y.ingS - x.ingS);
+  rtEl('rt-sinc').style.display = sc.length ? '' : 'none'; rtEl('rt-sub-sc').textContent = sc.length + ' producto(s) con ventas sin costo en el periodo';
+  rtEl('rt-tb-sc').innerHTML = sc.slice(0, 15).map(x => `<tr><td class="iv-p"><b>${esc2(x.desc)}</b><small>${esc2(x.cod)}</small></td><td class="iv-num">${x.pzsS}</td><td class="iv-num">${rtM(x.ingS)}</td><td>${fmtFechaISO(x.ult)}</td></tr>`).join('');
+}
+function rtChart(act){
+  const g = RT.gran; document.querySelectorAll('#rt-gran button').forEach(b => b.classList.toggle('on', b.dataset.g === g));
+  const key = f => g === 'mes' ? f.slice(0, 7) : g === 'dia' ? f : (() => { const d = new Date(f + 'T12:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return isoLocal(d); })();
+  const m = new Map(); act.forEach(v => { const k = key(v.fecha); (m.get(k) || m.set(k, []).get(k)).push(v); });
+  const ks = [...m.keys()].sort().slice(-36), box = rtEl('rt-chart');
+  if(!ks.length){ box.innerHTML = '<div class="iv-empty">Sin ventas en este periodo.</div>'; return; }
+  const S = ks.map(k => ({ k, a: rtAgg(m.get(k)) })), mx = Math.max(1, ...S.map(s => s.a.ing)), W = 760, H = 250, L = 52, B = 34, T = 12, R = 10, iw = W - L - R, ih = H - T - B, bw = Math.min(46, iw / S.length * .6);
+  const x = i => L + iw / S.length * (i + .5), y = v => T + ih - v / mx * ih;
+  const lbl = k => g === 'mes' ? rtMesTxt(k).split(' ')[0] : fmtFechaISO(k).slice(0, 5);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ingresos y margen">`;
+  for(let i = 0; i <= 4; i++){ const v = mx * i / 4, yy = y(v); svg += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="#e2e8f4"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end" font-size="10" fill="#64748b">${rtM0(v)}</text>`; }
+  S.forEach((s, i) => { svg += `<rect x="${x(i) - bw / 2}" y="${y(s.a.ing)}" width="${bw}" height="${Math.max(0, T + ih - y(s.a.ing))}" rx="4" fill="#B6C2D8"><title>${lbl(s.k)} · Ingresos ${rtM0(s.a.ing)} · Margen ${rtM0(s.a.mg)} (${rtP(s.a.mp)})</title></rect><text x="${x(i)}" y="${H - 14}" text-anchor="middle" font-size="10" fill="#64748b">${lbl(s.k)}</text>`; });
+  const pts = S.map((s, i) => [x(i), y(Math.max(0, s.a.mg))]);
+  svg += `<polyline fill="none" stroke="#2ABFBF" stroke-width="2.5" points="${pts.map(p => p.join(',')).join(' ')}"/>` + pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#2ABFBF"><title>${lbl(S[i].k)} · Margen ${rtM0(S[i].a.mg)}</title></circle>`).join('') + '</svg>';
+  box.innerHTML = svg + '<div style="display:flex;gap:14px;font-size:11.5px;color:var(--g6);padding:4px 6px"><span><i style="display:inline-block;width:10px;height:10px;background:#B6C2D8;border-radius:3px;margin-right:5px"></i>Ingresos</span><span><i style="display:inline-block;width:10px;height:10px;background:#2ABFBF;border-radius:50%;margin-right:5px"></i>Margen bruto</span></div>';
+}
+function rtRank(act){
+  const tot = act.reduce((s, v) => s + v.monto, 0) || 1; let L = rtAggPorProd(act);
+  const o = RT.ord, f = { ing: x => x.ing, pzs: x => x.pzs, mg: x => x.ingC > 0 ? x.mg : -1e12, mp: x => x.mp == null ? -1e12 : x.mp }[o];
+  const porIng = [...L].sort((a, b) => b.ing - a.ing); let acum = 0; const clase = new Map(); porIng.forEach(x => { acum += x.ing; clase.set(x.cod, (acum - x.ing) / tot < .8 ? 'A' : (acum - x.ing) / tot < .95 ? 'B' : 'C'); });
+  L.sort((a, b) => f(b) - f(a));
+  document.querySelectorAll('#rt-ord button').forEach(b => b.classList.toggle('on', b.dataset.o === o));
+  const med = ['🥇', '🥈', '🥉'], val = x => o === 'pzs' ? rtN(x.pzs) + ' pzas' : o === 'mg' ? rtM0(x.mg) : o === 'mp' ? rtP(x.mp) : rtM0(x.ing);
+  rtEl('rt-podio').innerHTML = L.slice(0, 3).map((x, i) => `<div class="rt-pod"><div class="m">${med[i]}</div><b>${esc2(x.desc)}</b><div class="n">${val(x)}</div></div>`).join('');
+  rtEl('rt-tb-rank').innerHTML = L.slice(0, RT.visR).map((x, i) => `<tr><td>${i + 1}</td><td class="iv-p"><b>${esc2(x.desc)}</b><small>${esc2(x.cod)} · ${esc2(x.dep)}</small></td><td class="iv-num">${rtN(x.pzs)}</td><td class="iv-num">${rtM(x.ing)}</td><td class="iv-num">${rtP(x.ing / tot * 100)}</td><td class="iv-num">${x.cpz ? rtM(x.cpz) : '<span style="color:var(--ambar)">sin costo</span>'}</td><td class="iv-num">${x.ingC > 0 ? rtM(x.mg) : '—'}</td><td class="iv-num">${x.mp == null ? '—' : '<b style="color:' + (x.mp < 20 ? 'var(--ambar)' : 'var(--verde)') + '">' + rtP(x.mp) + '</b>'}</td><td><span class="rt-abc ${clase.get(x.cod)}">${clase.get(x.cod)}</span></td></tr>`).join('') || '<tr><td colspan="9" class="iv-empty">Sin ventas en este periodo.</td></tr>';
+  rtEl('rt-more-rank').innerHTML = L.length > RT.visR ? `<button class="iv-btn s" id="rt-vm-r" type="button">Ver más (${L.length - RT.visR})</button>` : '';
+  const b = rtEl('rt-vm-r'); if(b) b.onclick = () => { RT.visR += 30; rtRender(); };
+}
+function rtSinMov(){
+  const lim = rtAdd(RT.hoy, -RT.dias);
+  return RT.d.productos.filter(p => Number(p.existencia) > 0).map(p => { const u = RT.d.ultimas[p.codigo] || null; return { ...p, ult: u, dias: u ? rtDiff(u, RT.hoy) : null }; }).filter(p => !p.ult || p.ult < lim).sort((a, b) => (Number(b.costo) * b.existencia) - (Number(a.costo) * a.existencia) || (b.dias ?? 9e9) - (a.dias ?? 9e9));
+}
+function rtContadores(){
+  rtEl('rt-cn-sm').textContent = rtSinMov().length || '';
+  rtEl('rt-cn-ag').textContent = rtAgotarse().filter(x => x.est === 'crit').length || '';
+}
+function rtSm(){
+  document.querySelectorAll('#rt-dias button').forEach(b => b.classList.toggle('on', +b.dataset.d === RT.dias));
+  const L = rtSinMov(), cap = L.reduce((s, p) => s + Number(p.costo) * p.existencia, 0), pv = L.reduce((s, p) => s + Number(p.precio) * p.existencia, 0);
+  const K = (l, v) => `<div class="rt-k"><div class="l">${l}</div><div class="v">${v}</div></div>`;
+  rtEl('rt-sm-k').innerHTML = K('Productos detenidos', rtN(L.length)) + K('Capital parado (a costo)', rtM0(cap)) + K('A precio de venta', rtM0(pv));
+  rtEl('rt-tb-sm').innerHTML = L.slice(0, RT.visS).map(p => `<tr><td class="iv-p"><b>${esc2(p.descripcion)}</b><small>${esc2(p.codigo)} · ${esc2(p.departamento || 'Sin departamento')}</small></td><td class="iv-num"><b>${rtN(p.existencia)}</b></td><td>${p.ult ? fmtFechaISO(p.ult) : '<span style="color:var(--g4)">Nunca</span>'}</td><td class="iv-num">${p.dias == null ? '—' : p.dias}</td><td class="iv-num">${Number(p.costo) ? rtM(p.costo) : '<span style="color:var(--ambar)">sin costo</span>'}</td><td class="iv-num">${Number(p.costo) ? rtM0(Number(p.costo) * p.existencia) : '—'}</td><td class="iv-num">${rtM0(Number(p.precio) * p.existencia)}</td></tr>`).join('') || '<tr><td colspan="7" class="iv-empty">Nada detenido en este lapso 🎉</td></tr>';
+  rtEl('rt-more-sm').innerHTML = L.length > RT.visS ? `<button class="iv-btn s" id="rt-vm-s" type="button">Ver más (${L.length - RT.visS})</button>` : `${L.length} producto(s)`;
+  const b = rtEl('rt-vm-s'); if(b) b.onclick = () => { RT.visS += 30; rtSm(); };
+}
+function rtAgotarse(){
+  const d0 = rtAdd(RT.hoy, -59), vel = new Map(); RT.d.ventas.filter(v => v.fecha >= d0).forEach(v => vel.set(v.codigo, (vel.get(v.codigo) || 0) + v.cantidad));
+  const cfg = (window.IV && IV.cfg) ? IV.cfg.c3 : 2;
+  return RT.d.productos.map(p => { const sem = (vel.get(p.codigo) || 0) / 60 * 7, dia = (vel.get(p.codigo) || 0) / 60, ex = Number(p.existencia), min = p.minimo != null ? p.minimo : null;
+    const cob = dia > 0 ? ex / dia : null, bajoMin = min != null ? ex <= min : false;
+    let est = null; if(ex === 0 && dia > 0) est = 'crit'; else if(dia > 0 && cob <= 14) est = cob <= 7 ? 'crit' : 'pre'; else if(bajoMin && ex > 0) est = 'pre';
+    return { ...p, sem, cob, est, ex, min }; }).filter(p => p.est).sort((a, b) => (a.est === 'crit' ? 0 : 1) - (b.est === 'crit' ? 0 : 1) || (a.cob ?? 999) - (b.cob ?? 999));
+}
+function rtAg(){
+  const L = rtAgotarse(), cr = L.filter(x => x.est === 'crit').length;
+  const K = (l, v) => `<div class="rt-k"><div class="l">${l}</div><div class="v">${v}</div></div>`;
+  rtEl('rt-ag-k').innerHTML = K('Por agotarse', rtN(L.length)) + K('Críticos (≤ 7 días o agotados con ventas)', `<span class="dn">${cr}</span>`) + K('En precaución', rtN(L.length - cr));
+  rtEl('rt-tb-ag').innerHTML = L.slice(0, 80).map(p => `<tr><td class="iv-p"><b>${esc2(p.descripcion)}</b><small>${esc2(p.codigo)}</small></td><td class="iv-num"><b style="color:${p.ex === 0 ? 'var(--gris,#8a96a8)' : 'var(--navy)'}">${p.ex}</b></td><td class="iv-num">${p.min != null ? p.min : '—'}</td><td class="iv-num">${p.sem ? (Math.round(p.sem * 10) / 10) : '—'}</td><td class="iv-num">${p.cob == null ? '—' : p.ex === 0 ? '0' : Math.round(p.cob)}</td><td><span class="iv-chip" style="${p.est === 'crit' ? '--c:#D64545;--s:#fdecec' : '--c:#E0932B;--s:#fff4e0'}">${p.est === 'crit' ? 'Crítico' : 'Precaución'}</span></td></tr>`).join('') || '<tr><td colspan="6" class="iv-empty">Nada por agotarse con el ritmo actual 👌</td></tr>';
+}
+function rtDoc(act){
+  const m = new Map(); act.forEach(v => { const k = v.doctor || 'Sin asignar'; (m.get(k) || m.set(k, []).get(k)).push(v); });
+  const tot = act.reduce((s, v) => s + v.monto, 0) || 1;
+  rtEl('rt-tb-doc').innerHTML = [...m].map(([k, arr]) => ({ k, a: rtAgg(arr) })).sort((x, y) => y.a.ing - x.a.ing).map(({ k, a }) => `<tr><td><b>${esc2(k)}</b></td><td class="iv-num">${a.tickets}</td><td class="iv-num">${rtN(a.pzs)}</td><td class="iv-num"><b>${rtM(a.ing)}</b></td><td class="iv-num">${rtP(a.ing / tot * 100)}</td><td class="iv-num">${a.ingC > 0 ? rtM(a.mg) : '—'}</td><td class="iv-num">${rtP(a.mp)}</td></tr>`).join('') || '<tr><td colspan="7" class="iv-empty">Sin ventas en este periodo.</td></tr>';
+}
+(function rtInit(){
+  rtEl('rt-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ RT.tab = b.dataset.t; rtRender(); } });
+  rtEl('rt-per').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ RT.per = b.dataset.p; RT.visR = 30; rtRender(); } });
+  rtEl('rt-gran').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ RT.gran = b.dataset.g; rtRender(); } });
+  rtEl('rt-rkv').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ RT.rkv = b.dataset.v; rtRender(); } });
+  rtEl('rt-ord').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ RT.ord = b.dataset.o; rtRender(); } });
+  rtEl('rt-dias').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ RT.dias = +b.dataset.d; RT.visS = 30; rtRender(); } });
+  rtEl('rt-dep').addEventListener('input', () => { RT.dep = rtEl('rt-dep').value; rtRender(); });
+  rtEl('rt-q').addEventListener('input', () => { RT.q = rtEl('rt-q').value; rtRender(); });
+  rtEl('rt-fclr').addEventListener('click', () => { RT.dep = ''; RT.q = ''; rtEl('rt-dep').value = ''; rtEl('rt-q').value = ''; rtRender(); });
+  rtEl('rt-refresh').addEventListener('click', cargarRentabilidad);
 })();
 
 document.getElementById('btn-logout').addEventListener('click', async ()=>{
@@ -2703,8 +3335,9 @@ async function guardarRegistro(){
       payload.factura = document.getElementById('r-factura').checked;
       payload.num_factura = document.getElementById('r-numfactura').value.trim() || null;
     }
-    const { error: consErr } = await sb.from('consultas').insert(payload);
+    const { data: consIns, error: consErr } = await sb.from('consultas').insert(payload).select('id').single();
     if(consErr) throw consErr;
+    if(!noVino && payload.motivo === 'Producto Farmacia' && RF.items.length && consIns) await rfVender(consIns.id);
 
     toast(noVino ? '✅ Registrado como "No vino"' : '✅ Registro guardado');
     limpiarRegistro();
@@ -2738,6 +3371,7 @@ function limpiarRegistro(){
   document.getElementById('r-nombre-sugeridos').style.display = 'none';
   document.getElementById('r-tipoconsulta-libre').value = '';
   document.getElementById('r-monto').value = '0';
+  rfLimpiar();
   document.getElementById('r-notas').value = '';
   document.getElementById('r-numfactura').value = '';
   document.getElementById('r-monto2').value = '';
@@ -3375,6 +4009,7 @@ async function cargarPersonal(){
     </div>
     <div class="p-permiso-row" data-permiso-id="${p.id}" style="padding:4px 0 10px;margin-top:-4px;border-bottom:1px solid var(--g1);display:flex;gap:16px;flex-wrap:wrap">
       <label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-exportar" ${p.permisos?.puede_exportar !== false ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">⬇️ Puede exportar/descargar el Historial</span></label>
+      ${p.rol !== 'admin' && p.rol !== 'enfermeria' ? `<label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-rent" ${p.permisos?.puede_ver_rentabilidad === true ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">💊 Puede ver Rentabilidad de farmacia</span></label>` : ''}
       ${p.rol !== 'admin' && p.rol !== 'enfermeria' ? `<label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-inventario" ${(p.rol === 'recepcion' ? p.permisos?.puede_ver_inventario !== false : p.permisos?.puede_ver_inventario === true) ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">📦 Puede ver y mover Inventario</span></label>` : ''}
       ${p.rol !== 'admin' ? `<label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-gastos" ${p.permisos?.puede_ver_gastos === true ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">💸 Puede ver y registrar Gastos</span></label>` : ''}
       ${p.rol === 'admin' ? `<label class="cbrow2" style="font-size:11px"><input type="checkbox" class="p-permiso-papelera" ${p.permisos?.puede_eliminar_papelera !== false ? 'checked':''}/><span style="font-weight:600;color:var(--g6)">🗑️ Puede vaciar/eliminar registros de la Papelera</span></label>` : ''}
@@ -3410,6 +4045,12 @@ async function cargarPersonal(){
     if(error){ console.error('[CUIVAN] Error actualizando permiso:', error); toast('⚠️ No se pudo guardar el permiso'); checkboxEl.checked = !checkboxEl.checked; return; }
     toast('✅ Permiso actualizado');
   }
+  contAcceso.querySelectorAll('.p-permiso-rent').forEach(cb=>{
+    cb.addEventListener('change', (e)=>{
+      const id = e.target.closest('.p-permiso-row').dataset.permisoId;
+      actualizarPermiso(id, 'puede_ver_rentabilidad', e.target.checked, e.target);
+    });
+  });
   contAcceso.querySelectorAll('.p-permiso-inventario').forEach(cb=>{
     cb.addEventListener('change', (e)=>{
       const id = e.target.closest('.p-permiso-row').dataset.permisoId;
@@ -6245,6 +6886,6 @@ document.getElementById('btn-aviso-legal-cerrar').addEventListener('click', ()=>
   document.getElementById('modal-aviso-legal').classList.remove('show');
 });
 </script>
-<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.02-1</div>
+<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.02-2</div>
 </body>
 </html>
