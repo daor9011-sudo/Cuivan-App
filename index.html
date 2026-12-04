@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
-<meta name="app-version" content="2026.12.02-4"/>
+<meta name="app-version" content="2026.12.03-1"/>
 <!-- Versión 2026.10.05-2: rol Enfermería con acceso exclusivo a Auditoría. Versión 2026.10.05: módulo Auditoría (solo admin), Historial sin tope de 300, búsqueda tolerante a espacios/acentos, carga paginada en Dashboard/PRM/Cierre -->
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>CUIVAN Consultas — Iniciar sesión</title>
@@ -1077,6 +1077,7 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
       </div>
       <div id="cierre-lista"></div>
       <div id="cierre-vista-pago" style="display:none"></div>
+      <div id="cierre-farm"></div>
     </div>
 
     <!-- ══ DASHBOARD ══ -->
@@ -3404,6 +3405,8 @@ function fmModo(){
   rfCargarCat();
   document.querySelector('#app-screen-registro .tab-title').textContent = '💊 Registrar venta de farmacia';
   const cf = $('cierre-doctor-filtro'); if(cf) cf.style.display = 'none';
+  ['cierre-kpis', 'cierre-corte', 'cierre-lista', 'cierre-vista-pago'].forEach(id => { const x = $(id); if(x) x.style.display = 'none'; });
+  const tabs = document.querySelector('#app-screen-cierre .prm-tabs'); if(tabs) tabs.style.display = 'none';
   const bf = $('cierre-btn-flash'); if(bf) bf.style.display = 'none';
   refrescarResumen();
 }
@@ -5138,8 +5141,35 @@ function renderCorteCaja(data, doctorFiltro){
     : `<div class="cj-vacio">✓ Sin salidas de efectivo ${dia ? 'este día' : 'en el periodo'}</div>`;
   el.innerHTML = aviso + `<div class="cj-corte"><h4>💵 Efectivo ${per}</h4><div class="cj-solo">Solo efectivo: no incluye pagos con tarjeta, transferencia ni cortesía.</div>${eq}${dir > 0.004 ? `<div class="cj-nota muted" style="margin:8px 0 0">No incluye <b>${skMoney(dir)}</b> que cobraron directo los doctores (ese efectivo no entra a la caja).</div>` : ''}<div class="cj-sal"><div class="h">Salidas de efectivo ${per}</div>${lista}</div></div>`;
 }
+
+// Cierre de farmacia: sección APARTE del cierre de la clínica (su efectivo tampoco se une al de la clínica)
+function renderCierreFarmacia(rows){
+  const el = document.getElementById('cierre-farm'); if(!el) return;
+  const mf = n => '$' + Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const per = CIERRE_MODO === 'dia' ? 'del día' : 'del periodo';
+  const cab = '<h3 style="font-family:var(--font-d);font-size:14px;font-weight:800;margin:0 0 4px;color:#14764f">💊 Farmacia <span style="font-weight:600;font-size:11px;color:var(--g4)">· ventas de mostrador · aparte de la clínica</span></h3>';
+  if(!rows.length){ el.innerHTML = `<div style="margin-top:22px;padding:14px 16px;border:1.5px dashed #A9DFC5;border-radius:12px;background:#FAFEFC">${cab}<div style="font-size:12px;color:var(--g4)">Sin ventas de farmacia ${per}.</div></div>`; return; }
+  const ICONO = { Efectivo: '💵', Tarjeta: '💳', Transferencia: '🏦', 'Cortesía': '🎁' }, pagos = {};
+  let total = 0, efectivo = 0;
+  rows.forEach(r => {
+    total += Number(r.monto || 0) + Number(r.monto_2 || 0);
+    if(r.medio_pago){ pagos[r.medio_pago] = (pagos[r.medio_pago] || 0) + Number(r.monto || 0); if(r.medio_pago === 'Efectivo') efectivo += Number(r.monto || 0); }
+    if(r.medio_pago_2 && Number(r.monto_2 || 0) > 0){ pagos[r.medio_pago_2] = (pagos[r.medio_pago_2] || 0) + Number(r.monto_2); if(r.medio_pago_2 === 'Efectivo') efectivo += Number(r.monto_2); }
+  });
+  const pills = Object.entries(pagos).sort((a, b) => b[1] - a[1]).map(([m, v]) => `<span class="doc-pill ${m === 'Efectivo' ? 'efectivo' : m === 'Tarjeta' ? 'tarjeta' : m === 'Transferencia' ? 'transferencia' : 'cortesia'}">${ICONO[m] || '💰'} ${esc2(m)} ${mf(v)}</span>`).join('');
+  const lista = rows.map(r => `<div class="pac-row"><span class="pac-nombre">${esc2(r.pacientes ? r.pacientes.nombre : '—')}</span><span class="pac-detalle">${esc2(r.tipo_consulta || 'Producto de farmacia')}</span><span class="pac-monto">${mf(Number(r.monto || 0) + Number(r.monto_2 || 0))}</span></div>`).join('');
+  el.innerHTML = `<div style="margin-top:22px;padding:14px 16px;border:1.5px solid #A9DFC5;border-radius:12px;background:#FAFEFC">${cab}
+    <div class="dash-kpi-row" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 12px">
+      <div class="kpi-tile"><div class="ico">💊</div><div class="lbl3">Ventas farmacia</div><div class="val">${mf(total)}</div></div>
+      <div class="kpi-tile"><div class="ico">🧾</div><div class="lbl3">Ventas</div><div class="val">${rows.length}</div></div>
+      <div class="kpi-tile"><div class="ico">🎟️</div><div class="lbl3">Ticket promedio</div><div class="val">${mf(total / rows.length)}</div></div>
+    </div>
+    <div style="margin-bottom:10px">${pills}</div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;background:#E3F6EE;border:1px solid #A9DFC5;color:#14764f;margin-bottom:10px"><b style="font-size:18px;font-family:var(--font-d)">${mf(efectivo)}</b><span style="font-size:11px;line-height:1.4"><b>EFECTIVO FARMACIA ${per.toUpperCase()}</b><br>Se concilia aparte: no se suma al efectivo ni a la caja de la clínica.</span></div>
+    <div class="cierre-pac-list" style="display:block;border-top:1px dashed var(--g2);padding-top:7px">${lista}</div></div>`;
+}
 // ═══ FLASH REPORT DEL CIERRE (solo admin): PDF de una hoja con la productividad del día / mes + anexo de pacientes del día ═══
-// Mismo diseño que el Flash Report de Skin Fabric, adaptado a CUIVAN (por doctor, sin farmacia, con el efectivo del día).
+// Mismo diseño que el Flash Report de Skin Fabric, adaptado a CUIVAN (por doctor, con Farmacia aparte y su efectivo sin unir al de la clínica).
 const _flashScripts = {};
 function cargarScriptUnaVez(src){
   return _flashScripts[src] || (_flashScripts[src] = new Promise((ok, fail) => {
@@ -5209,15 +5239,35 @@ h2 small{font-family:'Instrument Sans',Arial,sans-serif;font-weight:600;color:va
 .py{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
 .pay{font-size:8.5px;font-weight:600;background:var(--g1);border-radius:6px;padding:1px 6px;white-space:nowrap}
 .rw .mo{text-align:right;font-family:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:800}
-.tot{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border-radius:10px;padding:10px 16px;margin-top:2px;font-size:10px}.tot b{font-size:17px;font-family:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif}`;
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border-radius:10px;padding:10px 16px;margin-top:2px;font-size:10px}.tot b{font-size:17px;font-family:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif}
+.hero.h5{grid-template-columns:1.3fr 1fr 1fr 1fr}
+.k.fm{background:#F2FBF6;border-color:#A9DFC5}.k.fm .v{color:#14764f}
+.k .brk{display:flex;gap:6px;margin-top:6px;font-size:9px;font-weight:700}.k.main .brk span{background:rgba(255,255,255,.14);border-radius:8px;padding:2px 7px}
+.k .brk .c{background:rgba(42,191,191,.28);color:#9CF0F0}.k .brk .f{background:rgba(120,230,170,.25);color:#B5F3D2}
+.nd{font-size:8px;font-weight:800;letter-spacing:.4px;color:#5B2A78;background:#EFE3F7;border:1px dashed #CFB3E3;border-radius:8px;padding:2px 7px;display:inline-block;margin-top:5px}
+.fm-sec{border:1.5px solid #A9DFC5;background:#FAFEFC;border-radius:14px;padding:4px 16px 12px;margin-top:16px}
+.fm-sec h2{margin-top:12px}.fm-sec h2 .ic{font-size:13px}
+.fstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}
+.fstrip div{background:#fff;border:1px solid #CDEBDC;border-radius:10px;padding:7px 10px}.fstrip small{display:block;font-size:8px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--g4)}.fstrip b{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:16px;color:#14764f}.fstrip em{font-style:normal;font-size:9px;color:var(--g6);margin-left:4px}
+.bar.f{background:#2E9F6B}
+.efs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.ef{border-radius:10px;padding:9px 12px;font-size:9.5px;line-height:1.4;display:flex;gap:10px;align-items:center}.ef b{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:18px;line-height:1}
+.ef.c{background:#E6F7F7;border:1px solid #9ADCDC;color:#0B6B6B}.ef.f{background:#E3F6EE;border:1px solid #A9DFC5;color:#14764f}
+.np.fa{background:#DFF3E5;color:#14764f;box-shadow:inset 0 0 0 1px #A9DFC5}
+.bh.fx{border-bottom-color:#2E9F6B}
+.svc.kf{background:#DFF3E5;color:#1c7a41}
+.al.c4{grid-template-columns:repeat(4,1fr)}
+.cols.fc,.rw.fc{grid-template-columns:20px 150px 1fr 128px 58px}`;
 const flashM = n => (n < 0 ? '−' : '') + '$' + Math.abs(Math.round(Number(n) || 0)).toLocaleString('es-MX');
 const flashCorto = n => String(n || '—').split(/\s+/).slice(0, 3).join(' ');
 const flashTono = i => 'd' + ((i % 4) + 1);
 const flashCap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
 async function flashTotalRango(desde, hasta){
-  const r = await traerTodo(() => sb.from('consultas').select('fecha, monto, monto_2').eq('deleted', false).eq('no_vino', false).gte('fecha', desde).lte('fecha', hasta).order('id'));
-  return (r.data || []).reduce((a, x) => a + Number(x.monto || 0) + Number(x.monto_2 || 0), 0);
+  const r = await traerTodo(() => sb.from('consultas').select('fecha, monto, monto_2, motivo').eq('deleted', false).eq('no_vino', false).gte('fecha', desde).lte('fecha', hasta).order('id'));
+  const o = { c: 0, f: 0 };   // c = clínica · f = farmacia (se reportan por separado)
+  (r.data || []).forEach(x => { const t = Number(x.monto || 0) + Number(x.monto_2 || 0); if(x.motivo === 'Producto Farmacia') o.f += t; else o.c += t; });
+  return o;
 }
 async function flashReunirDatos(){
   const esDia = CIERRE_MODO === 'dia', { desde, hasta } = rangoCierreActual(), f = new Date(CIERRE_FECHA);
@@ -5226,7 +5276,7 @@ async function flashReunirDatos(){
     sb.rpc('cierre_gastos_info', { p_desde: desde, p_hasta: hasta })
   ]);
   if(rc.error) throw rc.error;
-  const filas = rc.data || [], vistas = filas.filter(r => !r.no_vino);
+  const filas = rc.data || [], vistas = filas.filter(r => !r.no_vino && r.motivo !== 'Producto Farmacia'), vf = filas.filter(r => !r.no_vino && r.motivo === 'Producto Farmacia');   // Farmacia va aparte de la clínica
   const efDe = r => (r.medio_pago === 'Efectivo' ? Number(r.monto || 0) : 0) + (r.medio_pago_2 === 'Efectivo' ? Number(r.monto_2 || 0) : 0);
   const por = {}, medios = {}, mix = {}; let total = 0, pri = 0, sub = 0, efCob = 0, efDir = 0;
   vistas.forEach(r => {
@@ -5240,6 +5290,31 @@ async function flashReunirDatos(){
     if(r.efectivo_directo) efDir += efDe(r); else efCob += efDe(r);
     p.filas.push({ id: r.id, ts: r.created_at || '', pac: r.pacientes?.nombre || '—', tipo: nom, tp: r.pacientes?.tipo_paciente || '', monto: Number(r.monto || 0), m1: r.medio_pago || '', m2: Number(r.monto_2 || 0), p2: r.medio_pago_2 || '', dir: !!r.efectivo_directo, fact: !!(r.factura && !r.num_factura) });
   });
+  // ── Farmacia: se reporta APARTE (su efectivo no se une al de la clínica) ──
+  const fm = { total: 0, tickets: vf.length, medios: {}, ef: 0, filas: [], unid: 0, costo: 0, util: 0, faltas: 0, top: [], prods: 0 };
+  vf.forEach(r => {
+    const t = Number(r.monto || 0) + Number(r.monto_2 || 0); fm.total += t; fm.ef += efDe(r);
+    if(r.medio_pago) fm.medios[r.medio_pago] = (fm.medios[r.medio_pago] || 0) + Number(r.monto || 0);
+    if(r.medio_pago_2 && Number(r.monto_2 || 0) > 0) fm.medios[r.medio_pago_2] = (fm.medios[r.medio_pago_2] || 0) + Number(r.monto_2);
+    fm.filas.push({ id: r.id, ts: r.created_at || '', pac: r.pacientes?.nombre || '—', tipo: r.tipo_consulta || 'Producto de farmacia', monto: Number(r.monto || 0), m1: r.medio_pago || '', m2: Number(r.monto_2 || 0), p2: r.medio_pago_2 || '', falt: false, fact: !!(r.factura && !r.num_factura) });
+  });
+  if(vf.length){
+    try{
+      const ids = new Set(vf.map(r => r.id)), rv = await traerTodo(() => sb.from('farmacia_ventas').select('id, consulta_id, codigo, descripcion, cantidad, monto, costo_unitario, faltante').gte('fecha', desde).lte('fecha', hasta).order('id'));
+      const g = {}, conFalta = new Set();
+      (rv.data || []).filter(v => ids.has(v.consulta_id)).forEach(v => {
+        const c = Number(v.cantidad || 0); fm.unid += c;
+        if(v.costo_unitario != null){ fm.costo += c * Number(v.costo_unitario); fm.util += Number(v.monto || 0) - c * Number(v.costo_unitario); }
+        if(Number(v.faltante || 0) > 0){ fm.faltas += Number(v.faltante); conFalta.add(v.consulta_id); }
+        const x = g[v.codigo] || (g[v.codigo] = { n: v.descripcion, c: 0, t: 0 }); x.c += c; x.t += Number(v.monto || 0);
+      });
+      fm.filas.forEach(fl => { fl.falt = conFalta.has(fl.id); });
+      const lista = Object.values(g).sort((a, b) => b.t - a.t); fm.prods = lista.length;
+      fm.top = lista.slice(0, 4); const resto = lista.slice(4);
+      if(resto.length) fm.top.push({ n: 'Otros (' + resto.length + ' producto' + (resto.length === 1 ? '' : 's') + ')', c: resto.reduce((a, x) => a + x.c, 0), t: resto.reduce((a, x) => a + x.t, 0), otros: true });
+    }catch(e){ console.warn('[CUIVAN] Flash report: no se pudo leer el detalle de farmacia', e); }
+  }
+  fm.medios = Object.entries(fm.medios).map(([n, t]) => ({ n, t })).sort((a, b) => b.t - a.t);
   const pros = Object.values(por).sort((a, b) => b.total - a.total);
   const gastos = rg && rg.data && rg.data.permitido ? (rg.data.salidas || []).reduce((a, s) => a + Number(s.monto || 0), 0) : 0;
   // comparativo: día = último día anterior con movimiento · mes = mismo periodo del mes anterior
@@ -5248,54 +5323,68 @@ async function flashReunirDatos(){
     if(esDia){
       const rp = await sb.from('consultas').select('fecha').eq('deleted', false).eq('no_vino', false).lt('fecha', desde).order('fecha', { ascending: false }).limit(1);
       const prev = rp.data && rp.data[0] && rp.data[0].fecha;
-      if(prev){ const ayer = new Date(f); ayer.setDate(ayer.getDate() - 1); comp = { total: await flashTotalRango(prev, prev), etiqueta: prev === isoLocal(ayer) ? 'ayer' : prev.slice(8, 10) + '/' + prev.slice(5, 7) }; }
+      if(prev){ const ayer = new Date(f); ayer.setDate(ayer.getDate() - 1); const t = await flashTotalRango(prev, prev); comp = { total: t.c + t.f, f: t.f, etiqueta: prev === isoLocal(ayer) ? 'ayer' : prev.slice(8, 10) + '/' + prev.slice(5, 7) }; }
     } else {
       const hoy = new Date(), enCurso = hoy.getFullYear() === f.getFullYear() && hoy.getMonth() === f.getMonth();
       const ini = new Date(f.getFullYear(), f.getMonth() - 1, 1), finMesAnt = new Date(f.getFullYear(), f.getMonth(), 0).getDate();
       const dia = Math.min(enCurso ? hoy.getDate() : 31, finMesAnt), fin = new Date(ini.getFullYear(), ini.getMonth(), dia), mesN = ini.toLocaleDateString('es-MX', { month: 'long' });
-      comp = { total: await flashTotalRango(isoLocal(ini), isoLocal(fin)), etiqueta: enCurso ? 'mismo periodo de ' + mesN : mesN + ' completo' };
+      const t = await flashTotalRango(isoLocal(ini), isoLocal(fin)); comp = { total: t.c + t.f, f: t.f, etiqueta: enCurso ? 'mismo periodo de ' + mesN : mesN + ' completo' };
     }
   } catch(e){ console.warn('[CUIVAN] Flash report: no se pudo calcular el comparativo', e); }
   const fecha = esDia ? flashCap(f.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '')) : flashCap(f.toLocaleDateString('es-MX', { month: 'long', year: 'numeric' }));
   const anexo = esDia ? pros.map(p => ({ ...p, filas: [...p.filas].sort((a, b) => a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0) })) : [];
-  return { esDia, desde, hasta, fecha, total, consultas: vistas.length, pri, sub, pros, medios: Object.entries(medios).map(([n, t]) => ({ n, t })).sort((a, b) => b.t - a.t),
+  if(esDia && vf.length) anexo.push({ farm: true, nombre: 'Farmacia', cons: vf.length, total: fm.total, sub: vf.length + ' venta' + (vf.length === 1 ? '' : 's') + (fm.unid ? ' · ' + fm.unid + ' unidades' : ''), filas: [...fm.filas].sort((a, b) => a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0) });
+  return { esDia, desde, hasta, fecha, total, totalG: total + fm.total, fm, consultas: vistas.length, pri, sub, pros, medios: Object.entries(medios).map(([n, t]) => ({ n, t })).sort((a, b) => b.t - a.t),
     mix: Object.entries(mix).map(([n, v]) => ({ n, c: v.c, t: v.t })).sort((a, b) => b.t - a.t).slice(0, 6), factPend: vistas.filter(r => r.factura && !r.num_factura).length, noVino: filas.filter(r => r.no_vino).length,
     comp, ef: { cob: efCob, dir: efDir, gastos }, anexo };
 }
 function flashPagina1(d, totalPags){
-  const total = d.total, hoyTxt = new Date().toLocaleString('es-MX', { timeZone: 'America/Mexico_City', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }).replace(',', ' ·');
-  const comp = d.comp && d.comp.total > 0 ? (() => { const dl = (total - d.comp.total) / d.comp.total * 100; return `<span class="up ${dl < 0 ? 'dn' : ''}">${dl < 0 ? '▼' : '▲'} ${Math.abs(dl).toFixed(1)}%</span> vs. ${esc2(d.comp.etiqueta)} (${flashM(d.comp.total)})`; })() : (d.esDia ? 'Sin día anterior para comparar' : 'Sin mes anterior para comparar');
+  const total = d.total, totalG = d.totalG, fm = d.fm, hayF = fm.tickets > 0, hoyTxt = new Date().toLocaleString('es-MX', { timeZone: 'America/Mexico_City', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }).replace(',', ' ·');
+  const flecha = (act, ant) => { const dl = (act - ant) / ant * 100; return `${dl < 0 ? '▼' : '▲'} ${Math.abs(dl).toFixed(1)}%`; };
+  const comp = d.comp && d.comp.total > 0 ? `<span class="up ${totalG < d.comp.total ? 'dn' : ''}">${flecha(totalG, d.comp.total)}</span> vs. ${esc2(d.comp.etiqueta)} (${flashM(d.comp.total)})` : (d.esDia ? 'Sin día anterior para comparar' : 'Sin mes anterior para comparar');
   const maxT = Math.max(1, ...d.pros.map(p => p.total));
   const prow = d.pros.map((p, i) => `<div class="pr"><div class="pn"><span class="np ${flashTono(i)}">${esc2(flashCorto(p.nombre))}</span><small>${/^Dra\./i.test(p.nombre) ? 'Doctora' : 'Doctor'} · ${p.cons} consulta${p.cons === 1 ? '' : 's'}</small></div><div class="pb"><div class="bar t" style="width:${Math.max(p.total / maxT * 100, p.total > 0 ? 4 : 0).toFixed(1)}%"></div></div><div class="pv"><b>${flashM(p.total)}</b><small>ticket ${flashM(p.cons ? p.total / p.cons : 0)}</small></div><div class="pp">${total ? Math.round(p.total / total * 100) : 0}%</div></div>`).join('');
-  const mxM = Math.max(1, ...d.medios.map(x => x.t)), mt = d.medios.reduce((a, x) => a + x.t, 0);
-  const mrow = d.medios.map(x => `<div class="mr"><span class="mn">${FLASH_ICON[x.n] || '💰'} ${esc2(x.n)}</span><div class="mb"><div class="bar t" style="width:${(x.t / mxM * 100).toFixed(1)}%"></div></div><b>${flashM(x.t)}</b><span class="mp">${mt ? Math.round(x.t / mt * 100) : 0}%</span></div>`).join('');
+  const medRows = (arr, cls) => { const mx = Math.max(1, ...arr.map(x => x.t)), mt = arr.reduce((a, x) => a + x.t, 0); return arr.map(x => `<div class="mr"><span class="mn">${FLASH_ICON[x.n] || '💰'} ${esc2(x.n)}</span><div class="mb"><div class="bar ${cls}" style="width:${(x.t / mx * 100).toFixed(1)}%"></div></div><b>${flashM(x.t)}</b><span class="mp">${mt ? Math.round(x.t / mt * 100) : 0}%</span></div>`).join(''); };
+  const mrow = medRows(d.medios, 't');
   const mxX = Math.max(1, ...d.mix.map(x => x.t));
   const xrow = d.mix.map(x => `<div class="xr"><span class="xn">${esc2(x.n)}</span><span class="xk">×${x.c}</span><div class="xb"><div class="bar t" style="width:${(x.t / mxX * 100).toFixed(1)}%"></div></div><b>${flashM(x.t)}</b></div>`).join('');
   const neto = d.ef.cob - d.ef.gastos, per = d.esDia ? 'del día' : 'del mes';
+  const util = fm.util, margen = fm.total > 0 && fm.costo > 0 ? Math.round(util / fm.total * 100) : null;
+  const compF = d.comp && d.comp.f > 0 ? `<b>${flecha(fm.total, d.comp.f)}</b><em>${flashM(d.comp.f)}</em>` : '<b>—</b><em>sin comparativo</em>';
+  const mxF = Math.max(1, ...fm.top.map(x => x.t));
+  const topF = fm.top.length ? fm.top.map(x => `<div class="xr"><span class="xn">${esc2(x.n)}</span><span class="xk">×${x.c}</span><div class="xb"><div class="bar f" style="width:${(x.t / mxF * 100).toFixed(1)}%"></div></div><b>${flashM(x.t)}</b></div>`).join('') : '<div style="color:var(--g4)">Sin detalle de productos (ventas capturadas solo como texto).</div>';
+  const seccionF = hayF ? `<div class="fm-sec"><h2 class="d"><span class="ic">💊</span> Farmacia <small>ventas de mostrador · descuentan inventario</small></h2>
+<div class="fstrip"><div><small>Ventas</small><b>${flashM(fm.total)}</b></div><div><small>Ventas · unidades</small><b>${fm.tickets} · ${fm.unid}</b></div><div><small>Utilidad bruta</small><b>${flashM(util)}</b>${margen != null ? `<em>${margen}%</em>` : ''}</div><div><small>vs. ${d.comp ? esc2(d.comp.etiqueta) : '—'}</small>${compF}</div></div>
+<div class="two" style="margin-top:6px"><div><div class="sub" style="margin-top:4px">Top productos</div>${topF}</div>
+<div><div class="sub" style="margin-top:4px">Cobrado por medio de pago</div>${medRows(fm.medios, 'f') || '<div style="color:var(--g4)">Sin cobros.</div>'}${fm.faltas > 0 ? `<div class="sub">Alerta de inventario</div><div style="font-size:9.5px;color:#7A4D00;background:#FDF1DC;border:1px solid #F0C36D;border-radius:8px;padding:5px 9px">Hubo venta sin existencia suficiente (${fm.faltas} pza${fm.faltas === 1 ? '' : 's'} sin respaldo en inventario) — revisar inventario</div>` : ''}</div></div></div>` : '';
+  const efC = `<div class="ef c"><b>${flashM(neto)}</b><span><b style="font-size:9px;letter-spacing:.4px">EFECTIVO CLÍNICA</b><br>para conciliar en su caja${d.ef.dir > 0.004 ? '<br>(sin ' + flashM(d.ef.dir) + ' cobrados directo por doctores)' : ''}</span></div>`;
+  const efF = hayF ? `<div class="ef f"><b>${flashM(fm.ef)}</b><span><b style="font-size:9px;letter-spacing:.4px">EFECTIVO FARMACIA</b><br>para conciliar en su caja<br>aparte · no se suma</span></div>` : '';
   return `<div class="page" id="flash-p1"><div class="hd"><div><div class="br">CUIVAN · Flash report</div><h1 class="d">${d.esDia ? 'Cierre del día' : 'Cierre del mes'} · <b>Productividad</b></h1></div><div class="dt"><strong class="d">${esc2(d.fecha)}</strong>Generado el ${esc2(hoyTxt)}<br>${MI_PERFIL?.nombre ? 'por ' + esc2(MI_PERFIL.nombre) : ''}</div></div>
-<div class="wrap"><div class="hero">
- <div class="k main"><div class="l">Ingreso total ${per}</div><div class="v d">${flashM(total)}</div><div class="s">${comp}</div></div>
- <div class="k"><div class="l">Consultas</div><div class="v t d">${d.consultas}</div><div class="s">ticket promedio ${flashM(d.consultas ? total / d.consultas : 0)}</div></div>
- <div class="k"><div class="l">Primera vez · subsec.</div><div class="v d">${d.pri} · ${d.sub}</div><div class="s">${d.consultas ? Math.round(d.pri / d.consultas * 100) : 0}% primera vez</div></div>
- <div class="k"><div class="l">Efectivo ${per}</div><div class="v g d">${flashM(neto)}</div><div class="s">cobrado ${flashM(d.ef.cob)} − gastos ${flashM(d.ef.gastos)}</div></div>
+<div class="wrap"><div class="hero h5">
+ <div class="k main"><div class="l">Ingreso total ${per}</div><div class="v d">${flashM(totalG)}</div><div class="s">${comp}</div><div class="brk"><span class="c">Clínica ${flashM(total)}</span><span class="f">Farmacia ${flashM(fm.total)}</span></div></div>
+ <div class="k"><div class="l">Consultas</div><div class="v t d">${d.consultas}</div><div class="s">ticket promedio ${flashM(d.consultas ? total / d.consultas : 0)}<br>${d.pri} primera vez · ${d.sub} subsec.</div></div>
+ <div class="k fm"><div class="l">💊 Farmacia</div><div class="v d">${flashM(fm.total)}</div><div class="s">${hayF ? fm.tickets + ' venta' + (fm.tickets === 1 ? '' : 's') + ' · ' + fm.unid + ' unidades<br>utilidad ' + flashM(util) + (margen != null ? ' (' + margen + '%)' : '') : 'Sin ventas ' + per}</div></div>
+ <div class="k"><div class="l">Efectivo clínica</div><div class="v g d">${flashM(neto)}</div><div class="s">cobrado ${flashM(d.ef.cob)} − gastos ${flashM(d.ef.gastos)}</div><span class="nd">NO incluye farmacia</span></div>
 </div>
-<h2 class="d">Productividad por doctor <small>ingreso por consultas</small></h2>${prow || '<div style="color:var(--g4);padding:8px 0">Sin movimientos.</div>'}
-<div class="two"><div><h2 class="d">Cobrado por medio de pago</h2>${mrow || '<div style="color:var(--g4)">Sin cobros.</div>'}</div><div><h2 class="d">Qué se vendió</h2><div class="sub" style="margin-top:0">Consultas y estudios · top ${d.mix.length}</div>${xrow || '<div style="color:var(--g4)">—</div>'}</div></div>
+<h2 class="d">Productividad por doctor <small>ingreso por consultas · sin farmacia</small></h2>${prow || '<div style="color:var(--g4);padding:8px 0">Sin movimientos.</div>'}
+<div class="two"><div><h2 class="d">Cobrado por medio de pago <small>clínica</small></h2>${mrow || '<div style="color:var(--g4)">Sin cobros.</div>'}</div><div><h2 class="d">Qué se vendió <small>consultas y estudios</small></h2>${xrow || '<div style="color:var(--g4)">—</div>'}</div></div>
+${seccionF}
 <h2 class="d">Pendientes para cerrar bien</h2>
-<div class="al">
+<div class="al ${hayF ? 'c4' : ''}">
  <div class="a ${d.factPend > 0 ? 'w' : 'o'}"><b>${d.factPend}</b><span>facturas solicitadas<br>sin N° de factura</span></div>
  <div class="a ${d.noVino > 0 ? 'w' : 'o'}"><b>${d.noVino}</b><span>pacientes que<br>no vinieron</span></div>
- <div class="a i"><b>${flashM(neto)}</b><span>en efectivo para conciliar en caja${d.ef.dir > 0.004 ? '<br>(sin ' + flashM(d.ef.dir) + ' cobrados directo por doctores)' : ''}</span></div>
+ ${efC}${efF}
 </div></div>
 <div class="ft"><span>CUIVAN · Consultas · Cifras al momento de generar el reporte</span><span>Página 1 de ${totalPags || 1}</span></div></div>`;
 }
 const flashKc = s => /primera vez/i.test(s) ? 'k1' : (/subsecuente/i.test(s) ? 'k2' : 'k3');
-function flashFilaHtml(r, n, z){
+function flashFilaHtml(r, n, z, farm){
   const pay = [`<span class="pay">${FLASH_ICON[r.m1] || '💰'} ${esc2(r.m1 || 'Sin medio')}${r.p2 ? ' ' + flashM(r.monto) : ''}</span>`].concat(r.p2 ? [`<span class="pay">${FLASH_ICON[r.p2] || '💰'} ${esc2(r.p2)} ${flashM(r.m2)}</span>`] : []).join('');
+  if(farm) return `<div class="rw fc${z ? ' z' : ''}"><span class="n">${n}</span><span class="pc">${esc2(r.pac)}</span><span class="sv">${String(r.tipo).split(/;\s*/).map(t => `<span class="svc kf">${esc2(t)}</span>`).join('')}${r.falt ? ' <span class="fac">sin existencia</span>' : ''}${r.fact ? ' <span class="fac">🧾 factura pend.</span>' : ''}</span><span class="py">${pay}</span><b class="mo">${flashM(r.monto + r.m2)}</b></div>`;
   return `<div class="rw${z ? ' z' : ''}"><span class="n">${n}</span><span class="pc">${esc2(r.pac)}</span><span class="sv"><span class="svc ${flashKc(r.tipo)}">${esc2(r.tipo)}</span>${r.fact ? ' <span class="fac">🧾 factura pend.</span>' : ''}</span><span class="mut">${esc2(r.tp || '—')}${r.dir ? ' <span class="dir">💵 cobró directo el doctor</span>' : ''}</span><span class="py">${pay}</span><b class="mo">${flashM(r.monto + r.m2)}</b></div>`;
 }
-const flashCabHtml = (b, cont) => `<div class="bh"><span class="np ${b.tono}">${esc2(flashCorto(b.nombre))}</span><span class="bs">${cont ? '(continúa)' : b.cons + ' consulta' + (b.cons === 1 ? '' : 's')}</span><span class="ln"></span><b class="btt">${flashM(b.total)}</b></div><div class="cols"><span></span><span>Paciente</span><span>Servicio</span><span>Tipo de paciente</span><span>Pago</span><span class="r">Monto</span></div>`;
-const flashPaginaAnexo = (d, cuerpo, n, tot) => `<div class="page fix"><div class="hd s"><div><div class="br">CUIVAN · Flash report · Anexo</div><h1 class="d">Detalle de <b>pacientes</b></h1></div><div class="dt"><strong class="d">${esc2(d.fecha)}</strong>Ingreso del día ${flashM(d.total)}</div></div><div class="wrap ax">${cuerpo}</div><div class="ft"><span>CUIVAN · Consultas · Cifras al momento de generar el reporte</span><span>Página ${n} de ${tot}</span></div></div>`;
+const flashCabHtml = (b, cont) => b.farm ? `<div class="bh fx"><span class="np fa">💊 Farmacia</span><span class="bs">${cont ? '(continúa)' : esc2(b.sub)}</span><span class="ln"></span><b class="btt">${flashM(b.total)}</b></div><div class="cols fc"><span></span><span>Paciente</span><span>Productos</span><span>Pago</span><span class="r">Monto</span></div>` : `<div class="bh"><span class="np ${b.tono}">${esc2(flashCorto(b.nombre))}</span><span class="bs">${cont ? '(continúa)' : b.cons + ' consulta' + (b.cons === 1 ? '' : 's')}</span><span class="ln"></span><b class="btt">${flashM(b.total)}</b></div><div class="cols"><span></span><span>Paciente</span><span>Servicio</span><span>Tipo de paciente</span><span>Pago</span><span class="r">Monto</span></div>`;
+const flashPaginaAnexo = (d, cuerpo, n, tot) => `<div class="page fix"><div class="hd s"><div><div class="br">CUIVAN · Flash report · Anexo</div><h1 class="d">Detalle de <b>pacientes</b></h1></div><div class="dt"><strong class="d">${esc2(d.fecha)}</strong>Ingreso del día ${flashM(d.totalG)}</div></div><div class="wrap ax">${cuerpo}</div><div class="ft"><span>CUIVAN · Consultas · Cifras al momento de generar el reporte</span><span>Página ${n} de ${tot}</span></div></div>`;
 async function flashMontarIframe(html){
   const ifr = document.createElement('iframe');
   ifr.setAttribute('aria-hidden', 'true'); ifr.style.cssText = 'position:fixed;left:-10000px;top:0;width:816px;height:1056px;border:0;visibility:hidden';
@@ -5309,8 +5398,11 @@ async function flashMontarIframe(html){
 // Mide cada fila en un documento aparte y reparte el anexo por hojas, cortando entre filas
 async function flashAnexoPaginar(d){
   d.anexo.forEach((b, i) => { b.tono = flashTono(i); });
-  let n = 0; const filasHtml = d.anexo.map(b => b.filas.map((r, i) => flashFilaHtml(r, ++n, i % 2 === 1)));
-  const totHtml = `<div class="tot"><span>Total ${d.esDia ? 'del día' : 'del periodo'} · ${n} registro${n === 1 ? '' : 's'} de pacientes</span><b>${flashM(d.total)}</b></div>`;
+  let n = 0, nf = 0; const filasHtml = d.anexo.map(b => b.filas.map((r, i) => flashFilaHtml(r, b.farm ? ++nf : ++n, i % 2 === 1, b.farm)));
+  const hayF = d.fm.tickets > 0, netoC = d.ef.cob - d.ef.gastos;
+  const totHtml = `<div class="tot"><span>Total clínica · ${n} registro${n === 1 ? '' : 's'} de pacientes</span><b>${flashM(d.total)}</b></div>`
+    + (hayF ? `<div class="tot" style="margin-top:6px;background:#14764f"><span>Total farmacia · ${nf} venta${nf === 1 ? '' : 's'}</span><b>${flashM(d.fm.total)}</b></div><div class="tot" style="margin-top:6px;background:#173363"><span>Ingreso total del día</span><b>${flashM(d.totalG)}</b></div>` : '')
+    + `<div class="efs"><div class="ef c"><b>${flashM(netoC)}</b><span><b style="font-size:9px">EFECTIVO CLÍNICA</b><br>cobrado ${flashM(d.ef.cob)} − gastos ${flashM(d.ef.gastos)}</span></div>${hayF ? `<div class="ef f"><b>${flashM(d.fm.ef)}</b><span><b style="font-size:9px">EFECTIVO FARMACIA</b><br>cobrado ${flashM(d.fm.ef)} · sin gastos asignados</span></div>` : ''}</div>`;
   const medirHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8">${FLASH_FONTS}<style>${FLASH_CSS}</style></head><body>
     <div class="page fix"><div class="hd s"><div><div class="br">x</div><h1 class="d">x</h1></div><div class="dt"><strong class="d">x</strong>x</div></div><div class="wrap ax"></div><div class="ft"><span>x</span><span>x</span></div></div>
     <div id="medidas" style="width:744px;position:absolute;left:0;top:1100px">${d.anexo.map((b, bi) => `<div class="blk"><div class="cab">${flashCabHtml(b, false)}</div>${filasHtml[bi].join('')}</div>`).join('')}<div id="mtot">${totHtml}</div></div></body></html>`;
@@ -5365,7 +5457,7 @@ async function exportarFlashCierre(){
   btn.disabled = true; btn.textContent = '⏳ Generando…';
   try{
     const d = await flashReunirDatos();
-    if(!d.consultas && !d.noVino){ toast('No hay movimientos en este periodo para exportar.'); return; }
+    if(!d.consultas && !d.noVino && !d.fm.tickets){ toast('No hay movimientos en este periodo para exportar.'); return; }
     let extra = '', tot = 1;
     if(d.esDia && d.anexo.length){ const pag = await flashAnexoPaginar(d); tot = 1 + pag.pags.length; extra = flashAnexoHtml(d, pag, 2, tot); }
     const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Flash report</title>${FLASH_FONTS}<style>${FLASH_CSS}</style></head><body>${flashPagina1(d, tot)}${extra}</body></html>`;
@@ -5393,7 +5485,9 @@ async function cargarCierre(){
     (window.MI_SOLO_FARMACIA ? cierreFarmacia(desde, hasta) : traerTodo(construirCierre)),
     window.MI_VE_CORTE ? sb.rpc('cierre_gastos_info', { p_desde: desde, p_hasta: hasta }) : Promise.resolve({ data: null, error: null })
   ]);
-  const { data, error } = resCierre;
+  const { data: dataTodo, error } = resCierre;
+  const esFarm = r => r.motivo === 'Producto Farmacia';
+  const data = (dataTodo || []).filter(r => !esFarm(r)), dataFarm = (dataTodo || []).filter(esFarm);   // la farmacia NO se une al cierre de la clínica
   CIERRE_CORTE = (resCorte && !resCorte.error && resCorte.data && resCorte.data.permitido) ? resCorte.data : null;
   if(resCorte && resCorte.error) console.error('[CUIVAN] Error cargando el corte de caja:', resCorte.error);
   const kpisEl = document.getElementById('cierre-kpis');
@@ -5407,7 +5501,7 @@ async function cargarCierre(){
   const totalConsultas = data.length;
   const ticketProm = totalConsultas ? totalIngreso/totalConsultas : 0;
   kpisEl.innerHTML = `
-    <div class="kpi-tile"><div class="ico">💰</div><div class="lbl3">Ingreso total</div><div class="val">$${totalIngreso.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})}</div></div>
+    <div class="kpi-tile"><div class="ico">💰</div><div class="lbl3">Ingreso clínica</div><div class="val">$${totalIngreso.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})}</div></div>
     <div class="kpi-tile"><div class="ico">🧾</div><div class="lbl3">Consultas</div><div class="val">${totalConsultas}</div></div>
     <div class="kpi-tile"><div class="ico">🎟️</div><div class="lbl3">Ticket promedio</div><div class="val">$${ticketProm.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})}</div></div>
   `;
@@ -5503,6 +5597,7 @@ async function cargarCierre(){
       </div>
     `).join('') + `</div>`;
   }
+  try { renderCierreFarmacia(dataFarm); } catch(e){ console.error('[CUIVAN] Error dibujando el cierre de farmacia:', e); }
 }
 document.getElementById('cierre-subtab-doctor').addEventListener('click', ()=>{
   document.getElementById('cierre-subtab-doctor').classList.add('act');
@@ -6968,6 +7063,6 @@ document.getElementById('btn-aviso-legal-cerrar').addEventListener('click', ()=>
   document.getElementById('modal-aviso-legal').classList.remove('show');
 });
 </script>
-<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.02-4</div>
+<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.03-1</div>
 </body>
 </html>
