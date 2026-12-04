@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
-<meta name="app-version" content="2026.12.03-1"/>
+<meta name="app-version" content="2026.12.03-2"/>
 <!-- Versión 2026.10.05-2: rol Enfermería con acceso exclusivo a Auditoría. Versión 2026.10.05: módulo Auditoría (solo admin), Historial sin tope de 300, búsqueda tolerante a espacios/acentos, carga paginada en Dashboard/PRM/Cierre -->
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>CUIVAN Consultas — Iniciar sesión</title>
@@ -17,7 +17,7 @@
   --navy:#0B1628;--navy2:#1B3A6B;--navy3:#22488a;
   --teal:#2ABFBF;--teal-soft:rgba(42,191,191,.14);
   --w:#fff;--g1:#f4f6fb;--g2:#e2e8f4;--g4:#94a3b8;--g6:#64748b;
-  --red:#e53e3e;--green:#38a169;
+  --red:#e53e3e;--green:#38a169;--purple:#7D3C98;
   --font-d:'Bricolage Grotesque',sans-serif;--font-b:'Instrument Sans',sans-serif;
 }
 body{font-family:var(--font-b);min-height:100vh;color:var(--navy);background:#eef1f7}
@@ -232,6 +232,71 @@ main.appmain{padding:22px 26px 40px;max-width:1080px;margin:0 auto}
 .cierre-card2 .name{font-size:12.5px;font-weight:700;color:var(--navy)}
 .cierre-card2 .total{font-size:14px;font-weight:800;color:var(--teal);font-family:var(--font-d)}
 .cierre-card2 .meta{font-size:10.5px;color:var(--g4)}
+/* ══════════ CIERRE · diseño de Skin (botones blancos con borde, KPIs Servicios/Farmacia, 3 pestañas) ══════════ */
+.appbtn-o{background:#fff;color:var(--navy);border:1px solid var(--g2);box-shadow:none}
+.appbtn-o:hover{border-color:var(--teal)}
+#app-screen-cierre .periodo-bar,.periodo-bar{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.periodo-bar input,.periodo-bar select{padding:7px 10px;font-size:12px;border:1px solid var(--g2);border-radius:7px;background:#fff;color:var(--navy);font-family:inherit;outline:none}
+.periodo-bar .date-label{font-weight:700;font-size:12.5px;min-width:150px;text-align:center;color:var(--navy);font-family:var(--font-d)}
+.periodo-bar .appbtn{font-size:11px;padding:6px 12px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.cierre-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi-tile .kpi-sub{font-size:10.5px;color:var(--g6);margin-top:3px}
+.kpi-tile.kpi-farm{border-color:#D2B4DE;background:linear-gradient(180deg,#fff,#F5F0FC)}.kpi-tile.kpi-farm .val{color:var(--purple)}
+#app-screen-cierre .prm-tab-btn.act{background:linear-gradient(135deg,var(--teal),#22a8a8);border-color:transparent;color:var(--navy);box-shadow:0 4px 10px -2px rgba(42,191,191,.5)}
+.cierre-card{background:#fff;border:1px solid var(--g2);border-left:4px solid var(--teal);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.cierre-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cierre-name{font-size:12.5px;font-weight:700;color:var(--navy)}
+.cierre-total{font-family:var(--font-d);font-size:14px;font-weight:800;color:var(--teal)}
+.cierre-meta{font-size:10.5px;color:var(--g4);margin:2px 0 6px}
+.dsp-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.dsp-split.solo{grid-template-columns:1fr}
+.dsp-col{border:1px solid var(--g2);border-radius:10px;padding:9px 12px 8px;background:#fff;min-width:0}
+.dsp-col.s{border-top:3px solid var(--teal)}.dsp-col.f{border-top:3px solid var(--purple);background:linear-gradient(180deg,#FBF8FE,#fff 60px)}
+.dsp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dsp-h .t{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.dsp-col.s .t{color:#0B6E6E}.dsp-col.f .t{color:var(--purple)}
+.dsp-h .m{font-family:var(--font-d);font-size:15px;font-weight:800}.dsp-col.s .m{color:var(--teal)}.dsp-col.f .m{color:var(--purple)}
+.dsp-sub{font-size:10.5px;color:var(--g4);margin-top:1px}
+.dsp-pills .doc-pill{margin-top:7px}
+.dsp-lista{display:none;margin-top:8px;border-top:1px dashed var(--g2);padding-top:4px}.dsp-card.open .dsp-lista{display:block}
+.dsp-col.f .pac-row-grid .pac-monto{color:var(--purple)}
+.dsp-pie{margin-top:10px;padding-top:8px;border-top:1px solid var(--g2);display:flex;gap:4px 8px;align-items:center;flex-wrap:wrap}
+.dsp-pie .lbl{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--g6);margin-right:4px}.dsp-pie .doc-pill{margin:0}
+.pac-row-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(64px,auto);gap:10px;padding:5px 0;border-bottom:1px solid var(--g1);font-size:11px;align-items:center}
+.pac-row-grid .pac-nombre{color:var(--navy);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pac-row-grid .pac-detalle{color:var(--g4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pac-row-grid .pac-monto{color:var(--teal);font-weight:700;text-align:right}
+.toggle-link{background:none;border:none;color:#0B6E6E;font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:0}
+.empty-note{padding:30px;text-align:center;color:var(--g6);font-size:13px}
+.cs-sec{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--g6);margin:6px 0 8px}
+.cs-split{display:flex;height:8px;border-radius:5px;overflow:hidden;background:rgba(0,0,0,.07);margin:8px 0 6px}.cs-split i{display:block;height:100%}.cs-split .s{background:var(--teal)}.cs-split .f{background:var(--purple)}
+.cs-ley{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--g6)}.cs-ley b{color:var(--navy)}
+.cs-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.cs-dot.s{background:var(--teal)}.cs-dot.f{background:var(--purple)}
+.cs-aparte{margin-top:8px;font-size:10.5px;color:var(--purple);background:#F5F0FC;border:1px dashed #D2B4DE;border-radius:8px;padding:5px 8px}
+.cs-nota{font-size:11px;color:var(--g6);margin:-4px 0 14px}
+.cuadre{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:14px}
+.cuadre th{font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--g6);text-align:right;padding:8px 10px;border-bottom:1.5px solid var(--g2)}
+.cuadre th:first-child,.cuadre td:first-child{text-align:left}
+.cuadre td{padding:9px 10px;border-bottom:1px solid #f0f2f7;text-align:right;font-variant-numeric:tabular-nums}
+.cuadre td.f{color:var(--purple);font-weight:700}
+.cuadre tr.tot td{border-top:2px solid var(--g2);border-bottom:none;font-weight:800;background:#FAFBFD}
+.cuadre .doc-pill{margin:0}
+.farm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.farm-box{border:1px solid var(--g2);border-radius:12px;padding:14px 16px;background:#fff;margin-bottom:14px}.farm-grid2 .farm-box{margin-bottom:0}
+.bar-row{display:grid;grid-template-columns:130px 1fr auto;gap:10px;align-items:center;font-size:11.5px;padding:5px 0}
+.bar-row .bg{height:8px;background:#eef1f7;border-radius:5px;overflow:hidden}.bar-row .bg i{display:block;height:100%;background:var(--purple);border-radius:5px}
+.bar-row b{font-variant-numeric:tabular-nums}.bar-row .doc-pill{margin:0}
+.prod-row{display:grid;grid-template-columns:minmax(0,2.4fr) 44px minmax(0,1.3fr) minmax(70px,auto);gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0f2f7;font-size:12px}
+.prod-row.h{font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--g6);border-bottom:1.5px solid var(--g2)}
+.prod-row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.prod-row .q{text-align:center;color:var(--g6)}
+.prod-row .m{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.prod-row .bg{height:6px;background:#eef1f7;border-radius:4px;overflow:hidden}.prod-row .bg i{display:block;height:100%;background:var(--purple);border-radius:4px}
+.farm-det-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(70px,auto);gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f4f6fb;font-size:11.5px}
+.farm-det-row .m{text-align:right;font-weight:700;color:var(--purple)}.farm-det-row .n,.farm-det-row .pr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acordeon-pac{margin-top:8px;border-top:1px dashed var(--g2);padding-top:7px;display:none}.acordeon-pac.open{display:block}
+.cs-efe{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;background:#E3F6EE;border:1px solid #A9DFC5;color:#14764f;margin-bottom:14px}
+.cs-efe b{font-size:18px;font-family:var(--font-d)}.cs-efe span{font-size:11px;line-height:1.4}.cs-efe i{display:block;font-style:normal;font-weight:800;letter-spacing:.3px}
+@media (max-width:640px){.dsp-split,.farm-grid2{grid-template-columns:1fr}.bar-row{grid-template-columns:96px 1fr auto}}
+
 .doc-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;margin:6px 6px 0 0}
 .doc-pill.efectivo{background:#EAF7EE;border:1px solid #A8D8B4;color:#2E7D4F}
 .doc-pill.tarjeta{background:#EEF5FC;border:1px solid #BDD5F0;color:#1B5C9E}
@@ -1055,29 +1120,30 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
     <!-- ══ CIERRE ══ -->
     <div class="card screen2" id="app-screen-cierre">
       <div class="tab-title"><span>🧾 Resultados Operativos</span></div>
-      <div class="filt2" style="align-items:center">
+      <div class="periodo-bar">
         <button class="appbtn appbtn-p" id="btn-cierre-dia" style="font-size:11px;padding:6px 12px">📋 Día</button>
-        <button class="appbtn appbtn-s" id="btn-cierre-mes" style="font-size:11px;padding:6px 12px">📅 Mes</button>
-        <button class="appbtn appbtn-s" id="btn-cierre-prev" style="font-size:11px;padding:6px 10px">‹</button>
-        <span id="cierre-fecha-label" style="font-weight:700;font-size:12.5px;min-width:150px;text-align:center;color:var(--navy)">—</span>
-        <button class="appbtn appbtn-s" id="btn-cierre-next" style="font-size:11px;padding:6px 10px">›</button>
-        <input class="app-input" type="date" id="cierre-date-picker" style="width:auto"/>
-        <input class="app-input" type="month" id="cierre-month-picker" style="width:auto;display:none"/>
-        <button class="appbtn appbtn-s" id="btn-cierre-hoy" style="font-size:11px;padding:6px 12px">↻ Hoy</button>
-        <button class="appbtn appbtn-s" id="cierre-btn-flash" type="button" title="Genera un PDF de una hoja con la productividad del periodo" style="font-size:11px;padding:6px 12px;margin-left:auto;display:none">📄 Exportar PDF</button>
-        <select class="app-input" id="cierre-doctor-filtro" style="width:auto">
+        <button class="appbtn appbtn-o" id="btn-cierre-mes" style="font-size:11px;padding:6px 12px">📅 Mes</button>
+        <button class="appbtn appbtn-o" id="btn-cierre-prev" style="font-size:11px;padding:6px 10px">‹</button>
+        <span class="date-label" id="cierre-fecha-label">—</span>
+        <button class="appbtn appbtn-o" id="btn-cierre-next" style="font-size:11px;padding:6px 10px">›</button>
+        <input type="date" id="cierre-date-picker" style="width:auto"/>
+        <input type="month" id="cierre-month-picker" style="width:auto;display:none"/>
+        <button class="appbtn appbtn-o" id="btn-cierre-hoy" style="font-size:11px;padding:6px 12px">↻ Hoy</button>
+        <button class="appbtn appbtn-o" id="cierre-btn-flash" type="button" title="Genera un PDF de una hoja con la productividad del periodo" style="font-size:11px;padding:6px 12px;margin-left:auto;display:none">📄 Exportar PDF</button>
+        <select id="cierre-doctor-filtro" style="max-width:220px">
           <option value="">Todos los doctores</option>
         </select>
       </div>
-      <div class="dash-kpi-row" id="cierre-kpis" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px"></div>
+      <div class="cierre-kpis" id="cierre-kpis"></div>
       <div id="cierre-corte"></div>
       <div class="prm-tabs">
         <button type="button" class="prm-tab-btn act" id="cierre-subtab-doctor" data-sub="doctor">👥 Por Doctor</button>
         <button type="button" class="prm-tab-btn" id="cierre-subtab-pago" data-sub="pago">💳 Por Medio de Pago</button>
+        <button type="button" class="prm-tab-btn" id="cierre-subtab-farm" data-sub="farm">💊 Farmacia</button>
       </div>
       <div id="cierre-lista"></div>
       <div id="cierre-vista-pago" style="display:none"></div>
-      <div id="cierre-farm"></div>
+      <div id="cierre-farm" style="display:none"></div>
     </div>
 
     <!-- ══ DASHBOARD ══ -->
@@ -3405,7 +3471,7 @@ function fmModo(){
   rfCargarCat();
   document.querySelector('#app-screen-registro .tab-title').textContent = '💊 Registrar venta de farmacia';
   const cf = $('cierre-doctor-filtro'); if(cf) cf.style.display = 'none';
-  ['cierre-kpis', 'cierre-corte', 'cierre-lista', 'cierre-vista-pago'].forEach(id => { const x = $(id); if(x) x.style.display = 'none'; });
+  ['cierre-corte', 'cierre-lista', 'cierre-vista-pago'].forEach(id => { const x = $(id); if(x) x.style.display = 'none'; });
   const tabs = document.querySelector('#app-screen-cierre .prm-tabs'); if(tabs) tabs.style.display = 'none';
   const bf = $('cierre-btn-flash'); if(bf) bf.style.display = 'none';
   refrescarResumen();
@@ -5142,32 +5208,122 @@ function renderCorteCaja(data, doctorFiltro){
   el.innerHTML = aviso + `<div class="cj-corte"><h4>💵 Efectivo ${per}</h4><div class="cj-solo">Solo efectivo: no incluye pagos con tarjeta, transferencia ni cortesía.</div>${eq}${dir > 0.004 ? `<div class="cj-nota muted" style="margin:8px 0 0">No incluye <b>${skMoney(dir)}</b> que cobraron directo los doctores (ese efectivo no entra a la caja).</div>` : ''}<div class="cj-sal"><div class="h">Salidas de efectivo ${per}</div>${lista}</div></div>`;
 }
 
-// Cierre de farmacia: sección APARTE del cierre de la clínica (su efectivo tampoco se une al de la clínica)
-function renderCierreFarmacia(rows){
-  const el = document.getElementById('cierre-farm'); if(!el) return;
-  const mf = n => '$' + Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const per = CIERRE_MODO === 'dia' ? 'del día' : 'del periodo';
-  const cab = '<h3 style="font-family:var(--font-d);font-size:14px;font-weight:800;margin:0 0 4px;color:#14764f">💊 Farmacia <span style="font-weight:600;font-size:11px;color:var(--g4)">· ventas de mostrador · aparte de la clínica</span></h3>';
-  if(!rows.length){ el.innerHTML = `<div style="margin-top:22px;padding:14px 16px;border:1.5px dashed #A9DFC5;border-radius:12px;background:#FAFEFC">${cab}<div style="font-size:12px;color:var(--g4)">Sin ventas de farmacia ${per}.</div></div>`; return; }
-  const ICONO = { Efectivo: '💵', Tarjeta: '💳', Transferencia: '🏦', 'Cortesía': '🎁' }, pagos = {};
-  let total = 0, efectivo = 0;
-  rows.forEach(r => {
-    total += Number(r.monto || 0) + Number(r.monto_2 || 0);
-    if(r.medio_pago){ pagos[r.medio_pago] = (pagos[r.medio_pago] || 0) + Number(r.monto || 0); if(r.medio_pago === 'Efectivo') efectivo += Number(r.monto || 0); }
-    if(r.medio_pago_2 && Number(r.monto_2 || 0) > 0){ pagos[r.medio_pago_2] = (pagos[r.medio_pago_2] || 0) + Number(r.monto_2); if(r.medio_pago_2 === 'Efectivo') efectivo += Number(r.monto_2); }
-  });
-  const pills = Object.entries(pagos).sort((a, b) => b[1] - a[1]).map(([m, v]) => `<span class="doc-pill ${m === 'Efectivo' ? 'efectivo' : m === 'Tarjeta' ? 'tarjeta' : m === 'Transferencia' ? 'transferencia' : 'cortesia'}">${ICONO[m] || '💰'} ${esc2(m)} ${mf(v)}</span>`).join('');
-  const lista = rows.map(r => `<div class="pac-row"><span class="pac-nombre">${esc2(r.pacientes ? r.pacientes.nombre : '—')}</span><span class="pac-detalle">${esc2(r.tipo_consulta || 'Producto de farmacia')}</span><span class="pac-monto">${mf(Number(r.monto || 0) + Number(r.monto_2 || 0))}</span></div>`).join('');
-  el.innerHTML = `<div style="margin-top:22px;padding:14px 16px;border:1.5px solid #A9DFC5;border-radius:12px;background:#FAFEFC">${cab}
-    <div class="dash-kpi-row" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 12px">
-      <div class="kpi-tile"><div class="ico">💊</div><div class="lbl3">Ventas farmacia</div><div class="val">${mf(total)}</div></div>
-      <div class="kpi-tile"><div class="ico">🧾</div><div class="lbl3">Ventas</div><div class="val">${rows.length}</div></div>
-      <div class="kpi-tile"><div class="ico">🎟️</div><div class="lbl3">Ticket promedio</div><div class="val">${mf(total / rows.length)}</div></div>
-    </div>
-    <div style="margin-bottom:10px">${pills}</div>
-    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;background:#E3F6EE;border:1px solid #A9DFC5;color:#14764f;margin-bottom:10px"><b style="font-size:18px;font-family:var(--font-d)">${mf(efectivo)}</b><span style="font-size:11px;line-height:1.4"><b>EFECTIVO FARMACIA ${per.toUpperCase()}</b><br>Se concilia aparte: no se suma al efectivo ni a la caja de la clínica.</span></div>
-    <div class="cierre-pac-list" style="display:block;border-top:1px dashed var(--g2);padding-top:7px">${lista}</div></div>`;
+// ═══ CIERRE con el diseño de Skin: KPIs de Servicios y Farmacia, Por Doctor (clásica), Por Medio de Pago y pestaña Farmacia ═══
+// El efectivo NO se unifica: el de la clínica (y su corte de caja) va aparte del efectivo de farmacia.
+const CIERRE_MEDIO_COLORES = {
+  efectivo: { bg:'#EAF7EE', border:'#A8D8B4', fg:'#2E7D4F', bar:'#2E7D4F', ico:'💵' },
+  tarjeta: { bg:'#EEF5FC', border:'#BDD5F0', fg:'#1B5C9E', bar:'#1B5C9E', ico:'💳' },
+  transferencia: { bg:'#FDF6EC', border:'#EDD49A', fg:'#9A6010', bar:'#9A6010', ico:'🏦' },
+  cortesia: { bg:'#F5F0FC', border:'#D2B4DE', fg:'#7D3C98', bar:'#7D3C98', ico:'🎁' }
+};
+const CIERRE_MEDIO_DEF = { bg:'#F4F6FB', border:'#E2E8F4', fg:'#334155', bar:'#334155', ico:'💰' };
+function getMedioColor(n){ return CIERRE_MEDIO_COLORES[String(n || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')] || CIERRE_MEDIO_DEF; }
+const cvMoney = n => '$' + Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const cvMoney0 = n => '$' + Math.round(Number(n) || 0).toLocaleString('es-MX');
+const cvPill = (m, v) => { const c = getMedioColor(m); return `<span class="doc-pill" style="background:${c.bg};border:1px solid ${c.border};color:${c.fg}">${c.ico} ${esc2(m)}${v == null ? '' : ' ' + cvMoney(v)}</span>`; };
+function cierreRender(clin, farm, ventas){
+  const sol = !!window.MI_SOLO_FARMACIA, abierto = CIERRE_MODO === 'dia';
+  const docs = {}, medios = {};
+  const per = (id, nombre) => docs[id || 'sin'] || (docs[id || 'sin'] = { nombre: nombre || 'Sin doctor', total: 0, serv: 0, farm: 0, count: 0, pagos: {}, pagosS: {}, pagosF: {}, pacientes: [], farmItems: [] });
+  const sumaMedio = (d, medio, monto, primero, esF, pnom) => {
+    if(!medio || (!primero && !(monto > 0))) return;   // 1er pago cuenta siempre (una cortesía es $0); el 2º solo si trae dinero
+    d.pagos[medio] = (d.pagos[medio] || 0) + monto;
+    const pl = esF ? d.pagosF : d.pagosS; pl[medio] = (pl[medio] || 0) + monto;
+    const m = medios[medio] || (medios[medio] = { total: 0, serv: 0, farm: 0, n: 0, porDoctor: {} });
+    m.total += monto; if(esF) m.farm += monto; else m.serv += monto; m.n++;
+    m.porDoctor[pnom] = (m.porDoctor[pnom] || 0) + monto;
+  };
+  let ingS = 0, ingF = 0;
+  const alta = (r, esF) => {
+    const pn = r.personal ? r.personal.nombre : 'Sin doctor', d = per(r.personal && r.personal.id, pn), t = Number(r.monto || 0) + Number(r.monto_2 || 0);
+    d.total += t;
+    if(esF){ ingF += t; d.farm += t; d.farmItems.push({ nombre: r.pacientes ? r.pacientes.nombre : '—', detalle: r.tipo_consulta || 'Producto de farmacia', monto: t }); }
+    else { ingS += t; d.serv += t; d.count++; d.pacientes.push({ nombre: r.pacientes ? r.pacientes.nombre : '—', detalle: [r.motivo, r.tipo_consulta].filter(Boolean).join(' · ') || '—', monto: t }); }
+    sumaMedio(d, r.medio_pago, Number(r.monto || 0), true, esF, pn);
+    sumaMedio(d, r.medio_pago_2, Number(r.monto_2 || 0), false, esF, pn);
+  };
+  clin.forEach(r => alta(r, false)); farm.forEach(r => alta(r, true));
+  const nCons = clin.length, nVent = farm.length, pzas = ventas.reduce((a, v) => a + Number(v.cantidad || 0), 0);
+  const ingT = ingS + ingF, pct = v => ingT > 0 ? Math.round(v / ingT * 100) : 0;
+
+  // ── KPIs (Skin) ──
+  const kp = (ico, lbl, val, sub, cls) => `<div class="kpi-tile ${cls || ''}"><div class="ico">${ico}</div><div class="lbl3">${lbl}</div><div class="val">${val}</div><div class="kpi-sub">${sub}</div></div>`;
+  document.getElementById('cierre-kpis').innerHTML = sol
+    ? kp('💊', 'Farmacia', cvMoney(ingF), nVent ? nVent + ' venta(s)' + (pzas ? ' · ' + pzas + ' pieza(s)' : '') : 'sin ventas', 'kpi-farm') + kp('🎟️', 'Ticket farmacia', cvMoney(nVent ? ingF / nVent : 0), nVent ? nVent + ' venta(s)' : 'sin ventas', 'kpi-farm')
+    : kp('💰', 'Ingreso total', cvMoney(ingT), 'servicios + farmacia')
+      + kp('🩺', 'Servicios', cvMoney(ingS), (ingF > 0 ? pct(ingS) + '% del ingreso · ' : '') + nCons + ' consulta(s)')
+      + kp('💊', 'Farmacia', cvMoney(ingF), nVent ? pct(ingF) + '% del ingreso · ' + nVent + ' venta(s)' + (pzas ? ' · ' + pzas + ' pieza(s)' : '') : 'sin ventas', 'kpi-farm')
+      + kp('🧾', 'Consultas', String(nCons), '')
+      + kp('🎟️', 'Ticket servicios', cvMoney(nCons ? ingS / nCons : 0), nCons + ' consulta(s)')
+      + kp('🎟️', 'Ticket farmacia', cvMoney(nVent ? ingF / nVent : 0), nVent ? nVent + ' venta(s)' : 'sin ventas', 'kpi-farm');
+
+  // ── Por Doctor (clásica) ──
+  const listaEl = document.getElementById('cierre-lista');
+  const personas = Object.values(docs).sort((a, b) => b.total - a.total);
+  const pills = obj => Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([m, v]) => cvPill(m, v)).join('');
+  const fila = p => `<div class="pac-row-grid"><span class="pac-nombre">${esc2(p.nombre)}</span><span class="pac-detalle">${esc2(p.detalle)}</span><span class="pac-monto">${cvMoney(p.monto)}</span></div>`;
+  listaEl.innerHTML = personas.length ? personas.map((d, i) => {
+    const hayS = d.serv > 0 || d.pacientes.length > 0, hayF = d.farmItems.length > 0, pp = v => d.total > 0 ? Math.round(v / d.total * 100) : 0;
+    const colS = hayS ? `<div class="dsp-col s"><div class="dsp-h"><span class="t">Servicios</span><span class="m">${cvMoney(d.serv)}</span></div><div class="dsp-sub">${d.count} consulta(s)${hayF ? ' · ' + pp(d.serv) + '% del total' : ''}</div><div class="dsp-pills">${pills(d.pagosS)}</div><div class="dsp-lista">${d.pacientes.map(fila).join('')}</div></div>` : '';
+    const colF = hayF ? `<div class="dsp-col f"><div class="dsp-h"><span class="t">💊 Farmacia</span><span class="m">${cvMoney(d.farm)}</span></div><div class="dsp-sub">${d.farmItems.length} venta(s)${hayS ? ' · ' + pp(d.farm) + '% del total' : ''}</div><div class="dsp-pills">${pills(d.pagosF)}</div><div class="dsp-lista">${d.farmItems.map(fila).join('')}</div></div>` : '';
+    const pie = (hayS && hayF) ? `<div class="dsp-pie"><span class="lbl">Cobrado por medio</span>${pills(d.pagos)}</div>` : '';
+    return `<div class="cierre-card dsp-card${abierto ? ' open' : ''}" id="cierre-card-${i}"><div class="cierre-head"><span class="cierre-name">${esc2(d.nombre)}</span><span class="cierre-total">${cvMoney(d.total)}</span></div>
+      <div class="cierre-meta">${[d.count ? d.count + ' paciente(s)' : '', hayF ? d.farmItems.length + ' venta(s) de farmacia' : ''].filter(Boolean).join(' · ')}</div>
+      <div class="dsp-split${hayS && hayF ? '' : ' solo'}">${colS}${colF}</div>${pie}
+      <button class="toggle-link" type="button" data-idx="${i}">${abierto ? 'Ocultar' : 'Ver'} detalle (${d.pacientes.length + d.farmItems.length}) ▾</button></div>`;
+  }).join('') : '<div class="empty-note">Sin resultados para este periodo.</div>';
+  listaEl.querySelectorAll('.toggle-link').forEach(btn => btn.addEventListener('click', () => {
+    const card = document.getElementById('cierre-card-' + btn.dataset.idx), on = card.classList.toggle('open');
+    btn.textContent = (on ? 'Ocultar' : 'Ver') + btn.textContent.replace(/^(Ocultar|Ver)/, '');
+  }));
+
+  // ── Por Medio de Pago ──
+  const pagoEl = document.getElementById('cierre-vista-pago'), lm = Object.entries(medios).map(([nombre, v]) => ({ nombre, ...v })).sort((a, b) => b.total - a.total), hayF = ingF > 0;
+  if(!lm.length) pagoEl.innerHTML = '<div class="empty-note">Sin resultados para este periodo.</div>';
+  else {
+    let cuadre = '';
+    if(hayF){
+      const sumS = lm.reduce((a, m) => a + m.serv, 0), sumF = lm.reduce((a, m) => a + m.farm, 0);
+      cuadre = `<div class="cs-sec">Cuadre por medio de pago</div><table class="cuadre"><thead><tr><th>Medio</th><th>Servicios</th><th>💊 Farmacia</th></tr></thead><tbody>${lm.map(m => `<tr><td>${cvPill(m.nombre)}</td><td>${cvMoney(m.serv)}</td><td class="f">${cvMoney(m.farm)}</td></tr>`).join('')}<tr class="tot"><td>Total cobrado</td><td>${cvMoney(sumS)}</td><td class="f">${cvMoney(sumF)}</td></tr></tbody></table>
+        <div class="cs-nota">💵 El efectivo de la clínica y el de farmacia <b>no se unifican</b>: cada caja se concilia por separado.</div>`;
+    }
+    pagoEl.innerHTML = cuadre + '<div class="pago-cards">' + lm.map(m => {
+      const c = getMedioColor(m.nombre), esEf = m.nombre === 'Efectivo', base = esEf ? m.serv : m.total, p = esEf ? (ingS > 0 ? Math.round(m.serv / ingS * 100) : 0) : pct(m.total);
+      const desglose = Object.entries(m.porDoctor).sort((a, b) => b[1] - a[1]).map(([doc, monto]) => `<div><span>${esc2(doc)}</span><span>${cvMoney(monto)}</span></div>`).join('');
+      const split = (!esEf && hayF && m.total > 0)
+        ? `<div class="cs-split"><i class="s" style="width:${Math.round(m.serv / m.total * 100)}%"></i><i class="f" style="width:${Math.round(m.farm / m.total * 100)}%"></i></div><div class="cs-ley"><span><span class="cs-dot s"></span>Servicios <b>${cvMoney0(m.serv)}</b></span><span><span class="cs-dot f"></span>Farmacia <b>${cvMoney0(m.farm)}</b></span></div>`
+        : `<div class="barra-bg"><div class="barra-fill" style="width:${p}%;background:${c.bar}"></div></div>`;
+      const aparteF = esEf && m.farm > 0 ? `<div class="cs-aparte">💊 Farmacia <b>${cvMoney(m.farm)}</b> en efectivo · va <b>aparte</b>, no se suma</div>` : '';
+      return `<div class="pago-card" style="background:${c.bg};border:1.5px solid ${c.border}"><div class="ico">${c.ico}</div><div class="nombre" style="color:${c.fg}">${esc2(m.nombre)}${esEf && hayF ? ' · clínica' : ''}</div><div class="total">${cvMoney(base)}</div>
+        <div class="sub">${p}% ${esEf ? 'de servicios' : 'del total'} · ${m.n} pago(s)</div>${split}${aparteF}<div class="pago-desglose">${desglose}</div>${esEf && CIERRE_CJ ? cjNetbox(CIERRE_CJ) : ''}</div>`;
+    }).join('') + '</div>';
+  }
+
+  // ── Pestaña Farmacia ──
+  const fEl = document.getElementById('cierre-farm');
+  if(!farm.length) fEl.innerHTML = '<div class="empty-note">Sin ventas de farmacia en este periodo.</div>';
+  else {
+    const fMed = {}, fDoc = {}; let efF = 0;
+    farm.forEach(r => {
+      const monto = Number(r.monto || 0), m2 = Number(r.monto_2 || 0), doc = r.personal ? r.personal.nombre : 'Sin doctor';
+      if(r.medio_pago){ fMed[r.medio_pago] = (fMed[r.medio_pago] || 0) + monto; if(r.medio_pago === 'Efectivo') efF += monto; }
+      if(r.medio_pago_2 && m2 > 0){ fMed[r.medio_pago_2] = (fMed[r.medio_pago_2] || 0) + m2; if(r.medio_pago_2 === 'Efectivo') efF += m2; }
+      fDoc[doc] = (fDoc[doc] || 0) + monto + m2;
+    });
+    const pf = v => ingF > 0 ? Math.round(v / ingF * 100) : 0;
+    const barras = (obj, conPill) => Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="bar-row">${conPill ? cvPill(k) : `<span style="font-weight:600">${esc2(k)}</span>`}<span class="bg"><i style="width:${pf(v)}%"></i></span><b>${cvMoney0(v)}</b></div>`).join('');
+    const prod = {}; ventas.forEach(v => { const k = String(v.descripcion || '—').trim().toUpperCase(), o = prod[k] || (prod[k] = { n: v.descripcion || '—', q: 0, t: 0 }); o.q += Number(v.cantidad || 0); o.t += Number(v.monto || 0); });
+    const prodL = Object.values(prod).sort((a, b) => b.t - a.t), maxP = prodL.length ? prodL[0].t || 1 : 1;
+    const cajaProd = prodL.length ? `<div class="farm-box"><div class="cs-sec">Productos vendidos · ${pzas} pieza(s) · ${cvMoney(ingF)}</div><div class="prod-row h"><span>Producto</span><span style="text-align:center">Pzas</span><span></span><span style="text-align:right">Total</span></div>${prodL.map(o => `<div class="prod-row"><span class="n" title="${esc2(o.n)}">${esc2(o.n)}</span><span class="q">${o.q}</span><span class="bg"><i style="width:${maxP > 0 ? Math.round(o.t / maxP * 100) : 0}%"></i></span><span class="m">${cvMoney0(o.t)}</span></div>`).join('')}</div>` : '';
+    const detalle = farm.map(r => `<div class="farm-det-row"><span class="n">${esc2(r.pacientes ? r.pacientes.nombre : '—')}</span><span class="pr" title="${esc2(r.tipo_consulta || '')}">${esc2(r.tipo_consulta || 'Producto de farmacia')}</span><span class="m">${cvMoney(Number(r.monto || 0) + Number(r.monto_2 || 0))}</span></div>`).join('');
+    fEl.innerHTML = `<div class="cs-efe"><b>${cvMoney(efF)}</b><span><i>EFECTIVO FARMACIA ${CIERRE_MODO === 'dia' ? 'DEL DÍA' : 'DEL PERIODO'}</i>Se concilia aparte: no se suma al efectivo ni a la caja de la clínica.</span></div>
+      <div class="farm-grid2"><div class="farm-box"><div class="cs-sec">Por medio de pago</div>${barras(fMed, true)}</div><div class="farm-box"><div class="cs-sec">Quién generó la venta</div>${barras(fDoc, false)}</div></div>${cajaProd}
+      <div class="farm-box"><button class="toggle-link" type="button" id="cierre-farm-det-btn">Ver detalle de ventas (${farm.length}) ▾</button><div class="acordeon-pac" id="cierre-farm-det">${detalle}</div></div>`;
+    document.getElementById('cierre-farm-det-btn').addEventListener('click', () => document.getElementById('cierre-farm-det').classList.toggle('open'));
+  }
+  if(sol) cierreTab('farm');
 }
+
 // ═══ FLASH REPORT DEL CIERRE (solo admin): PDF de una hoja con la productividad del día / mes + anexo de pacientes del día ═══
 // Mismo diseño que el Flash Report de Skin Fabric, adaptado a CUIVAN (por doctor, con Farmacia aparte y su efectivo sin unir al de la clínica).
 const _flashScripts = {};
@@ -5476,7 +5632,7 @@ async function cargarCierre(){
   const doctorFiltro = document.getElementById('cierre-doctor-filtro').value;
   const construirCierre = () => {
     let q = sb.from('consultas')
-      .select('monto, medio_pago, monto_2, medio_pago_2, efectivo_directo, tipo_consulta, motivo, pacientes(nombre), personal!consultas_doctor_id_fkey(id, nombre)')
+      .select('id, monto, medio_pago, monto_2, medio_pago_2, efectivo_directo, tipo_consulta, motivo, pacientes(nombre), personal!consultas_doctor_id_fkey(id, nombre)')
       .eq('deleted', false).eq('no_vino', false).gte('fecha', desde).lte('fecha', hasta).order('id');
     if(doctorFiltro) q = q.eq('doctor_id', doctorFiltro);
     return q;
@@ -5497,126 +5653,29 @@ async function cargarCierre(){
     listaEl.innerHTML = '<div style="color:var(--red);font-size:12px">Error al cargar</div>';
     return;
   }
-  const totalIngreso = data.reduce((a,r)=>a+Number(r.monto||0)+Number(r.monto_2||0),0);
-  const totalConsultas = data.length;
-  const ticketProm = totalConsultas ? totalIngreso/totalConsultas : 0;
-  kpisEl.innerHTML = `
-    <div class="kpi-tile"><div class="ico">💰</div><div class="lbl3">Ingreso clínica</div><div class="val">$${totalIngreso.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})}</div></div>
-    <div class="kpi-tile"><div class="ico">🧾</div><div class="lbl3">Consultas</div><div class="val">${totalConsultas}</div></div>
-    <div class="kpi-tile"><div class="ico">🎟️</div><div class="lbl3">Ticket promedio</div><div class="val">$${ticketProm.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})}</div></div>
-  `;
-  // el bloque de efectivo del día nunca debe impedir que se dibujen las vistas por doctor y por medio de pago
+  // el bloque de efectivo del día nunca debe impedir que se dibujen las demás vistas
   try { renderCorteCaja(data, doctorFiltro); } catch(e){ console.error('[CUIVAN] Error dibujando el efectivo del día:', e); document.getElementById('cierre-corte').innerHTML = ''; CIERRE_CJ = null; }
-  const MEDIOS_INFO = {
-    Efectivo:{cls:'efectivo', icon:'💵'},
-    Tarjeta:{cls:'tarjeta', icon:'💳'},
-    Transferencia:{cls:'transferencia', icon:'🏦'},
-    Cortesía:{cls:'cortesia', icon:'🎁'}
-  };
-
-  // ── agrupar por doctor (con detalle de pacientes y medios de pago) ──
-  const porDoctor = {};
-  data.forEach(r=>{
-    const doc = r.personal ? r.personal.nombre : 'Sin doctor';
-    if(!porDoctor[doc]) porDoctor[doc] = { total:0, n:0, pacientes:[], pagos:{ Efectivo:0, Tarjeta:0, Transferencia:0, Cortesía:0 } };
-    porDoctor[doc].total += Number(r.monto||0) + Number(r.monto_2||0);
-    porDoctor[doc].n += 1;
-    porDoctor[doc].pacientes.push({
-      nombre: r.pacientes ? r.pacientes.nombre : '—',
-      detalle: [r.motivo, r.tipo_consulta].filter(Boolean).join(' · '),
-      monto: Number(r.monto||0)
-    });
-    if(porDoctor[doc].pagos[r.medio_pago] !== undefined) porDoctor[doc].pagos[r.medio_pago] += Number(r.monto||0);
-    if(r.medio_pago_2 && porDoctor[doc].pagos[r.medio_pago_2] !== undefined) porDoctor[doc].pagos[r.medio_pago_2] += Number(r.monto_2||0);
-  });
-  const doctores = Object.entries(porDoctor).sort((a,b)=>b[1].total-a[1].total);
-  if(doctores.length === 0){
-    listaEl.innerHTML = '<div style="color:var(--g4);font-size:12px;padding:10px 0">Sin consultas en este período.</div>';
-  } else {
-    listaEl.innerHTML = doctores.map(([nombre, d], i) => `
-      <div class="cierre-card2">
-        <div class="top"><span class="name">${esc2(nombre)}</span><span class="total">$${d.total.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})}</span></div>
-        <div class="meta">${d.n} paciente(s)</div>
-        <div>
-          ${Object.entries(d.pagos).filter(([,v])=>v>0).map(([medio,val])=>
-            `<span class="doc-pill ${MEDIOS_INFO[medio].cls}">${MEDIOS_INFO[medio].icon} ${esc2(medio)} $${val.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>`
-          ).join('')}
-        </div>
-        <button class="cierre-toggle-pac" data-idx="${i}" style="background:none;border:none;color:#0B6E6E;font-size:10.5px;cursor:pointer;padding:0;margin-top:7px;font-weight:700;text-decoration:underline;text-underline-offset:2px">Ver pacientes (${d.n}) ▾</button>
-        <div class="cierre-pac-list" id="cierre-pac-${i}" style="display:none;margin-top:8px;border-top:1px dashed var(--g2);padding-top:7px">
-          ${d.pacientes.map(p => `
-            <div class="pac-row">
-              <span class="pac-nombre">${esc2(p.nombre)}</span>
-              <span class="pac-detalle">${esc2(p.detalle || '—')}</span>
-              <span class="pac-monto">$${p.monto.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    `).join('');
-    listaEl.querySelectorAll('.cierre-toggle-pac').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        const panel = document.getElementById('cierre-pac-'+btn.dataset.idx);
-        const abierto = panel.style.display === 'block';
-        panel.style.display = abierto ? 'none' : 'block';
-        btn.textContent = btn.textContent.replace(abierto ? '▴' : '▾', abierto ? '▾' : '▴');
-      });
-    });
+  // detalle de productos: solo el admin puede leer farmacia_ventas
+  let ventasFarm = [];
+  if(window.MI_ROL_ADMIN && dataFarm.length){
+    try{
+      const ids = new Set(dataFarm.map(r => r.id));
+      const rv = await traerTodo(() => sb.from('farmacia_ventas').select('consulta_id, descripcion, cantidad, monto').gte('fecha', desde).lte('fecha', hasta).order('id'));
+      ventasFarm = (rv.data || []).filter(v => ids.has(v.consulta_id));
+    }catch(e){ console.warn('[CUIVAN] Cierre: no se pudo leer el detalle de productos de farmacia', e); }
   }
-
-  // ── agrupar por medio de pago (con desglose por doctor) — sub-pestaña "Por Medio de Pago" ──
-  const porPagoTotal = { Efectivo:{total:0,n:0,doctores:{}}, Tarjeta:{total:0,n:0,doctores:{}}, Transferencia:{total:0,n:0,doctores:{}}, Cortesía:{total:0,n:0,doctores:{}} };
-  function sumarPago(medio, monto, doc){
-    if(!porPagoTotal[medio]) return;
-    porPagoTotal[medio].total += monto;
-    porPagoTotal[medio].n += 1;
-    porPagoTotal[medio].doctores[doc] = (porPagoTotal[medio].doctores[doc]||0) + monto;
-  }
-  data.forEach(r=>{
-    const doc = r.personal ? r.personal.nombre : 'Sin doctor';
-    if(r.medio_pago) sumarPago(r.medio_pago, Number(r.monto||0), doc);
-    if(r.medio_pago_2) sumarPago(r.medio_pago_2, Number(r.monto_2||0), doc);
-  });
-  const pagoVistaEl = document.getElementById('cierre-vista-pago');
-  const pagosActivos = Object.entries(porPagoTotal).filter(([,v])=>v.total>0);
-  if(pagosActivos.length === 0){
-    pagoVistaEl.innerHTML = '<div style="color:var(--g4);font-size:12px;padding:10px 0">Sin pagos en este período.</div>';
-  } else {
-    const totalGeneral = pagosActivos.reduce((a,[,v])=>a+v.total,0);
-    pagoVistaEl.innerHTML = `<div class="pago-cards">` + pagosActivos.sort((a,b)=>b[1].total-a[1].total).map(([medio,v]) => `
-      <div class="pago-card ${MEDIOS_INFO[medio].cls}">
-        <div class="ico">${MEDIOS_INFO[medio].icon}</div>
-        <div class="nombre">${esc2(medio)}</div>
-        <div class="total">$${v.total.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
-        <div class="sub">${totalGeneral ? Math.round(v.total/totalGeneral*100) : 0}% del total · ${v.n} pago(s)</div>
-        <div class="barra-bg"><div class="barra-fill" style="width:${totalGeneral ? Math.round(v.total/totalGeneral*100) : 0}%"></div></div>
-        <div class="pago-desglose">
-          ${Object.entries(v.doctores).sort((a,b)=>b[1]-a[1]).map(([doc,monto]) => `<div><span>${esc2(doc)}</span><span>$${monto.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})}</span></div>`).join('')}
-        </div>
-        ${medio === 'Efectivo' && CIERRE_CJ ? cjNetbox(CIERRE_CJ) : ''}
-      </div>
-    `).join('') + `</div>`;
-  }
-  try { renderCierreFarmacia(dataFarm); } catch(e){ console.error('[CUIVAN] Error dibujando el cierre de farmacia:', e); }
+  try { cierreRender(data, dataFarm, ventasFarm); } catch(e){ console.error('[CUIVAN] Error dibujando el cierre:', e); listaEl.innerHTML = '<div style="color:var(--red);font-size:12px">Error al dibujar el cierre</div>'; }
 }
-document.getElementById('cierre-subtab-doctor').addEventListener('click', ()=>{
-  document.getElementById('cierre-subtab-doctor').classList.add('act');
-  document.getElementById('cierre-subtab-pago').classList.remove('act');
-  document.getElementById('cierre-lista').style.display = 'block';
-  document.getElementById('cierre-vista-pago').style.display = 'none';
-});
-document.getElementById('cierre-subtab-pago').addEventListener('click', ()=>{
-  document.getElementById('cierre-subtab-pago').classList.add('act');
-  document.getElementById('cierre-subtab-doctor').classList.remove('act');
-  document.getElementById('cierre-lista').style.display = 'none';
-  document.getElementById('cierre-vista-pago').style.display = 'block';
-});
-
+function cierreTab(sub){
+  const M = { doctor: ['cierre-subtab-doctor', 'cierre-lista'], pago: ['cierre-subtab-pago', 'cierre-vista-pago'], farm: ['cierre-subtab-farm', 'cierre-farm'] };
+  Object.entries(M).forEach(([k, [btn, panel]]) => { document.getElementById(btn).classList.toggle('act', k === sub); document.getElementById(panel).style.display = k === sub ? 'block' : 'none'; });
+}
+['doctor', 'pago', 'farm'].forEach(k => document.getElementById('cierre-subtab-' + k).addEventListener('click', () => cierreTab(k)));
 
 document.getElementById('btn-cierre-dia').addEventListener('click', ()=>{
   CIERRE_MODO = 'dia';
   document.getElementById('btn-cierre-dia').className = 'appbtn appbtn-p';
-  document.getElementById('btn-cierre-mes').className = 'appbtn appbtn-s';
+  document.getElementById('btn-cierre-mes').className = 'appbtn appbtn-o';
   document.getElementById('cierre-date-picker').style.display = '';
   document.getElementById('cierre-month-picker').style.display = 'none';
   cargarCierre();
@@ -5624,7 +5683,7 @@ document.getElementById('btn-cierre-dia').addEventListener('click', ()=>{
 document.getElementById('btn-cierre-mes').addEventListener('click', ()=>{
   CIERRE_MODO = 'mes';
   document.getElementById('btn-cierre-mes').className = 'appbtn appbtn-p';
-  document.getElementById('btn-cierre-dia').className = 'appbtn appbtn-s';
+  document.getElementById('btn-cierre-dia').className = 'appbtn appbtn-o';
   document.getElementById('cierre-date-picker').style.display = 'none';
   document.getElementById('cierre-month-picker').style.display = '';
   cargarCierre();
@@ -7063,6 +7122,6 @@ document.getElementById('btn-aviso-legal-cerrar').addEventListener('click', ()=>
   document.getElementById('modal-aviso-legal').classList.remove('show');
 });
 </script>
-<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.03-1</div>
+<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.03-2</div>
 </body>
 </html>
