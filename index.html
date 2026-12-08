@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
-<meta name="app-version" content="2026.12.08-1"/>
+<meta name="app-version" content="2026.12.08-2"/>
 <!-- Versión 2026.10.05-2: rol Enfermería con acceso exclusivo a Auditoría. Versión 2026.10.05: módulo Auditoría (solo admin), Historial sin tope de 300, búsqueda tolerante a espacios/acentos, carga paginada en Dashboard/PRM/Cierre -->
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>CUIVAN Consultas — Iniciar sesión</title>
@@ -853,6 +853,7 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
 .iv-tabs em{font-style:normal;background:#fdecec;color:#D64545;border-radius:99px;padding:1px 7px;font-size:11px;margin-left:4px}.iv-tabs em:empty{display:none}
 #rt-chart svg{width:100%;height:auto;display:block}
 /* ═══ Productividad de procedimientos ═══ */
+main.appmain:has(#app-screen-proc.act){max-width:1760px;padding-left:18px;padding-right:18px}
 #app-screen-proc{--rojo:#D64545;--ambar:#E0932B;--verde:#2E9E6B;--mor:#7D3C98}
 .pc-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}
 .pc-k{background:#fff;border:1px solid var(--g2);border-radius:14px;padding:12px 14px;border-top:3px solid var(--teal)}
@@ -860,7 +861,8 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
 .pc-k.w{border-top-color:var(--ambar)}.pc-k.w .v{color:#a76d00}
 .pc-grid{display:grid;grid-template-columns:1.9fr 1fr;gap:12px;align-items:start}.pc-tbl th,.pc-tbl td{padding:8px 7px!important;font-size:12px}.pc-obj,.pc-obj b,#app-screen-proc .rt-per label{white-space:nowrap}.pc-bar{min-width:96px!important}
 .pc-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:1000px){.pc-kpis{grid-template-columns:repeat(2,1fr)}.pc-grid,.pc-g2{grid-template-columns:1fr}}
+@media(max-width:1560px){.pc-grid{grid-template-columns:1fr}}
+@media(max-width:1000px){.pc-kpis{grid-template-columns:repeat(2,1fr)}.pc-g2{grid-template-columns:1fr}}
 .pc-chips{display:flex;gap:6px;flex-wrap:wrap}.pc-chips button{font:inherit;font-size:12px;border:1px solid var(--g2);background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--navy);font-weight:600}
 .pc-chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}.pc-chips button b{opacity:.7;margin-left:5px}
 .pc-tbl tr.r.sel td{background:#E6F0FF}.pc-tbl tr.r.dim td{opacity:.4}
@@ -7319,6 +7321,6 @@ document.getElementById('btn-aviso-legal-cerrar').addEventListener('click', ()=>
   document.getElementById('modal-aviso-legal').classList.remove('show');
 });
 </script>
-<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.08-1</div>
+<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.08-2</div>
 </body>
 </html>
