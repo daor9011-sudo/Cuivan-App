@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
-<meta name="app-version" content="2026.12.03-4"/>
+<meta name="app-version" content="2026.12.08-1"/>
 <!-- Versión 2026.10.05-2: rol Enfermería con acceso exclusivo a Auditoría. Versión 2026.10.05: módulo Auditoría (solo admin), Historial sin tope de 300, búsqueda tolerante a espacios/acentos, carga paginada en Dashboard/PRM/Cierre -->
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>CUIVAN Consultas — Iniciar sesión</title>
@@ -852,6 +852,28 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
 .rt-abc.A{background:var(--verde)}.rt-abc.B{background:var(--ambar)}.rt-abc.C{background:var(--gris,#8a96a8)}
 .iv-tabs em{font-style:normal;background:#fdecec;color:#D64545;border-radius:99px;padding:1px 7px;font-size:11px;margin-left:4px}.iv-tabs em:empty{display:none}
 #rt-chart svg{width:100%;height:auto;display:block}
+/* ═══ Productividad de procedimientos ═══ */
+#app-screen-proc{--rojo:#D64545;--ambar:#E0932B;--verde:#2E9E6B;--mor:#7D3C98}
+.pc-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}
+.pc-k{background:#fff;border:1px solid var(--g2);border-radius:14px;padding:12px 14px;border-top:3px solid var(--teal)}
+.pc-k .l{font-size:10.5px;color:var(--g6);font-weight:800;text-transform:uppercase;letter-spacing:.5px}.pc-k .v{font-weight:800;font-size:22px;margin-top:3px;color:var(--navy)}.pc-k .d{font-size:11px;margin-top:2px;color:var(--g6)}
+.pc-k.w{border-top-color:var(--ambar)}.pc-k.w .v{color:#a76d00}
+.pc-grid{display:grid;grid-template-columns:1.9fr 1fr;gap:12px;align-items:start}.pc-tbl th,.pc-tbl td{padding:8px 7px!important;font-size:12px}.pc-obj,.pc-obj b,#app-screen-proc .rt-per label{white-space:nowrap}.pc-bar{min-width:96px!important}
+.pc-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:1000px){.pc-kpis{grid-template-columns:repeat(2,1fr)}.pc-grid,.pc-g2{grid-template-columns:1fr}}
+.pc-chips{display:flex;gap:6px;flex-wrap:wrap}.pc-chips button{font:inherit;font-size:12px;border:1px solid var(--g2);background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--navy);font-weight:600}
+.pc-chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}.pc-chips button b{opacity:.7;margin-left:5px}
+.pc-tbl tr.r.sel td{background:#E6F0FF}.pc-tbl tr.r.dim td{opacity:.4}
+.pc-bar{position:relative;height:20px;min-width:120px}.pc-bar i{position:absolute;left:0;top:2px;bottom:2px;border-radius:4px;opacity:.28}.pc-bar span{position:relative;display:block;text-align:right;font-weight:800;line-height:20px;padding-right:4px}
+.pc-tag{display:inline-block;font-size:10px;font-weight:800;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.pc-ok{background:#DFF3E8;color:#14764f}.pc-w{background:#FDF1DC;color:#8A5A00}.pc-b{background:#FBE5E2;color:#A43A2F}.pc-p{background:#F1E6F7;color:#7D3C98}.pc-n{background:#E8EDF6;color:#475569}
+.pc-in{font:inherit;font-size:12.5px;border:1px solid var(--g2);border-radius:8px;padding:5px 8px;background:#fff;color:var(--navy);width:100%;min-width:60px}
+.pc-in.num{text-align:right;width:84px}.pc-in.sim{border:1.5px dashed #C7A5DC;background:#FBF8FE;width:96px;text-align:right}
+.pc-hm td{text-align:center;font-size:11px;padding:6px 4px!important}.pc-hm th{font-size:9px!important;white-space:normal!important;text-align:center!important;line-height:1.2}.pc-hm td:first-child,.pc-hm th:first-child{text-align:left!important;white-space:nowrap}
+.pc-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pc-tbl td:first-child .pc-in,.iv-tbl td>.pc-in[data-f=insumo]{min-width:170px}.pc-note{font-size:11.5px;color:var(--g6);line-height:1.5;margin:0 0 10px}
+.pc-x{border:0;background:none;cursor:pointer;color:#D64545;font-size:15px}
+.pc-obj{display:flex;gap:10px;align-items:center;font-size:12px;font-weight:700;color:var(--g6)}.pc-obj b{color:var(--navy);min-width:34px}
 </style>
 </head>
 <body>
@@ -890,6 +912,7 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
       <button data-screen2="gastos" id="nav-gastos" style="display:none"><span>💸</span>Gastos</button>
       <button data-screen2="efectivo" id="nav-efectivo" style="display:none"><span>💵</span>Efectivo</button>
       <button data-screen2="inventario" id="nav-inventario" style="display:none"><span>📦</span>Inventario</button>
+      <button data-screen2="proc" id="nav-proc" style="display:none"><span>🩺</span>Procedimientos</button>
       <button data-screen2="rent" id="nav-rent" style="display:none"><span>💊</span>Rentabilidad</button>
     </div>
   </div>
@@ -1314,6 +1337,20 @@ main.appmain:has(#app-screen-contratos.act) #ct-banner{display:none}
           <p class="iv-hint">🛒 Las ventas de farmacia que se registran en <b>Registro</b> descuentan solas, del lote que caduca primero. Si se elimina el registro, las piezas regresan. Últimos 120 días.</p>
         </div>
       </div>
+    </div>
+    <div class="card screen2" id="app-screen-proc">
+      <div class="sk-hero">
+        <div class="sk-hero-top">
+          <div class="sk-hero-ico">🩺</div>
+          <div style="flex:1;min-width:220px"><h1>Productividad de procedimientos</h1><p>Costo de insumos, margen por procedimiento y rentabilidad real de lo ya cobrado.</p></div>
+          <div style="display:flex;align-items:center;gap:8px"><span id="pc-stamp" style="font-size:11px;opacity:.8"></span><button type="button" class="iv-btn" id="pc-refresh" style="background:rgba(255,255,255,.15)">↻ Actualizar</button></div>
+        </div>
+      </div>
+      <div class="iv-tabs" id="pc-tabs"><button type="button" data-t="rent" class="on">📊 Rentabilidad</button><button type="button" data-t="hist">🧾 Histórico real</button><button type="button" data-t="cat">🛠️ Catálogo</button><button type="button" data-t="cal">🔎 Calidad de datos <em id="pc-cn-cal"></em></button></div>
+      <section id="pc-p-rent"></section>
+      <section id="pc-p-hist" style="display:none"></section>
+      <section id="pc-p-cat" style="display:none"></section>
+      <section id="pc-p-cal" style="display:none"></section>
     </div>
     <div class="card screen2" id="app-screen-rent">
       <div class="sk-hero">
@@ -2225,6 +2262,9 @@ function entrarAlShell(perfil){
   document.getElementById('nav-inventario').style.display = window.MI_PUEDE_INVENTARIO ? '' : 'none';
   // Rentabilidad de farmacia: SOLO admin (la base de datos exige lo mismo)
   window.MI_PUEDE_RENT = perfil.rol === 'admin';
+  // Productividad de procedimientos (costeo y rentabilidad real): SOLO admin (la base de datos exige lo mismo)
+  window.MI_PUEDE_PROC = perfil.rol === 'admin';
+  document.getElementById('nav-proc').style.display = window.MI_PUEDE_PROC ? '' : 'none';
   document.getElementById('nav-rent').style.display = window.MI_PUEDE_RENT ? '' : 'none';
   document.getElementById('cierre-btn-flash').style.display = perfil.rol === 'admin' ? '' : 'none';     // Flash report del Cierre: solo admin
   window.MI_PUEDE_ELIMINAR_PAPELERA = perfil.rol === 'admin' && perfil.permisos?.puede_eliminar_papelera !== false;
@@ -2272,6 +2312,7 @@ function refrescarPantallaActiva(){
   if(activa === 'prm') cargarPRM();
   if(activa === 'inventario') cargarInventario();
   if(activa === 'rent') cargarRentabilidad();
+  if(activa === 'proc') cargarProcedimientos();
 }
 function activarRealtime(){
   if(REALTIME_CHANNEL) return; // ya está activo, no duplicar
@@ -2344,6 +2385,7 @@ document.getElementById('app-nav').addEventListener('click',(e)=>{
   if(b.dataset.screen2 === 'efectivo') cargarEfectivo();
   if(b.dataset.screen2 === 'inventario') cargarInventario();
   if(b.dataset.screen2 === 'rent') cargarRentabilidad();
+  if(b.dataset.screen2 === 'proc') cargarProcedimientos();
 });
 
 /* ═══════════ INVENTARIO ═══════════ */
@@ -2892,8 +2934,8 @@ async function rfVender(consultaId){
 // ── Menú lateral: riel de íconos (escritorio) y barra inferior con “Más” (celular) ──
 // Refleja los botones de #app-nav (que siguen mandando: permisos, bloqueos y clics) y se redibuja solo cuando cambian.
 (function(){
-  const ORDEN = ['registro','historial','cierre','|','dash','prm','|','gastos','efectivo','contratos','|','inventario','rent','|','auditoria'];
-  const CORTO = { prm:'PRM', contratos:'Contratos', rent:'Rentab.', auditoria:'Auditoría', inventario:'Inventario' };
+  const ORDEN = ['registro','historial','cierre','|','dash','prm','|','gastos','efectivo','contratos','|','inventario','proc','rent','|','auditoria'];
+  const CORTO = { prm:'PRM', contratos:'Contratos', rent:'Rentab.', proc:'Procedim.', auditoria:'Auditoría', inventario:'Inventario' };
   const FAV = ['registro','cierre','dash','inventario','historial'];
   const rail = document.getElementById('rail'), bar = document.getElementById('railbar'), scr = document.getElementById('rail-scr'), sheet = document.getElementById('rail-sheet');
   const origen = id => document.querySelector('#app-nav button[data-screen2="' + id + '"]');
@@ -2930,6 +2972,220 @@ async function rfVender(consultaId){
   document.addEventListener('keydown', e => { if(e.key === 'Escape') cerrar(); });
   window.addEventListener('resize', cerrar);
   render();
+})();
+
+/* ═══════════ PRODUCTIVIDAD DE PROCEDIMIENTOS ═══════════ */
+const PC = { procs: [], hist: null, tab: 'rent', obj: 70, iva: false, neto: true, per: '90', est: 'todos', sel: null, sim: {}, edit: null, q: '' };
+const pcEl = id => document.getElementById(id);
+const pcM = n => '$' + Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pcM0 = n => '$' + Math.round(Number(n || 0)).toLocaleString('es-MX');
+const pcP = n => (n == null || isNaN(n)) ? '—' : (Math.round(n * 10) / 10).toFixed(1) + '%';
+const PC_CATS = ['Medicamento', 'Instrumental y equipo (cargo por uso)', 'Barrera y limpieza', 'Curación y soluciones', 'Dispositivos y material especial'];
+const PC_CCOL = { 'Medicamento': '#C0504D', 'Instrumental y equipo (cargo por uso)': '#7D3C98', 'Barrera y limpieza': '#2ABFBF', 'Curación y soluciones': '#2E9F6B', 'Dispositivos y material especial': '#1B3A6B' };
+const pcIns = p => p.proc_costeo_insumo || [];
+const pcCosto = p => pcIns(p).reduce((a, i) => a + Number(i.cantidad || 0) * Number(i.precio_unit || 0), 0);
+const pcColor = m => m == null ? '#7D3C98' : m >= PC.obj ? '#2E9E6B' : m >= PC.obj - 15 ? '#E0932B' : '#D64545';
+const pcTag = r => !r.cc ? '<span class="pc-tag pc-n">Sin costeo</span>' : r.mg == null ? '<span class="pc-tag pc-p">Precio por definir</span>' : r.mg >= PC.obj ? '<span class="pc-tag pc-ok">En objetivo</span>' : r.mg >= PC.obj - 15 ? '<span class="pc-tag pc-w">Cerca</span>' : '<span class="pc-tag pc-b">Bajo objetivo</span>';
+const pcNeto = (bruto, bf) => PC.neto ? bruto - bf * (1 - 1 / 1.16) : bruto;
+function pcRango(per){
+  const hoy = isoLocal(new Date()), add = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return isoLocal(d); };
+  if(per === 'mes') return { d0: hoy.slice(0, 7) + '-01', d1: hoy };
+  if(per === 'mespas'){ const f = new Date(hoy.slice(0, 7) + '-01T12:00:00'); f.setMonth(f.getMonth() - 1); const l = new Date(f); l.setMonth(l.getMonth() + 1); l.setDate(0); return { d0: isoLocal(f), d1: isoLocal(l) }; }
+  if(per === '30') return { d0: add(hoy, -29), d1: hoy };
+  if(per === '90') return { d0: add(hoy, -89), d1: hoy };
+  if(per === 'anio') return { d0: hoy.slice(0, 4) + '-01-01', d1: hoy };
+  return { d0: null, d1: null };
+}
+async function pcCargarHist(){
+  const r = pcRango(PC.per);
+  const { data, error } = await sb.rpc('proc_historico', { p_desde: r.d0, p_hasta: r.d1 });
+  if(error){ console.error('[CUIVAN] proc_historico:', error); toast('⚠️ No se pudo cargar el histórico de procedimientos'); PC.hist = { rows: [], sin_match: [] }; return; }
+  PC.hist = data || { rows: [], sin_match: [] };
+}
+async function cargarProcedimientos(){
+  if(!window.MI_PUEDE_PROC) return;
+  const { data, error } = await sb.from('proc_costeo').select('*, proc_costeo_insumo(*)').order('orden');
+  if(error){ console.error('[CUIVAN] proc_costeo:', error); toast('⚠️ No se pudo cargar el costeo de procedimientos'); return; }
+  PC.procs = (data || []).map(p => ({ ...p, proc_costeo_insumo: (p.proc_costeo_insumo || []).sort((a, b) => a.orden - b.orden) }));
+  await pcCargarHist();
+  pcEl('pc-stamp').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+  pcRender();
+}
+function pcRows(){
+  return PC.procs.filter(p => p.activo).map(p => {
+    const costo = pcCosto(p), cc = pcIns(p).length > 0, pr = p.precio != null ? Number(p.precio) : (PC.sim[p.id] > 0 ? PC.sim[p.id] : null);
+    return { p, costo, cc, pr, simulado: p.precio == null && pr != null, ut: pr != null && cc ? pr - costo : null, mg: pr != null && cc ? (pr - costo) / pr * 100 : null };
+  });
+}
+function pcRender(){
+  document.querySelectorAll('#pc-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === PC.tab));
+  ['rent', 'hist', 'cat', 'cal'].forEach(t => pcEl('pc-p-' + t).style.display = PC.tab === t ? '' : 'none');
+  const rn = pcRows(); const nCal = pcAlertas(rn).filter(a => a.g !== 'i').length; pcEl('pc-cn-cal').textContent = nCal || '';
+  if(PC.tab === 'rent') pcRentab(rn); else if(PC.tab === 'hist') pcHistorico(rn); else if(PC.tab === 'cat') pcCatalogo(); else pcCalidad(rn);
+}
+function pcObjBar(){
+  return `<div class="iv-bar"><div class="pc-obj">Margen objetivo <input type="range" min="40" max="95" value="${PC.obj}" id="pc-obj"/> <b id="pc-objv">${PC.obj}%</b></div><span style="flex:1"></span>${PC.tab === 'rent' ? `<div class="rt-seg" id="pc-iva"><button type="button" data-v="0" class="${PC.iva ? '' : 'on'}">Precio sin IVA</button><button type="button" data-v="1" class="${PC.iva ? 'on' : ''}">Con IVA (+16%)</button></div>` : ''}</div>`;
+}
+/* ── Pestaña 1: Rentabilidad (costeo teórico por procedimiento) ── */
+function pcRentab(rn){
+  const f = PC.iva ? 1.16 : 1, con = rn.filter(r => r.mg != null), cnt = k => rn.filter(r => pcEst(r, k)).length;
+  const L = rn.filter(r => pcEst(r, PC.est)).sort((a, b) => (b.mg ?? -1e9) - (a.mg ?? -1e9) || a.p.orden - b.p.orden);
+  const tp = con.reduce((a, r) => a + r.pr, 0), tc = con.reduce((a, r) => a + r.costo, 0), best = [...con].sort((a, b) => b.ut - a.ut)[0], worst = [...con].sort((a, b) => a.mg - b.mg)[0];
+  const sel = PC.sel && rn.find(r => r.p.id === PC.sel);
+  const src = sel ? [sel] : (L.length ? L : rn), items = {};
+  src.forEach(r => pcIns(r.p).forEach(i => { const k = i.insumo; items[k] = (items[k] || 0) + Number(i.cantidad) * Number(i.precio_unit); }));
+  const IT = Object.entries(items).sort((a, b) => b[1] - a[1]).slice(0, 10), ti = Object.values(items).reduce((a, b) => a + b, 0) || 1;
+  const hm = (sel ? [sel] : L.filter(r => r.cc)).slice(0, 12);
+  pcEl('pc-p-rent').innerHTML = pcObjBar() + `
+  <p class="pc-note">Margen sobre insumos y materiales con la tarifa vigente (sin IVA). No incluye honorarios ni gastos fijos. Los precios y las cantidades se editan en <b>Catálogo</b>.</p>
+  <div class="pc-kpis">
+    <div class="pc-k"><div class="l">Margen ponderado</div><div class="v">${tp ? pcP((tp - tc) / tp * 100) : '—'}</div><div class="d">${con.length} procedimientos con precio y costeo</div></div>
+    <div class="pc-k"><div class="l">Procedimientos costeados</div><div class="v">${rn.filter(r => r.cc).length}</div><div class="d">de ${rn.length} del tarifario</div></div>
+    <div class="pc-k"><div class="l">Mayor utilidad</div><div class="v">${best ? pcM0(best.ut * f) : '—'}</div><div class="d">${best ? esc2(best.p.nombre) : ''}</div></div>
+    <div class="pc-k w"><div class="l">Bajo objetivo (${PC.obj}%)</div><div class="v">${con.filter(r => r.mg < PC.obj).length}</div><div class="d">${worst ? 'menor: ' + esc2(worst.p.nombre) + ' (' + Math.round(worst.mg) + '%)' : ''}</div></div>
+    <div class="pc-k"><div class="l">Costo medio de insumos</div><div class="v">${pcM0(rn.filter(r => r.cc).reduce((a, r) => a + r.costo, 0) / (rn.filter(r => r.cc).length || 1))}</div><div class="d">por procedimiento</div></div>
+  </div>
+  <div class="pc-chips" style="margin-bottom:10px" id="pc-est">${[['todos', 'Todos'], ['ok', 'En objetivo'], ['bad', 'Bajo objetivo'], ['def', 'Precio por definir'], ['sin', 'Sin costeo']].map(([k, l]) => `<button type="button" data-k="${k}" class="${PC.est === k ? 'on' : ''}">${l}<b>${cnt(k)}</b></button>`).join('')}</div>
+  <div class="pc-grid">
+   <div class="iv-tbl pc-tbl"><div class="rt-ph"><div><b>Rentabilidad por procedimiento</b><small>Clic en una fila para ver sus insumos${sel ? ' · <a href="#" id="pc-clr">quitar filtro</a>' : ''}</small></div></div>
+    <div class="sc"><table><thead><tr><th>Procedimiento</th><th class="iv-num">Precio</th><th class="iv-num">Costo insumos</th><th class="iv-num">Utilidad</th><th style="min-width:130px">Margen</th><th class="iv-num">vs. objetivo</th><th>Estado</th></tr></thead><tbody>
+    ${L.map(r => { const gap = r.mg != null ? r.mg - PC.obj : null; return `<tr class="r ${sel && sel.p.id === r.p.id ? 'sel' : ''} ${sel && sel.p.id !== r.p.id ? 'dim' : ''}" data-id="${r.p.id}"><td><b>${esc2(r.p.nombre)}</b>${r.p.nota ? `<div style="font-size:10.5px;color:var(--g6)">${esc2(r.p.nota)}</div>` : ''}</td>
+     <td class="iv-num">${r.p.precio != null ? pcM0(r.p.precio * f) : `<input class="pc-in sim" type="number" min="0" placeholder="simular $" data-sim="${r.p.id}" value="${PC.sim[r.p.id] || ''}"/>`}</td>
+     <td class="iv-num">${r.cc ? pcM(r.costo) : '—'}</td><td class="iv-num">${r.ut != null ? pcM(r.ut * f) : '—'}</td>
+     <td><div class="pc-bar">${r.mg != null ? `<i style="width:${Math.max(r.mg, 0)}%;background:${pcColor(r.mg)}"></i>` : ''}<span style="color:${pcColor(r.mg)}">${r.mg != null ? pcP(r.mg) : '—'}</span></div></td>
+     <td class="iv-num" style="font-weight:800;color:${gap == null ? 'inherit' : gap >= 0 ? '#2E9E6B' : '#D64545'}">${gap != null ? (gap >= 0 ? '▲ +' : '▼ ') + gap.toFixed(1) + ' pts' : '—'}</td><td>${pcTag(r)}</td></tr>`; }).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--g6)">Sin procedimientos en este filtro</td></tr>'}
+    </tbody></table></div></div>
+   <div class="iv-tbl"><div class="rt-ph"><div><b>${sel ? 'Insumos: ' + esc2(sel.p.nombre) : 'Insumos que más pesan'}</b><small>Top 10 · total ${pcM0(ti)}</small></div></div>
+    <div class="sc"><table><thead><tr><th>Insumo</th><th class="iv-num">Costo</th><th style="min-width:90px">% del costo</th></tr></thead><tbody>${IT.map(([n, v]) => `<tr><td>${esc2(n)}</td><td class="iv-num">${pcM(v)}</td><td><div class="pc-bar"><i style="width:${v / ti * 100}%;background:#22488a"></i><span>${Math.round(v / ti * 100)}%</span></div></td></tr>`).join('') || '<tr><td colspan="3" style="color:var(--g6)">Sin insumos</td></tr>'}</tbody></table></div></div>
+  </div>
+  <div class="iv-tbl pc-tbl" style="margin-top:12px"><div class="rt-ph"><div><b>Dónde se va el costo</b><small>% del costo de insumos por categoría</small></div></div><div class="sc"><table class="pc-hm"><thead><tr><th></th>${hm.map(r => `<th>${esc2(r.p.nombre.length > 18 ? r.p.nombre.slice(0, 17) + '…' : r.p.nombre)}</th>`).join('')}</tr></thead><tbody>
+   ${PC_CATS.map(c => `<tr><td><span class="pc-dot" style="background:${PC_CCOL[c]}"></span>${c.split(' (')[0].replace('Dispositivos y material especial', 'Dispositivos / material')}</td>${hm.map(r => { const v = pcIns(r.p).filter(i => i.categoria === c).reduce((a, i) => a + Number(i.cantidad) * Number(i.precio_unit), 0), pc = r.costo ? v / r.costo * 100 : 0; return `<td style="background:rgba(27,58,107,${(pc / 100 * .85).toFixed(2)});color:${pc > 38 ? '#fff' : '#14243F'}" title="${pcM(v)}">${pc >= 1 ? Math.round(pc) + '%' : '·'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+}
+const pcEst = (r, k) => k === 'todos' || (k === 'ok' && r.mg != null && r.mg >= PC.obj) || (k === 'bad' && r.mg != null && r.mg < PC.obj) || (k === 'def' && r.cc && r.mg == null) || (k === 'sin' && !r.cc);
+/* ── Pestaña 2: Histórico real (lo ya cobrado × costo de insumos) ── */
+function pcHistorico(rn){
+  const H = PC.hist || { rows: [], sin_match: [] }, byId = {}; rn.forEach(r => byId[r.p.id] = r);
+  const procs = {}, docs = {}, meses = {}; let tot = { n: 0, ing: 0, ingC: 0, costo: 0, ingSin: 0 };
+  H.rows.forEach(x => {
+    const r = byId[x.proc_id]; if(!r) return;
+    const n = Number(x.n), ing = pcNeto(Number(x.bruto), Number(x.bruto_fact)), costo = r.cc ? n * r.costo : 0;
+    const add = (o, k, extra) => { const a = o[k] || (o[k] = { k, n: 0, ing: 0, ingC: 0, costo: 0, ...extra }); a.n += n; a.ing += ing; if(r.cc){ a.ingC += ing; a.costo += costo; } };
+    add(procs, x.proc_id, {}); add(docs, x.doctor_id || '—', { nombre: x.doctor }); add(meses, x.mes, {});
+    tot.n += n; tot.ing += ing; if(r.cc){ tot.ingC += ing; tot.costo += costo; } else tot.ingSin += ing;
+  });
+  const ut = tot.ingC - tot.costo, mgr = tot.ingC > 0 ? ut / tot.ingC * 100 : null, sm = H.sin_match || [], smIng = sm.reduce((a, x) => a + Number(x.bruto), 0);
+  const per = [['mes', 'Este mes'], ['mespas', 'Mes pasado'], ['30', '30 días'], ['90', '90 días'], ['anio', 'Este año'], ['todo', 'Todo']];
+  const fila = (a, nom) => { const u = a.ingC - a.costo, m = a.ingC > 0 ? u / a.ingC * 100 : null; return `<td class="iv-num">${a.n}</td><td class="iv-num">${pcM0(a.ing)}</td><td class="iv-num">${a.ingC ? pcM0(a.costo) : '—'}</td><td class="iv-num">${a.ingC ? pcM0(u) : '—'}</td><td><div class="pc-bar">${m != null ? `<i style="width:${Math.max(m, 0)}%;background:${pcColor(m)}"></i>` : ''}<span style="color:${pcColor(m)}">${pcP(m)}</span></div></td>`; };
+  const PR = Object.values(procs).sort((a, b) => b.ing - a.ing);
+  pcEl('pc-p-hist').innerHTML = pcObjBar() + `
+  <div class="rt-per"><span>Periodo</span><div id="pc-per">${per.map(([k, l]) => `<button type="button" data-p="${k}" class="${PC.per === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+   <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--g6);margin-left:auto"><input type="checkbox" id="pc-neto" ${PC.neto ? 'checked' : ''}/> Descontar IVA de lo facturado</label></div>
+  <p class="pc-note">Se cruzan los procedimientos ya registrados en el sistema (Registro → tipo de consulta) con el costo de insumos del catálogo: <b>costo = veces realizado × costo de insumos</b>. Ingreso = lo cobrado (incluye segundo pago)${PC.neto ? '; en lo facturado se descuenta el 16% de IVA' : ''}. No cuenta citas donde el paciente no vino ni registros eliminados.</p>
+  <div class="pc-kpis">
+   <div class="pc-k"><div class="l">Procedimientos realizados</div><div class="v">${tot.n}</div><div class="d">con costeo en el catálogo</div></div>
+   <div class="pc-k"><div class="l">Ingreso ${PC.neto ? 'neto' : 'cobrado'}</div><div class="v">${pcM0(tot.ing)}</div><div class="d">${pcM0(tot.ingC)} con costeo</div></div>
+   <div class="pc-k"><div class="l">Costo de insumos</div><div class="v">${pcM0(tot.costo)}</div><div class="d">consumo estimado</div></div>
+   <div class="pc-k"><div class="l">Utilidad sobre insumos</div><div class="v">${pcM0(ut)}</div><div class="d" style="color:${pcColor(mgr)};font-weight:800">margen real ${pcP(mgr)}</div></div>
+   <div class="pc-k w"><div class="l">Cobrado sin costeo</div><div class="v">${pcM0(tot.ingSin + smIng)}</div><div class="d">${sm.length} tipos sin catálogo (ver abajo)</div></div>
+  </div>
+  <div class="iv-tbl pc-tbl"><div class="rt-ph"><div><b>Por procedimiento</b><small>Margen real contra margen de tarifa</small></div></div><div class="sc"><table><thead><tr><th>Procedimiento</th><th class="iv-num">Realizados</th><th class="iv-num">Ingreso</th><th class="iv-num">Costo insumos</th><th class="iv-num">Utilidad</th><th style="min-width:130px">Margen real</th><th class="iv-num">Cobro prom.</th><th class="iv-num">Tarifa</th><th class="iv-num">Dif. vs tarifa</th><th class="iv-num">Margen tarifa</th></tr></thead><tbody>
+  ${PR.map(a => { const r = byId[a.k], prom = a.ing / a.n, dif = r.p.precio != null ? (prom / Number(r.p.precio) - 1) * 100 : null; return `<tr><td><b>${esc2(r.p.nombre)}</b>${r.cc ? '' : ' <span class="pc-tag pc-n">Sin costeo</span>'}</td>${fila(a)}<td class="iv-num">${pcM0(prom)}</td><td class="iv-num">${r.p.precio != null ? pcM0(r.p.precio) : '—'}</td><td class="iv-num" style="font-weight:800;color:${dif == null ? 'inherit' : dif >= -2 ? '#2E9E6B' : '#D64545'}">${dif != null ? (dif >= 0 ? '+' : '') + dif.toFixed(0) + '%' : '—'}</td><td class="iv-num" style="color:${pcColor(r.mg)};font-weight:800">${pcP(r.mg)}</td></tr>`; }).join('') || '<tr><td colspan="10" style="text-align:center;color:var(--g6)">No hay procedimientos con catálogo en este periodo</td></tr>'}
+  </tbody></table></div></div>
+  <div class="pc-g2">
+   <div class="iv-tbl pc-tbl"><div class="rt-ph"><div><b>Por doctor</b><small>Quién realiza los procedimientos y con qué margen</small></div></div><div class="sc"><table><thead><tr><th>Doctor</th><th class="iv-num">Realizados</th><th class="iv-num">Ingreso</th><th class="iv-num">Costo</th><th class="iv-num">Utilidad</th><th style="min-width:110px">Margen</th></tr></thead><tbody>${Object.values(docs).sort((a, b) => b.ing - a.ing).map(a => `<tr><td><b>${esc2(a.nombre || '—')}</b></td>${fila(a)}</tr>`).join('') || '<tr><td colspan="6" style="color:var(--g6)">Sin datos</td></tr>'}</tbody></table></div></div>
+   <div class="iv-tbl pc-tbl"><div class="rt-ph"><div><b>Por mes</b><small>Evolución de ingreso y utilidad</small></div></div><div class="sc"><table><thead><tr><th>Mes</th><th class="iv-num">Realizados</th><th class="iv-num">Ingreso</th><th class="iv-num">Costo</th><th class="iv-num">Utilidad</th><th style="min-width:110px">Margen</th></tr></thead><tbody>${Object.values(meses).sort((a, b) => a.k < b.k ? 1 : -1).map(a => `<tr><td><b>${rtMesTxt(a.k)}</b></td>${fila(a)}</tr>`).join('') || '<tr><td colspan="6" style="color:var(--g6)">Sin datos</td></tr>'}</tbody></table></div></div>
+  </div>
+  <div class="iv-tbl pc-tbl"><div class="rt-ph"><div><b>Cobrado sin costeo</b><small>Tipos registrados en procedimientos, vacunas y otros que aún no tienen insumos en el catálogo</small></div></div><div class="sc"><table><thead><tr><th>Tipo registrado</th><th>Motivo</th><th class="iv-num">Veces</th><th class="iv-num">Cobrado</th></tr></thead><tbody>${sm.slice(0, 15).map(x => `<tr><td><b>${esc2(x.tipo)}</b></td><td>${esc2(x.motivo)}</td><td class="iv-num">${x.n}</td><td class="iv-num">${pcM0(x.bruto)}</td></tr>`).join('') || '<tr><td colspan="4" style="color:var(--g6)">Todo lo registrado ya tiene costeo</td></tr>'}</tbody></table></div></div>`;
+}
+/* ── Pestaña 3: Catálogo editable ── */
+function pcCatalogo(){
+  const P = PC.procs, cur = P.find(p => p.id === PC.edit) || P[0]; if(cur) PC.edit = cur.id;
+  const catSel = v => `<select class="pc-in" data-f="categoria">${PC_CATS.map(c => `<option ${c === v ? 'selected' : ''}>${c}</option>`).join('')}</select>`;
+  pcEl('pc-p-cat').innerHTML = `<p class="pc-note">Edita precios, cantidades y costos; se guardan al salir de cada campo y se reflejan en todas las pestañas. «Nombres con los que se registra» sirve para cruzar el histórico: escribe el tipo de consulta tal como se captura en Registro (sin acentos, separados por coma).</p>
+  <div class="pc-grid" style="grid-template-columns:1fr 2.4fr">
+   <div class="iv-tbl"><div class="rt-ph"><div><b>Procedimientos</b><small>${P.length} en el catálogo</small></div><button type="button" class="iv-btn s" id="pc-addp">+ Nuevo</button></div><div class="sc"><table><tbody>${P.map(p => `<tr class="r ${cur && p.id === cur.id ? 'sel' : ''}" data-e="${p.id}" style="${cur && p.id === cur.id ? 'background:#E6F0FF' : ''}"><td><b>${esc2(p.nombre)}</b>${p.activo ? '' : ' <span class="pc-tag pc-n">Inactivo</span>'}<div style="font-size:11px;color:var(--g6)">${pcIns(p).length ? pcIns(p).length + ' insumos · ' + pcM(pcCosto(p)) : 'Sin insumos'}</div></td></tr>`).join('')}</tbody></table></div></div>
+   ${cur ? `<div class="iv-tbl" data-pid="${cur.id}"><div class="rt-ph"><div><b>${esc2(cur.nombre)}</b><small>Costo de insumos <b>${pcM(pcCosto(cur))}</b></small></div><div style="display:flex;gap:6px"><button type="button" class="iv-btn s" id="pc-dupp">Duplicar</button><button type="button" class="iv-btn s" id="pc-delp" style="color:#D64545">Eliminar</button></div></div>
+    <div style="padding:0 14px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+     <label class="pc-note" style="margin:0">Nombre<input class="pc-in" data-pf="nombre" value="${esc2(cur.nombre)}"/></label>
+     <label class="pc-note" style="margin:0">Precio (sin IVA)<input class="pc-in" type="number" min="0" step="any" data-pf="precio" value="${cur.precio ?? ''}" placeholder="a criterio del médico"/></label>
+     <label class="pc-note" style="margin:0">Precio con factura<input class="pc-in" type="number" min="0" step="any" data-pf="precio_factura" value="${cur.precio_factura ?? ''}"/></label>
+     <label class="pc-note" style="margin:0;grid-column:span 2">Nota<input class="pc-in" data-pf="nota" value="${esc2(cur.nota || '')}"/></label>
+     <label class="pc-note" style="margin:0;grid-column:span 2">Nombres con los que se registra<input class="pc-in" data-pf="aliases" value="${esc2((cur.aliases || []).join(', '))}"/></label>
+     <label class="pc-note" style="margin:0;display:flex;align-items:center;gap:6px"><input type="checkbox" data-pf="activo" ${cur.activo ? 'checked' : ''}/> Activo</label></div>
+    <div class="sc"><table><thead><tr><th>Insumo</th><th>Categoría</th><th class="iv-num">Cantidad</th><th>Unidad</th><th class="iv-num">Precio unit.</th><th class="iv-num">Total</th><th></th></tr></thead><tbody>
+    ${pcIns(cur).map(i => `<tr data-iid="${i.id}"><td><input class="pc-in" data-f="insumo" value="${esc2(i.insumo)}"/>${i.nota ? `<div style="font-size:10.5px;color:var(--g6)">${esc2(i.nota)}</div>` : ''}</td><td>${catSel(i.categoria)}</td><td class="iv-num"><input class="pc-in num" type="number" min="0" step="any" data-f="cantidad" value="${i.cantidad}"/></td><td><input class="pc-in" style="width:76px" data-f="unidad" value="${esc2(i.unidad || '')}"/></td><td class="iv-num"><input class="pc-in num" type="number" min="0" step="any" data-f="precio_unit" value="${i.precio_unit}"/></td><td class="iv-num"><b>${pcM(Number(i.cantidad) * Number(i.precio_unit))}</b></td><td><button type="button" class="pc-x" data-di="${i.id}" title="Quitar">✕</button></td></tr>`).join('') || '<tr><td colspan="7" style="color:var(--g6);text-align:center">Sin insumos: agrégalos para que entre al costeo</td></tr>'}
+    </tbody><tfoot><tr><td colspan="5"><button type="button" class="iv-btn s" id="pc-addi">+ Agregar insumo</button></td><td class="iv-num"><b>${pcM(pcCosto(cur))}</b></td><td></td></tr></tfoot></table></div></div>` : ''}</div>`;
+}
+/* ── Pestaña 4: Calidad de datos ── */
+function pcAlertas(rn){
+  const A = [];
+  PC.procs.filter(p => p.activo).forEach(p => {
+    if(!pcIns(p).length) A.push({ g: 'm', p: p.nombre, t: 'Está en el tarifario pero no tiene insumos: no entra al margen.' + ((p.aliases || []).length ? '' : ' Tampoco tiene nombres de registro para cruzar el histórico.') });
+    else if(!(p.aliases || []).length) A.push({ g: 'm', p: p.nombre, t: 'No tiene «nombres con los que se registra»: sus cobros no se cruzan con el histórico.' });
+    if(p.precio == null) A.push({ g: 'i', p: p.nombre, t: 'Sin precio fijo (a criterio del médico). El margen teórico usa el simulador; el histórico sí refleja lo cobrado.' });
+    pcIns(p).forEach(i => { if(Number(i.precio_unit) === 0 && Number(i.cantidad) > 0) A.push({ g: 'm', p: p.nombre, t: `${i.insumo}: sin precio unitario; su costo no entra al total.` }); if(i.nota && /cantidad 0/i.test(i.nota)) A.push({ g: 'i', p: p.nombre, t: `${i.insumo}: en el Excel venía con cantidad 0 y costo; se tomó cantidad 1 para conservar el costo.` }); });
+  });
+  rn.filter(r => r.cc && r.pr != null && r.mg > 97).forEach(r => A.push({ g: 'm', p: r.p.nombre, t: 'Margen de ' + pcP(r.mg) + ': probablemente falta costo (estudios de laboratorio, honorarios u otros insumos).' }));
+  const g = {}; PC.procs.forEach(p => pcIns(p).forEach(i => { if(/^gasa/i.test(i.insumo)) (g[Number(i.precio_unit)] = g[Number(i.precio_unit)] || []).push(p.nombre); }));
+  if(Object.keys(g).length > 1) A.push({ g: 'm', p: 'Gasas', t: 'Tienen precios unitarios distintos según el procedimiento (' + Object.keys(g).map(x => '$' + x).join(' / ') + '). Conviene unificar el costo.' });
+  const nr = ((PC.hist && PC.hist.sin_match) || []).slice(0, 3); if(nr.length) A.push({ g: 'i', p: 'Histórico', t: 'Cobrados sin costeo: ' + nr.map(x => `${x.tipo} (${pcM0(x.bruto)})`).join(', ') + '.' });
+  return A;
+}
+function pcCalidad(rn){
+  const A = pcAlertas(rn);
+  pcEl('pc-p-cal').innerHTML = `<div class="iv-tbl"><div class="rt-ph"><div><b>Datos por revisar</b><small>${A.filter(a => a.g !== 'i').length} por corregir · ${A.filter(a => a.g === 'i').length} informativas</small></div></div><div class="sc"><table><thead><tr><th>Procedimiento</th><th>Detalle</th><th>Tipo</th></tr></thead><tbody>${A.map(a => `<tr><td><b>${esc2(a.p)}</b></td><td style="white-space:normal">${esc2(a.t)}</td><td><span class="pc-tag ${a.g === 'm' ? 'pc-w' : 'pc-n'}">${a.g === 'm' ? 'Revisar' : 'Info'}</span></td></tr>`).join('') || '<tr><td colspan="3" style="color:var(--g6)">Todo en orden</td></tr>'}</tbody></table></div></div>`;
+}
+/* ── Eventos ── */
+async function pcGuardar(tabla, id, campos){
+  const { error } = await sb.from(tabla).update(campos).eq('id', id);
+  if(error){ console.error('[CUIVAN]', tabla, error); toast('⚠️ No se pudo guardar'); await cargarProcedimientos(); return false; }
+  return true;
+}
+(function(){
+  const root = pcEl('app-screen-proc'); if(!root) return;
+  root.addEventListener('click', async e => {
+    const t = e.target;
+    const tab = t.closest('#pc-tabs button'); if(tab){ PC.tab = tab.dataset.t; pcRender(); return; }
+    if(t.closest('#pc-refresh')){ await cargarProcedimientos(); return; }
+    const est = t.closest('#pc-est button'); if(est){ PC.est = est.dataset.k; pcRender(); return; }
+    const iva = t.closest('#pc-iva button'); if(iva){ PC.iva = iva.dataset.v === '1'; pcRender(); return; }
+    const per = t.closest('#pc-per button'); if(per){ PC.per = per.dataset.p; await pcCargarHist(); pcRender(); return; }
+    if(t.closest('#pc-clr')){ e.preventDefault(); PC.sel = null; pcRender(); return; }
+    if(t.closest('input,select,label')) return;
+    const fila = t.closest('#pc-p-rent tr.r[data-id]'); if(fila){ PC.sel = PC.sel === fila.dataset.id ? null : fila.dataset.id; pcRender(); return; }
+    const ed = t.closest('tr[data-e]'); if(ed){ PC.edit = ed.dataset.e; pcRender(); return; }
+    if(t.closest('#pc-addp')){ const mx = Math.max(0, ...PC.procs.map(p => p.orden)); const { data, error } = await sb.from('proc_costeo').insert({ nombre: 'Nuevo procedimiento ' + (PC.procs.length + 1), orden: mx + 1 }).select().single(); if(error){ toast('⚠️ No se pudo crear'); return; } await cargarProcedimientos(); PC.edit = data.id; pcRender(); return; }
+    const cur = PC.procs.find(p => p.id === PC.edit);
+    if(t.closest('#pc-addi') && cur){ const mx = Math.max(-1, ...pcIns(cur).map(i => i.orden)); const { error } = await sb.from('proc_costeo_insumo').insert({ proc_id: cur.id, insumo: 'Nuevo insumo', cantidad: 1, precio_unit: 0, categoria: PC_CATS[4], orden: mx + 1 }); if(error){ toast('⚠️ No se pudo agregar'); return; } await cargarProcedimientos(); return; }
+    const di = t.closest('[data-di]'); if(di){ if(!confirm('¿Quitar este insumo del procedimiento?')) return; const { error } = await sb.from('proc_costeo_insumo').delete().eq('id', di.dataset.di); if(error){ toast('⚠️ No se pudo quitar'); return; } await cargarProcedimientos(); return; }
+    if(t.closest('#pc-delp') && cur){ if(!confirm('¿Eliminar «' + cur.nombre + '» y todos sus insumos del catálogo?')) return; const { error } = await sb.from('proc_costeo').delete().eq('id', cur.id); if(error){ toast('⚠️ No se pudo eliminar'); return; } PC.edit = null; await cargarProcedimientos(); return; }
+    if(t.closest('#pc-dupp') && cur){ const { data, error } = await sb.from('proc_costeo').insert({ nombre: cur.nombre + ' (copia)', precio: cur.precio, precio_factura: cur.precio_factura, nota: cur.nota, orden: Math.max(...PC.procs.map(p => p.orden)) + 1 }).select().single(); if(error){ toast('⚠️ No se pudo duplicar'); return; } if(pcIns(cur).length) await sb.from('proc_costeo_insumo').insert(pcIns(cur).map(i => ({ proc_id: data.id, insumo: i.insumo, cantidad: i.cantidad, unidad: i.unidad, precio_unit: i.precio_unit, categoria: i.categoria, nota: i.nota, orden: i.orden }))); await cargarProcedimientos(); PC.edit = data.id; pcRender(); return; }
+  });
+  root.addEventListener('input', e => {
+    if(e.target.id === 'pc-obj'){ PC.obj = +e.target.value; const v = pcEl('pc-objv'); if(v) v.textContent = PC.obj + '%'; }
+  });
+  root.addEventListener('change', async e => {
+    const t = e.target;
+    if(t.id === 'pc-obj'){ PC.obj = +t.value; pcRender(); return; }
+    if(t.id === 'pc-neto'){ PC.neto = t.checked; pcRender(); return; }
+    if(t.dataset.sim){ PC.sim[t.dataset.sim] = parseFloat(t.value) || 0; pcRender(); return; }
+    const cur = PC.procs.find(p => p.id === PC.edit);
+    if(t.dataset.pf && cur){
+      const f = t.dataset.pf; let v = t.type === 'checkbox' ? t.checked : t.value.trim();
+      if(f === 'precio' || f === 'precio_factura') v = v === '' ? null : Math.max(0, parseFloat(v) || 0);
+      else if(f === 'aliases') v = v.split(',').map(s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim()).filter(Boolean);
+      else if(f === 'nota') v = v || null;
+      else if(f === 'nombre' && !v) return;
+      if(await pcGuardar('proc_costeo', cur.id, { [f]: v })){ cur[f] = v; pcRender(); toast('✅ Guardado'); }
+      return;
+    }
+    const tr = t.closest('tr[data-iid]');
+    if(tr && t.dataset.f && cur){
+      const i = pcIns(cur).find(x => x.id === tr.dataset.iid); if(!i) return; const f = t.dataset.f;
+      let v = t.value; if(f === 'cantidad' || f === 'precio_unit') v = Math.max(0, parseFloat(v) || 0); else if(f === 'unidad') v = v.trim() || null; else v = v.trim(); if(f === 'insumo' && !v) return;
+      if(await pcGuardar('proc_costeo_insumo', i.id, { [f]: v })){ i[f] = v; pcRender(); }
+    }
+  });
 })();
 
 /* ═══════════ RENTABILIDAD DE FARMACIA ═══════════ */
@@ -7063,6 +7319,6 @@ document.getElementById('btn-aviso-legal-cerrar').addEventListener('click', ()=>
   document.getElementById('modal-aviso-legal').classList.remove('show');
 });
 </script>
-<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.03-4</div>
+<div class="app-version-wm" id="app-version-wm" aria-hidden="true">CUIVAN v2026.12.08-1</div>
 </body>
 </html>
